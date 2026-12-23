@@ -5,11 +5,12 @@ An AI-only MQ-25 Stingray tanker for DCS World, built entirely by script: the ai
 paint and lights are Python code that runs in Blender. There is no hand-made mesh. The repository also holds the aircraft
 definition generator (Lua), the flight-model measurements behind its numbers, and the tools that tested it in the game.
 
-![Front view](docs/img/front34.png)
-![Rear view from below](docs/img/rear34_left_low.png)
+![Parked](docs/img/parked_front.png)
+![On approach: gear, flaps and hook down](docs/img/approach.png)
+![Wings folded](docs/img/folded.png)
+![Spoilers up on the roll-out](docs/img/spoilers.png)
 
-*Rendered from the stages in this repository (build, UV, paint, detail) with the stand-in stencils described below. The hose, drogue and lights are
-later stages and are not in these pictures.*
+*Rendered from the exported model of version 0.32, with the livery the mod ships.*
 
 **This is the source, not the mod.** To fly the aircraft you need a built package; none is in here.
 
