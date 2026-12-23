@@ -5,11 +5,12 @@
 Every number has its reason in NOTES-lua.md. Three uses:
   (a) build_mq25_r_ozp.py imports packaged_entry() for the packaged copy (R3 and R4);
   (b) python3 entry_r4.py --diff [--shells] [--static]      unified diff against mod/V224_Drones/entry.lua, for the owner to approve;
-  (c) python3 entry_r4.py --test-type NAME --shape SHAPE [--only KEY=VALUE ...] [--base r4|today] [--textures] [--liveries] [--shells] [--round R6|R5|R4] [--out FILE]
+  (c) python3 entry_r4.py --test-type NAME --shape SHAPE [--only KEY=VALUE ...] [--base r4|today] [--textures] [--liveries] [--shells] [--round R8|R7|R6|R5|R4] [--out FILE]
       a stand-alone plugin entry with one renamed copy of the MQ-25 (test server).
       KEY = a key of FLIGHT (cymax, v_land ...) or a DCS field of the finished type, dotted for inner ones (CAS_min, SFM_Data.aerodynamics.cx_gear,
       LandRWCategories, mechanimations.LaunchBar). VALUE = a Lua expression; nil removes the field; +KEY=VALUE adds one that is not there.
-Rounds: the default is R6 (client hang fix and net_animation in, FLIGHT and layout.py as they are now). R4 and R5 are FROZEN in ROUNDS: their packages and server types rebuild unchanged.
+Rounds: the default is R6 (client hang fix and net_animation in). R7 = R6 + the speed brake (moves the spoilers). R8 = the R7 without the roll on the fins, live: FLIGHT and layout.py
+as they are now (= R7's text). R4 to R7 are FROZEN in ROUNDS: their packages and server types rebuild unchanged.
 Checks: eval_entry.py --prove."""
 import argparse, difflib, importlib, math, re, sys
 from pathlib import Path
@@ -33,15 +34,17 @@ FLIGHT = {
     'cymax': 1.40,            # clean lift limit (was 1.2)
     'nmg': 60,                # idle rpm, % (was 40)
     'bank': 45,               # bank_angle_max, deg (was 30). H trapped on its first arrival with 45; the stock S-3B Tanker rolls to 45 on the same tanker legs (orchestrator, 12-23)
-    'has_speedbrake': 'false',   # with cx_brk: the speed brake of test type V224_MQ25J, off until its run reports. true would also move the spoilers (argument 21). The real aircraft has spoilers: SCOPE-CONTROL-SURFACES.md
-    'cx_brk': 0,              # added drag, brake fully open (J: 0.05)
+    'has_speedbrake': 'true',    # R7 (false in R6, whose model has no spoilers): argument 21 moves with it, measured on test type V224_MQ25J 12-23. The real aircraft has spoilers: SCOPE-CONTROL-SURFACES.md
+    'cx_brk': 0.05,           # added drag, brake fully open (as J; 0 in R6)
 }
 # R4 and R5 as built on 2026-12-23: numbers written out, so that later changes above or in layout.py do not reach them. No hang fix. Same values for both rounds.
 _R45 = dict(hangfix=False, flight={'v_to': 60, 'v_land': 52, 'cas_min': 45, 'aoa_to': 'math.rad(8)', 'flaps_maneuver': 1.0, 'cx_gear': 0.020, 'cx_flap': 0.060, 'cy_flap': 0.90,
                                    'cya': 0.09, 'cymax': 1.40, 'nmg': 60},
             numbers=dict(strokes={'nose': dict(direct=0.0, reversal=.30, normal=.20), 'main': dict(direct=0.0, reversal=.36, normal=.24)}, strokes_from='frozen R4 / R5', bar=0.80, tand=3.73,
                          wheels={'nose': 0.60, 'main': 0.80}, wheels_from='frozen R4 / R5', ground=-1.46, nose=(4.65, -1.66, 0.0), main=(-0.94, -1.70, 1.48)))
-ROUNDS = {'R4': _R45, 'R5': _R45, 'R6': None}                            # None = live: FLIGHT, layout.py, hang fix
+_R6 = dict(_R45, hangfix=True, flight=dict(_R45['flight'], bank=45, has_speedbrake='false', cx_brk=0))      # R6 as exported 2026-12-23: hang fix, bank 45, no speed brake; gear numbers as R4 / R5
+_R7 = dict(_R6, flight=dict(_R6['flight'], has_speedbrake='true', cx_brk=0.05))      # R7 as exported 2026-12-23: R6 + the speed brake
+ROUNDS = {'R4': _R45, 'R5': _R45, 'R6': _R6, 'R7': _R7, 'R8': None}                 # None = live: FLIGHT, layout.py, hang fix
 STROKES_DEFAULT = {'direct': 0.0, 'reversal': 0.25, 'normal': 0.10}      # meters, positive here; used while layout.GEAR_STROKES does not exist
 WHEEL_DEFAULT = {'nose': 0.42, 'main': 0.60}                              # today's Lua; used while layout.WHEEL_DIAMETER does not exist
 # Client hang fix (flight/CLIENT-HANG.md; V224_MQ25F ran clean on his PC 2026-12-23). Lua source text of the finished DCS fields. Which one cures it is not known: keep all.
@@ -130,8 +133,8 @@ def round_data(rnd):
     return (FLIGHT, True) if ROUNDS[rnd] is None else (ROUNDS[rnd]['flight'], ROUNDS[rnd]['hangfix'])
 
 
-def numbers(rnd='R6'):
-    """everything that comes from layout.py, checked (R4 / R5: the frozen numbers)"""
+def numbers(rnd='R8'):
+    """everything that comes from layout.py, checked (R4 to R7: the frozen numbers)"""
     round_data(rnd)
     if ROUNDS[rnd] is not None: return ROUNDS[rnd]['numbers']
     L = _layout(); s, src = strokes(); w, wsrc = wheels()
@@ -267,6 +270,27 @@ def carrier_lua(N, hangfix):
 ''' + net
 
 
+# R8 and later are public: no machine, server or home path of ours in the text. Comments are rewritten, never code; what is left then stops the build.
+PRIVATE = re.compile(r'/home/|~/|192\.168\.|[\w.+-]+@[\w-]+\.\w', re.I)          # add the names of your own machines here
+SCRUB = [(re.compile(r'(?:/home/\w+|~)/[\w./-]*'), 'the project folder')]
+_TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|--[^\n]*')       # a string is stepped over, so a -- inside one is not a comment
+
+
+def scrub(text):
+    """the text with private names taken out of its comments; strings and code stay as they are"""
+    def one(m):
+        c = m[0]
+        if not c.startswith('--'): return c
+        for a, b in SCRUB: c = c.replace(a, b) if isinstance(a, str) else a.sub(b, c)
+        return c
+    out = _TOKEN.sub(one, text); guard(out, 'the entry.lua text'); return out
+
+
+def guard(text, what):
+    hit = [(text.count('\n', 0, m.start())+1, m[0]) for m in PRIVATE.finditer(text)]
+    if hit: die(f'{what} names something of ours (line, word): {hit[:5]}')
+
+
 def apply_r4(src, shells=False, static=False, rnd='R6'):
     """the mod's entry.lua text (whole, or cut down to the MQ-25) -> the text of a carrier round (R4, R5, R6)"""
     _clean(src); N = numbers(rnd); flight, hangfix = round_data(rnd); e = src
@@ -296,8 +320,8 @@ def apply_r4(src, shells=False, static=False, rnd='R6'):
 \tnose_gear = {pos(N['nose'])}, main_gear = {pos(N['main'])}, tand_gear_max = {num(N['tand'])},
 \tstrokes = {{ nose = {g(N['strokes']['nose'])}, main = {g(N['strokes']['main'])} }},{' carrier_cells = true,' if shells else ''}{fire}
 """ + B[m.end():]
-    e = add_to_extra(e[:i] + B + e[j:], carrier_lua(N, hangfix))
-    return add_static(e) if static else e
+    e = add_to_extra(e[:i] + B + e[j:], carrier_lua(N, hangfix)); e = add_static(e) if static else e
+    return scrub(e) if ROUNDS[rnd] is None else e                    # the frozen rounds stay as they were exported
 
 
 # ------------------------------------------------------------------ the packaged copy (cut-down copied from release/build_mq25_ozp.py)
@@ -387,7 +411,7 @@ def main():
     ap.add_argument('--liveries', action='store_true', help='keep the Liveries mount (for a client; folders Liveries/<NAME>/<livery>)')
     ap.add_argument('--shells', action='store_true', help='damage cells ' + ', '.join(SHELL_CELLS) + ': only with a model that has those collision shells')
     ap.add_argument('--static', action='store_true', help='with --diff / --text: also the folded static (needs Shapes/mq25_folded.edm)')
-    ap.add_argument('--round', choices=tuple(ROUNDS), default='R6', help='R6 = now, with the client hang fix; R4 / R5 = frozen as built, without it')
+    ap.add_argument('--round', choices=tuple(ROUNDS), default='R6', help='R8 = now; R7 = frozen, the same text; R6 = frozen as exported (default); R4 / R5 = frozen, without the client hang fix')
     ap.add_argument('--out', type=Path)
     a = ap.parse_args(); src = MOD_ENTRY.read_bytes().decode('utf-8')
     if a.test_type:
@@ -399,7 +423,7 @@ def main():
         if a.only or a.shape: die('--only and --shape belong to --test-type')
         out = apply_r4(src, a.shells, a.static, a.round)
         if a.diff: out = ''.join(difflib.unified_diff(src.splitlines(True), out.splitlines(True), 'a/mod/V224_Drones/entry.lua', 'b/mod/V224_Drones/entry.lua'))
-    if a.base == 'r4' and a.round == 'R6':
+    if a.base == 'r4' and a.round == 'R8':
         for w in defaults_used(): print('WARNING', w, file=sys.stderr)
     if a.out:
         if (ROOT / 'mod') in a.out.resolve().parents: die('never into mod/')

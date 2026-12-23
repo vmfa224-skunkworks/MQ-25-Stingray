@@ -7,6 +7,7 @@ AI-only missions, a read-only logger that runs inside the mission, and scripts t
 |---|---|
 | `build_carrierctl.py VARIANT` | deck missions (CVN-71, 25 kt over the deck, no wind). Needs pydcs |
 | `build_laweights.py VARIANT` | runway missions at Andersen, optional aircraft at altitude |
+| `build_refuel.py TYPE` | refueling contact with an AI and a client Hornet |
 | `verify_carrierctl.py` | reads a built mission back and checks it |
 | `mqscan_chunk.lua` | the logger, newest version; `mqscan_v1*_chunk.lua` = the versions flown |
 | `hook/zz_mq25servertest_loader.lua` | server hook that keeps such a mission unpaused and starts the logger. Acts only on missions holding the groups `HOSEGROUNDSCAN1` and `GROUND N` |
@@ -23,6 +24,13 @@ One `dcs.log` holds every mission of a DCS process: cut the run out by its `load
 | 12 | R5 on the deck | launch good; first recovery abandoned (30 degree bank limit), second trapped, wire 3 |
 | 13 | type H (hang fix, bank 45) on the deck | trapped on the first arrival, wire 4 |
 | 14 | type H on the runway; tanker turns against a stock S-3B | landed; both bank 45 degrees at 250 KIAS |
+| 15 | type H on the deck: 14.0 t cycle, 15.8 t launch | trapped on the first break, wire 1, low over the ramp; launch sank 0.23 m |
+| 16 | type J (speed brake) on the runway; H and S-3B tankers with AI receivers | landed, shorter roll; contact held 163 s; both tankers hold 13 degrees of bank with a receiver |
+| 17 | type J on the deck | trapped on the first pass, wire 3 |
+| 18 | type K (R6) on the deck, 12.5 t | trapped on the first break, wire 2 |
+| 19 | type K, no speed brake: 14.0 t cycle, 15.8 t launch | launches good. **14.0 t did not trap:** pattern too wide, second attempt went below sea level; the log ends before any crash event |
+| 20 | type M (R7, speed brake) on the deck, 12.5 t | trapped on the first pass, wire 2, pitch up to 10.9 degrees at touchdown |
+| 21 | type M on the deck, 14.0 t | trapped on the first pass, wire 1; game grade C: fast, low at the ramp |
 
 Runs 5, 7 and 8 were flown earlier by the hose project; their tables are in `../flight/`. Raw logs are not included.
 

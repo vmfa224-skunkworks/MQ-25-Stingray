@@ -42,14 +42,15 @@ def actions(on):
 # ------------------------------------------------------------------ collision cells
 def cell_corners():
     """{name: (node, 8 world corners x, y, z low / high)} in the parked pose, bar and hook stowed; inside the meshes' outlines, clear of the ground.
-    Wheels: the middle of the tire, on the strut (not on the wheel: a box must not roll). Bar: from behind the T-head to near the pin, along the bar."""
+    Wheels: the middle of the tire, on the strut (not on the wheel: a box must not roll). Bar: from behind the T-head to near the pin, along the bar; its underside is
+    only 5 mm below the center line, so that it stays 0.05 m off the ground at 85 = 1 with the struts fully compressed (R6: the head hangs lower)."""
     n, m = L.GEAR_NOSE, L.GEAR_MAIN; q = {}
     box = lambda x, y, z: [V((a, b, c)) for a in x for b in y for c in z]
     r = n['tire_dia']/2; w = n['twin_spacing']/2+n['tire_width']/2-.01; k = r*.72; q['WHEEL_F'] = ('mq25_gearstrut_N', box((n['X']-k, n['X']+k), (-w, w), (n['axle_Z']-r+.08, n['axle_Z']+k)))
     r = m['tire_dia']/2; w = m['tire_width']/2-.01; k = r*.72
     for s, sg in (('L', 1), ('R', -1)): q['WHEEL_'+s] = ('mq25_gearstrut_'+s, box((m['X']-k, m['X']+k), sorted((sg*m['y']-w, sg*m['y']+w)), (m['axle_Z']-r+.08, m['axle_Z']+k)))
     a = math.radians(L.LAUNCH_BAR['up']); d, u, p = V((math.cos(a), 0, math.sin(a))), V((-math.sin(a), 0, math.cos(a))), V(L.LAUNCH_BAR['pin'])
-    q['LAUNCH_BAR'] = ('mq25_gearlaunchbar_N', [p+d*x+V((0, y, 0))+u*z for x in (.05, L.LAUNCH_BAR['length']+.02) for y in (-.105, .105) for z in (-.03, .03)]); return q
+    q['LAUNCH_BAR'] = ('mq25_gearlaunchbar_N', [p+d*x+V((0, y, 0))+u*z for x in (.05, L.LAUNCH_BAR['length']+.02) for y in (-.105, .105) for z in (-.005, .03)]); return q
 
 
 def cells(mat, shell):
@@ -88,6 +89,7 @@ def key_table(only=None):
     for o in sorted(bpy.data.objects, key=lambda o: o.name):
         ad = o.animation_data
         if not ad or not ad.action or not ad.action.name.split('_')[0].isdigit(): continue
+        if only is None and o.name.startswith(('mq25_hose', 'mq25_basket', 'mq25_swing4')): continue      # the hose rig: two channels at once, keys of its own
         if only is not None and not {'ar_'+o.name, 'al_'+o.name} & set(only): continue
         by = {}
         for c in fcurves(ad): by.setdefault(c.data_path, {})[c.array_index] = c

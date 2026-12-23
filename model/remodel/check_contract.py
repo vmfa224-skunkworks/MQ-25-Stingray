@@ -267,9 +267,14 @@ def check_baked(m, a, table, bake=None):
             f"{sorted(want - got)[:3] or 'none'}, extra {sorted(got - want)[:3] or 'none'}, nodes without all {len(kt)} table keys {len(badkeys)}")
 
 
+def vis_nodes(A, spec):
+    """nodes an argument shows or hides, beside those it moves: exactly the ones the build lists (R6: turbine states on 4 and 8), none in older files"""
+    got, want = sorted(n.name for n, k, _ in A if k == 'vis'), sorted(spec.get('vis', [])); return [] if got == want else [f'visibility nodes {got}, want {want}']
+
+
 def check_fold(m, a, spec):
     """A7: argument a turns exactly the two fold pivots, 0 = spread (also below 0), 1 = folded by spec['deg'], one steady turn each"""
-    A = m.args.get(a, []); bad = []; got = sorted(n.name for n, _, _ in A); txt = []
+    A = m.args.get(a, []); bad = vis_nodes(A, spec); A = [x for x in A if x[1] != 'vis']; got = sorted(n.name for n, _, _ in A); txt = []
     if got != sorted(spec['nodes']) or any(k != 'rotData' for _, k, _ in A): return False, f'arg {a} (A7 wing fold): want one rotation on each of {spec["nodes"]}, got {[(n.name, k) for n, k, _ in A]}'
     for n, _, keys in A:
         q = lambda x: np.array(edmread.interp(keys, x, edmread.qslerp), float)[:4]
@@ -295,7 +300,8 @@ def turn_table(keys, X):
 
 def check_carrier_arg(m, a, spec):
     """A11: argument a moves exactly the nodes of the build, all keys from lo (or below) to 1; a plain turn has the wanted angles (sign about local +Y)"""
-    A = m.args.get(a, []); got = {n.name: 'rot' if k == 'rotData' else 'pos' if k == 'posData' else k for n, k, _ in A}; bad = [] if got == spec['nodes'] and len(A) == len(got) else [f'nodes {got}, want {spec["nodes"]}']
+    A = m.args.get(a, []); seen = vis_nodes(A, spec); A = [x for x in A if x[1] != 'vis']; got = {n.name: 'rot' if k == 'rotData' else 'pos' if k == 'posData' else k for n, k, _ in A}; bad = [] if got == spec['nodes'] and len(A) == len(got) else [f'nodes {got}, want {spec["nodes"]}']
+    bad += seen
     for n, k, keys in A:
         if keys[0][0] > spec['lo']+1e-4 or keys[-1][0] < 1-1e-4: bad.append(f'{n.name} keys {keys[0][0]:.2f}..{keys[-1][0]:.2f} do not cover {spec["lo"]}..1')
     txt = ''
@@ -567,12 +573,24 @@ def main():
         line('C40', not bad and worst <= 0.15, f'fake light positions: largest move {worst * 1000:.1f} mm (limit 150 mm), directions ' + ('same' if not bad else '; '.join(bad)))
         if moved: line('C40', None, 'moved fake lights: ' + ', '.join(moved))
     guard('C40', c40)
+    def c41_fins():                                  # A7 + A18: tip lenses and strips on the fold, fin strips on the fins, the rest fixed
+        P, I = N.verts({}, 'DrogueGlow'); Q, _ = O.verts({}, 'DrogueGlow'); R_, L_, T_ = frozenset(AM['fins']['right']), frozenset(AM['fins']['left']), frozenset({AM['fold']['arg']}); S = [frozenset(N.node_args[i]) for i in I]; n = collections.Counter(S)
+        tip = np.abs(P[:, 2]) > 11; good = set(n) == {frozenset(), T_, R_, L_} and all((s == T_) == bool(t) for s, t in zip(S, tip)) and all(p[2] > 1.5 and p[0] < -5 for p, s in zip(P, S) if s == R_) and all(p[2] < -1.5 and p[0] < -5 for p, s in zip(P, S) if s == L_)
+        line('C41', good, f'glowing lens/slime geometry (material DrogueGlow), always on: {len(P)} vertices (old {len(Q)}): {n[frozenset()]} fixed, {n[T_]} on the fold (A7), fin strips {n[R_]} right on {sorted(R_)}, {n[L_]} left on {sorted(L_)} (A18)')
     def c41():
         P, I = N.verts({}, 'DrogueGlow'); Q, _ = O.verts({}, 'DrogueGlow')
         ride = {AM['fold']['arg']} if AM and 'fold' in AM else set(); tips = np.array([bool(N.node_args[i]) for i in I])      # A7: only the tip lenses and strips
         static = len(I) > 0 and not any(N.node_args[i] - ride for i in I) and bool((np.abs(P[tips, 2]) > 11).all()) and (not ride or (tips == (np.abs(P[:, 2]) > 11)).all())
         line('C41', static, f'glowing lens/slime geometry (material DrogueGlow) exists and is always on (no argument{", tip lenses and strips ride on the fold (A7)" if ride else ""}): {len(P)} vertices (old {len(Q)})')
-    guard('C41', c41)
+    guard('C41', c41 if not (AM and 'fins' in AM) else c41_fins)
+    def c61():                                       # R6: who shows when (NOTES-store.md); hub always
+        g, s, f = (AM['turbine'][k] for k in ('gear', 'strut', 'fold')); T = [n for n in N.e.nodes if (n.name or '').startswith('v_mq25_store_turbine')]; bad = []
+        for what, q, want in (('on the wheels', {g: 1, s: K['parked'][str(s)], f: 0}, ''), ('on the wheels, folded', {g: 1, s: K['parked'][str(s)], f: 1}, ''), ('on the wheels, compressed', {g: 1, s: 1}, ''), ('parked cold, folded', {g: 1, s: 0, f: 1}, '_cold'),
+                              ('in the air, gear down', {g: 1, s: 0, f: 0}, '_blur_air'), ('in the air, gear up', {g: 0, s: 0, f: 0}, '_spin _blur'), ('gear half way up', {g: .4, s: 0, f: 0}, '_spin _blur')):
+            W, vis = N.world(q); leaf = {n.name[len('v_mq25_store_turbine'):] for n in T if vis[n.idx]}-{'_air', '_unfolded'}; w = {''} if want == '' else set(want.split())
+            if leaf != w: bad.append(f'{what}: shows {sorted(leaf)}, want {sorted(w)}')
+        line('C61', not bad and len(T) == 7, f'store turbine: {len(T)} visibility nodes; exactly one of still / cold / dense disc / turning blades with veil in each of 7 states' + ('; ' + '; '.join(bad) if bad else ''))
+    if AM and 'turbine' in AM: guard('C61', c61)
 
     # ---- gear contact
     for cid, label, pos, dia, cell, sgn in (('C42', 'nose', L['nose_gear'], L['nose_wheel'], 'FRONT_GEAR_BOX', 0),

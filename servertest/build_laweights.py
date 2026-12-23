@@ -36,6 +36,12 @@ VARIANTS = {
 VARIANTS['hrunway2'] = ('224_MQ25ServerTest_hrunway_v0.2.miz', [('GROUND N', 'V224_MQ25H', 4000, 0)], ('V224_MQ25H', 'turns'))
 # run 16: J (speed brake) runway take-off and landing + an H tanker and a stock S-3B tanker on race-tracks at height, each with one AI Hornet receiver
 VARIANTS['jrunway2'] = ('224_MQ25ServerTest_jrunway_v0.2.miz', [('GROUND N', 'V224_MQ25J', 4000, 0)], ('V224_MQ25H', 'rcv'))
+# R6: K runway take-off and landing + a K tanker and a stock S-3B tanker each with an AI Hornet receiver
+VARIANTS['krunway'] = ('224_MQ25ServerTest_krunway_v0.1.miz', [('GROUND N', 'V224_MQ25K', 4000, 0)], ('V224_MQ25K', 'rcv'))
+# R7: M runway take-off and landing + a K tanker and a stock S-3B tanker each with an AI Hornet receiver
+VARIANTS['mrunway'] = ('224_MQ25ServerTest_mrunway_v0.1.miz', [('GROUND N', 'V224_MQ25M', 4000, 0)], ('V224_MQ25K', 'rcv'))
+# M runway + an M tanker (brake-equipped) and a stock S-3B tanker, each with an AI Hornet receiver
+VARIANTS['mrunway2'] = ('224_MQ25ServerTest_mrunway_v0.2.miz', [('GROUND N', 'V224_MQ25M', 4000, 0)], ('V224_MQ25M', 'rcv'))
 VARIANT = sys.argv[1] if len(sys.argv) > 1 else 'laweights'
 OUT = K / VARIANTS[VARIANT][0]
 V250, V300, ALT_T = 176.0, 211.0, 6000

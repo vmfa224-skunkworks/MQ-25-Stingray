@@ -143,9 +143,39 @@ def fold_joint(p):
     return lab
 
 
+def is_surface(n): return n.startswith(('mq25_wing_tail_flaperon', 'mq25_wing_tail_spoiler'))      # R6: moving panels of the outer wing (NOTES-control-surfaces.md)
+
+
+def surface_frame(tag, side):
+    """world -> hinge space (x forward, y along the hinge line, z up) of a surface of the outer wing"""
+    return np.array(bpy.data.objects[f'mq25_wing_tail_{tag}_{side}_frame'].matrix_world.inverted())
+
+
+def surface_kinds(p, kind):
+    """R6: what shows when the surfaces move. Outer panel: cove around the flaperon noses = DARK, spoiler bay = BAY. Flaperon: end plates = DARK, rest skin.
+    Spoiler: upper side = skin, the rest WHITE. -> (gap per face 0..1 = edge seen through the slit of the closed spoiler, faces that are in sight only when open)"""
+    n, s = p.name, p.name[-1]; gap = np.zeros(p.nf); seen = np.zeros(p.nf, bool); loc = lambda M, v, w=1: v@M[:3, :3].T+M[:3, 3]*w; y = np.abs(p.fc[:, 1]); I = PW.L
+    if 'outer' in n:
+        M = surface_frame('flap_in', s); c, m = loc(M, p.fc), loc(M, p.fn, 0); r = np.hypot(c[:, 0], c[:, 2]); inward = -(c[:, 0]*m[:, 0]+c[:, 2]*m[:, 2])/np.maximum(r, 1e-9)
+        cove = (r < .09) & (c[:, 0] > -.012) & (y > I.FLAPERON_IN[0]-.03) & (y < I.FLAPERON_OUT[1]+.03) & (inward > .6); ends = (np.abs(m[:, 1]) > .95) & (c[:, 0] < .06) & (y > I.FLAPERON_IN[0]-.03) & (y < I.FLAPERON_OUT[1]+.03) & (c[:, 0] > -.6)
+        M = surface_frame('spoiler_in', s); v = loc(M, p.V); isl = p.comps(p.seams()); k = isl.max()+1; f = isl[p.tf]; lo = np.full((k, 3), 9.); hi = np.full((k, 3), -9.); T = v[p.tv]
+        for a in range(3): np.minimum.at(lo[:, a], f, T[:, :, a].min(1)); np.maximum.at(hi[:, a], f, T[:, :, a].max(1))
+        yy = np.abs(p.V[:, 1])[p.tv]; yl = np.full(k, 99.); yh = np.zeros(k); np.minimum.at(yl, f, yy.min(1)); np.maximum.at(yh, f, yy.max(1))
+        bay = ((hi[:, 0] < .02) & (lo[:, 0] > -.40) & (yl > I.SPOILERS[0][0]-.03) & (yh < I.SPOILERS[1][1]+.03) & (hi[:, 2] < .02) & (lo[:, 2] > -.08) & (lo[:, 2] < -.02))[isl]
+        if not cove.any() or not bay.any(): die(f'{n}: cove ({cove.sum()}) or spoiler bay ({bay.sum()} faces) not found')
+        kind[cove] = DARK; kind[bay] = BAY; seen = cove | bay | ends; say(f'{n}: cove {p.fa[cove].sum():.3f} m2, spoiler bay {p.fa[bay].sum():.3f} m2, slot ends {p.fa[ends].sum():.4f} m2')
+    elif 'flaperon' in n: sh = p.shells(); kind[sh != np.argmax(np.bincount(sh, p.fa))] = DARK; seen[:] = True
+    else:
+        M = surface_frame('spoiler_'+n[len('mq25_wing_tail_spoiler_'):-1], s); c, m = loc(M, p.fc), loc(M, p.fn, 0); top = m[:, 2] > .8; sh = p.shells(); top &= sh == np.argmax(np.bincount(sh, p.fa)); kind[~top] = WHITE
+        gap[~top & (np.abs(m[:, 2]) < .75) & (sh == np.argmax(np.bincount(sh, p.fa)))] = 1; seen[:] = True
+        if not .8 < p.fa[top].sum()/(p.fa[sh == np.argmax(np.bincount(sh, p.fa))].sum()/2) < 1.2: die(f'{n}: upper side not found ({p.fa[top].sum():.3f} m2)')
+    return gap, seen
+
+
 VERTICAL = .05                                                     # |normal Z| of a face that counts as vertical (rounding must never decide its color)
-TWIN = {'mq25_store_turbine_spin': 'mq25_store_turbine', 'mq25_store_turbine_cold': 'mq25_store_turbine'}           # the same blades turned 45 deg, never shown together: painted alike, blind to each other
-SKIN, WHITE, DARK, METAL, LIP, STEEL = 0, 1, 2, 3, 4, 5                    # SKIN = livery color; WHITE = gear bays, legs, door insides, hook arm; STEEL = hook shoe
+TWIN = {'mq25_store_turbine_spin': 'mq25_store_turbine', 'mq25_store_turbine_cold': 'mq25_store_turbine'}      # the same blades (turned 45 deg / in the same place), never shown together: painted alike, blind to each other
+def twins(a, b): return a != b and TWIN.get(a, a) == TWIN.get(b, b)
+SKIN, WHITE, DARK, METAL, LIP, STEEL, BAY = 0, 1, 2, 3, 4, 5, 6            # BAY = spoiler bay: livery color, shaded, no markings; SKIN = livery color; WHITE = gear bays, legs, door insides, hook arm; STEEL = hook shoe
 BAY_PARTS = ('mq25_gear_wells', 'mq25_hook_bay')                   # fixed ribs and fittings in the wells and the hook bay
 HOOK_SEEN = ('mq25_hook_arm', 'mq25_hook_shoe', 'mq25_hook_door_')  # shut away in the pose of the paint stages, in plain sight when the bay is open
 
@@ -162,7 +192,7 @@ def classify(parts):
     import part_fuselage as F, rlib as R
     by = {p.name: p for p in parts}; body = by['mq25_fuselage_body']; cx, cz = chine(body); out = {}; b = F.skin(True); hull = R.bvh(b); b.free()
     for p in parts:
-        n = p.name; q = outer = gap = joint = None; kind = np.zeros(p.nf, int); under = np.zeros(p.nf); well = np.zeros(p.nf, bool); zc = np.interp(p.fc[:, 0], cx, cz)
+        n = p.name; q = outer = gap = joint = None; kind = np.zeros(p.nf, int); under = np.zeros(p.nf); well = np.zeros(p.nf, bool); zc = np.interp(p.fc[:, 0], cx, cz); seen = np.zeros(p.nf, bool)
         if '_dark' in n: kind[:] = DARK
         elif n == 'mq25_fuselage_body':
             # the chine is a marked seam from nose to tail: every piece between seams is wholly above or below it (vote); walls by height
@@ -176,6 +206,8 @@ def classify(parts):
             joint = fold_joint(p) if is_wing(n) else np.zeros(p.nf, int); fa = p.fa*(joint == 0)
             isl = p.comps(p.seams()); q = np.bincount(isl, fa*p.fn[:, 2])/np.maximum(np.bincount(isl, fa), 1e-12); kind[joint == 2] = WHITE
             under = np.where((np.abs(q[isl]) > .15) & (joint == 0), q[isl] < 0, p.fn[:, 2] < np.where(joint == 1, -.01, -VERTICAL)).astype(float)      # wing tip, slot ends: upper color
+            if hasattr(PW, 'SURF') and (is_surface(n) or 'outer' in n):
+                e, seen = surface_kinds(p, kind); under[kind == BAY] = 0; gap = e[p.tf][:, None]*np.ones((1, 3)) if e.any() else None
         elif n.startswith('mq25_store'): under[:] = 1
         elif n.startswith('mq25_fuselage'): under[:] = np.average(p.fc[:, 2]-zc, weights=p.fa) < -.05     # small parts: one color each (probes, slot, turret collar)
         elif 'door' in n:                                           # outside and rim of the closed door = skin (no pale outline in flight), the rest is the white inside
@@ -191,7 +223,7 @@ def classify(parts):
             if n in BAY_PARTS: wall = np.ones(p.nf, bool)
             else: wall = kind == WHITE
             v = np.unique(p.tv[wall[p.tf]]); dep = np.full(len(p.V), 9.); dep[v] = [hull.find_nearest(Vector(c))[3] for c in p.V[v]]; gap = np.where(wall[p.tf][:, None], dep[p.tv], 9.); gap = ('depth', gap)
-        out[n] = dict(kind=kind, under=under, well=well, closed=q if 'door' in n else None, outer=outer, gap=gap, joint=joint)      # joint: wings and fins only; doors: Part at frame 100; faces lying on the closed skin
+        out[n] = dict(kind=kind, under=under, well=well, closed=q if 'door' in n else None, outer=outer, gap=gap, joint=joint, seen=seen)      # joint: wings and fins only; doors: Part at frame 100; faces lying on the closed skin
     for p in parts:                                                # right wing and fin = mirror image of the left, face by face: same color by construction
         if not (p.name.startswith('mq25_wing_tail') and p.name.endswith('R')): continue
         q = by[p.name[:-1]+'L']

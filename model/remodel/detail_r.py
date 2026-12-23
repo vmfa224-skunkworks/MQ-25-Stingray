@@ -26,7 +26,9 @@ BELLY = [(5.50, 0, .50, .60, .05, 1), (1.80, 0, .90, 1.10, .05, 1), (.25, .0, .9
 BALL = (6.25, .225, .30)                             # sensor ball surround: X, dark gap to this radius, sloping recess to this one (dvids_9641126)
 FOLD_CLEAR = (3.86, 5.04)                            # |y|: no painted lines or fasteners on the wing-fold hump
 FOLD_LINE, FOLD_DEEP = .35, .30                      # wing fold: darkening of the groove (one thin line when spread), extra darkening of occluded corners in the open joint
-WING_SPARS = (.14, .60); WING_RIBS = (5.10, 7.80, 11.15); WING_OVALS = (5.35, 8.10, 9.0, 10.1)
+import part_wing_tail as PW
+MOVING = hasattr(PW, 'SURF')                         # R7: wing with moving panels
+WING_SPARS = (.14, .60); WING_RIBS = (5.10, 7.60 if MOVING else 7.80, 11.15); SPOILER_Y = (5.05, 10.05); RIVETS = .75 if MOVING else .705; WING_OVALS = (5.35, 8.10, 9.0, 10.1)      # R6: the .60 spar line and the ribs stop at the spoilers (chord .50); rivets between spoiler and flaperon
 STORE = [(1.10, .03, .24, .24, .12, 0), (3.30, .05, .25, .25, .125, 0), (2.55, .06, .36, .33, .04, 1), (4.33, -.21, .12, .07, .035, 0), (4.72, -.16, .12, .07, .035, 0)]   # NOTES-store.md: s, height over the axis
 
 
@@ -90,13 +92,15 @@ def detail(p, P, fn, un, k, px, ctx, own=True):
     elif S.is_wing(name) or 'tail_fin' in name:
         w = S.is_wing(name); f, c = chordf('wing' if w else 'fin', x, ay); flat = np.abs(fn[:, 2]) > .5
         if w:
-            on = flat & (ay > 2.75) & (ay < 11.15) & ((ay < FOLD_CLEAR[0]) | (ay > FOLD_CLEAR[1]))
-            for s in WING_SPARS: d = (f-s)*c; line = np.maximum(line, ink(d, LINE, px)*on); fast = np.maximum(fast, dots(ay, d-.028, .080, .0045, px)*on)
-            for r in WING_RIBS: line = np.maximum(line, ink(ay-r, LINE, px)*flat*(f > .14)*((f < .60) | (r > 11)))
-            fast = np.maximum(fast, dots(ay, (f-.705)*c, .080, .0045, px)*flat*(ay > 2.5)*(ay < 11.0)*((ay < FOLD_CLEAR[0]) | (ay > FOLD_CLEAR[1])))
+            on = flat & (ay > 2.75) & (ay < 11.15) & ((ay < FOLD_CLEAR[0]) | (ay > FOLD_CLEAR[1])); on0 = on
+            for s in WING_SPARS: d = (f-s)*c; on = on0 & ~(MOVING & (s > .5) & (ay > SPOILER_Y[0]) & (ay < SPOILER_Y[1])); line = np.maximum(line, ink(d, LINE, px)*on); fast = np.maximum(fast, dots(ay, d-.028, .080, .0045, px)*on)
+            for r in WING_RIBS: line = np.maximum(line, ink(ay-r, LINE, px)*flat*(f > .14)*((f < (.495 if MOVING else .60)) | (r > 11)))
+            fast = np.maximum(fast, dots(ay, (f-RIVETS)*c, .080, .0045, px)*flat*(ay > 2.5)*(ay < 11.0)*((ay < FOLD_CLEAR[0]) | (ay > FOLD_CLEAR[1])))
             for o in WING_OVALS:
                 e = np.hypot((ay-o)/.15, (f-.37)*c/.085); line = np.maximum(line, ink((e-1)*.10, LINE, px)*flat*low)
         else:
+            if hasattr(PW, 'fin_pivots'):                      # R7: the cut of the moving fin
+                import part_tail_cs as T; co, ax = T.axis(PW); d = np.abs((P*[1, -1, 1]*(y[0] < 0)+P*(y[0] >= 0)-np.array(co))@np.array(ax)); shade = np.maximum(shade, .55*np.clip((.0035-d)/np.maximum(px, .0015)+.5, 0, 1)*(np.abs(fn@(np.array(ax)*[1, -1 if y[0] < 0 else 1, 1])) < .9))
             on = flat & (ay > 2.45) & (ay < 4.60); d = (f-.20)*c; line = np.maximum(line, ink(d, LINE, px)*on); fast = np.maximum(fast, dots(ay, d-.028, .080, .0045, px)*on); line = np.maximum(line, ink(ay-4.60, LINE, px)*flat)
         out = ay > (2.6 if w else 1.9); wear = np.clip(1-f/.018, 0, 1)*out*(.35+.65*noise(P, (.05, .09, .05)))*.055
     elif name == 'mq25_fuselage_turret_collar': shade[:] = .72
@@ -122,11 +126,12 @@ def bake_ao(parts, size, samples):
     body = [o for o in vis if o.name == 'mq25_fuselage_body']; wt = [o for o in vis if o.name.startswith('mq25_wing_tail')]; rest = [o for o in vis if o not in body+wt]
     gear = [o for o in rest if o.name.startswith(('mq25_gear', 'mq25_hook')) and o.name not in S.BAY_PARTS];      # legs, hook, doors, seals: they move away, no shadow of them on the belly or in the open bays
     doors = [o for o in gear if 'door' in o.name]; legs = [o for o in gear if o not in doors]
-    wings = [o for o in wt if S.is_wing(o.name)]; twins = [o for o in rest if o.name in S.TWIN]; stills = [o for o in rest if o.name in S.TWIN.values()]; once = [o for o in rest if o not in twins]      # flight and still blades: each baked without the other
+    wings = [o for o in wt if S.is_wing(o.name)]; twins = [o for o in rest if o.name in S.TWIN]; once = [o for o in rest if o not in twins]      # flight, cold and still blades: each baked without the others
+    fins, roots = ([o for o in wt if n in o.name] for n in ('_tail_fin', '_tail_finroot')); fins = [o for o in fins if o not in roots]; surf = [o for o in wt if S.is_surface(o.name)]; flaps, spoil = ([o for o in surf if n in o.name] for n in ('flaperon', 'spoiler')); wt0 = [o for o in wt if o not in fins+surf]      # R6: their root ribs almost touch
     alien = [o for o in bpy.data.objects if o.type == 'MESH' and o not in vis and not o.hide_render]
     for o in alien: o.hide_render = True                                             # nothing but painted parts may shade the bake
     S.say('not baked, not shading:', sorted(o.name for o in bpy.data.objects if o.type == 'MESH' and o not in vis))
-    for frame, folded, passes in ((200, 0, ((once, twins), (twins, stills), (body, wt+gear), (wt, body+gear))), (100, 0, ((body+doors, wt+legs),)), (100, 1, ((wings, body+gear),))):
+    for frame, folded, passes in ((200, 0, ((once, twins), *(([t], [o for o in rest if S.twins(t.name, o.name)]) for t in twins), (body, wt+gear), (wt0, body+gear+fins+surf), (fins, body+gear+roots), *((q, body+gear+[o for o in wt if o not in q]) for q in (flaps, spoil) if q))) , (100, 0, ((body+doors, wt+legs),)), (100, 1, ((wings, body+gear),))):
         S.fold(folded); sc.frame_set(frame); S.hook_open(frame == 200); bpy.context.view_layer.update(); im = bpy.data.images.new('_ao', size, size, alpha=False, float_buffer=True); im.colorspace_settings.name = 'Non-Color'; n = nt.nodes.new('ShaderNodeTexImage'); n.image = im
         for q in nt.nodes: q.select = False
         n.select = True; nt.nodes.active = n

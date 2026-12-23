@@ -75,7 +75,7 @@ def show(d, w=62):
 
 def prove(outdir=None):
     import entry_r4 as R
-    src = R.MOD_ENTRY.read_bytes().decode('utf-8'); bad = []; N = R.numbers()
+    src = R.MOD_ENTRY.read_bytes().decode('utf-8'); bad = []; N = R.numbers("R6")
     def check(ok, text):
         print(('ok    ' if ok else 'FAIL  ') + text)
         if not ok: bad.append(text)
@@ -87,7 +87,7 @@ def prove(outdir=None):
     # ---- intended result, written from the numbers, independent of the patched text
     f = lambda v: f'{v:.15g}'
     want = {'V_take_off': 60, 'V_land': 52, 'CAS_min': 45, 'AOA_take_off': math.radians(8), 'flaps_maneuver': 0.5}
-    F = R.FLIGHT; want.update(V_take_off=F['v_to'], V_land=F['v_land'], CAS_min=F['cas_min'], flaps_maneuver=F['flaps_maneuver'], bank_angle_max=F['bank'], has_speedbrake=str(F['has_speedbrake']))
+    F = R.round_data("R6")[0]; want.update(V_take_off=F['v_to'], V_land=F['v_land'], CAS_min=F['cas_min'], flaps_maneuver=F['flaps_maneuver'], bank_angle_max=F['bank'], has_speedbrake=str(F['has_speedbrake']))
     if F['aoa_to'] != 'math.rad(8)': want['AOA_take_off'] = None                    # any other angle: only "changed" is checked
     aero, eng = 'SFM_Data.aerodynamics.', 'SFM_Data.engine.'
     want.update({aero + k: F[k] for k in ('cx_gear', 'cx_flap', 'cy_flap', 'cx_brk')}); want[eng + 'Nmg'] = F['nmg']
@@ -187,6 +187,17 @@ def prove(outdir=None):
     check(not d and list(net.values()) == ['72', '950', '951', '952'], f'(r) default R6 test type against V224_MQ25H as flown (hang fix, lights on, bank 45): {len(mine)} values, differs in {d or "nothing but net_animation"}')
     text = R.test_type(src, 'V224_MQ25J', 'mq25j', ['has_speedbrake=true', 'cx_brk=0.05', 'bank=45'], 'r4', True); J = load((R.ROOT / 'flight/hangfix/servertype/V224_MQ25J/entry.lua').read_bytes())['types']['V224_MQ25J']
     check(all(k.startswith('net_animation') for k in diff(J, load(text)['types']['V224_MQ25J'])), '(r) FLIGHT keys has_speedbrake / cx_brk give V224_MQ25J (but for net_animation)')
+
+    import hashlib
+    for what, text, md in (('packaged R6 entry', R.packaged_entry(src, 'R6', 'r4', True, True, True, 'R6')[1], '2892026ad683687c9040f4b058730cc0'), ('whole R6 text', R.apply_r4(src, True, True, 'R6'), '570c02e06d44192cea5fd5e31a894f5f')):
+        check(hashlib.md5(text.encode()).hexdigest() == md, f'(r) {what} byte-identical to the one of the R6 export (md5 {md[:8]})')
+    for what, text, md in (('packaged R7 entry', R.packaged_entry(src, 'R7', 'r4', True, True, True, 'R7')[1], '29d8a02a9bf6eec43bb89bee424419ed'), ('whole R7 text', R.apply_r4(src, True, True, 'R7'), 'e8f303a3a1c8390a803f29a439977e8a')):
+        check(hashlib.md5(text.encode()).hexdigest() == md, f'(r) {what} byte-identical to the one of the R7 export (md5 {md[:8]})')
+    a, b = R.apply_r4(src, True, True, 'R7'), R.apply_r4(src, True, True, 'R8'); d = [(x, y) for x, y in zip(a.split('\n'), b.split('\n')) if x != y]; la, lb = load(a), load(b)
+    check(a.count('\n') == b.count('\n') and all(x.lstrip().startswith('--') for x, _ in d) and not diff(la['types']['V224_MQ25'], lb['types']['V224_MQ25']) and la == lb, f'(r) R8 text against R7: {len(d)} comment lines differ, 0 values, every type')
+    check(not R.PRIVATE.search(b), '(r) R8 text: no machine, server, home path, address or email')
+    six, seven = (load(R.packaged_entry(src, 'R7', 'r4', True, True, True, v)[1])['types']['V224_MQ25'] for v in ('R6', 'R7')); d = diff(six, seven)
+    check(len(d) == 2 and any('has_speedbrake' in k and v[1] == 'true' for k, v in d.items()) and any('cx_brk' in k for k in d), f'(r) R7 against R6: exactly the speed brake: {d}')
 
     # ---- (e) packaged copies
     for v in ('R3', 'R3_tangents'):

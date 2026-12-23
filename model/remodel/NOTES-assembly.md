@@ -139,3 +139,49 @@ Fuselage 23,218 triangles, hook 12 objects / 2,572 (budget 2,800), others as R4;
   (hkL shows 4 mm / 13 deg at worst; probably the seal on the same node: `check_hook_r5.py` finds nothing outside the skin).
 - **Strike, hook stowed** (struts extended / parked / compressed): belly blade 13.57 / 10.99 / 8.88, doors and skin 14.7 / 12.0 / 10.65.
 - **Open bay doors over the ground at +6 deg, mains compressed: 0.167 m** with the seals on the left doors (0.197 is the door edges alone); at +8 deg compressed they reach 11 mm into the ground.
+
+---
+# R6: release candidate, no moving surfaces (2026-12-23)
+
+R6 = the R5 airframe + raised hook + launch-bar curve + store turbine states + hook stencil + the R6 Lua. R7 = R6 + flaps, ailerons, spoilers, all-moving fins.
+
+**Two wing parts, one chain.** `part_wing_tail.py` is now a small selector: with an aircraft in the scene it takes the part that aircraft was built with; in an empty scene `MQ25_ROUND=R7` gives
+`part_wing_tail_cs.py`, anything else `part_wing_tail_r5.py`. That R5 file is byte for byte the one of the R5 export: md5 1f2c601b1689f169e147f526b64d0790 in `out_r5/pipe.log` (push list) and here.
+`pc_push_r6.sh` sends the R5 file itself under the name `part_wing_tail.py` and stops if it finds a moving surface in it. The other stages ask `hasattr(PW, 'SURF')` / `'fin_pivots'`; without them they work as in R5.
+
+| Family | Objects | Triangles | Budget |
+|---|---|---|---|
+| fuselage / wing_tail / gear | 9 / 6 / 43 | 23,218 / 19,720 / 19,074 | 28,000 / 23,500 / 20,500 |
+| store / hook / lights | 9 / 12 / 12 | 9,454 / 2,560 / 1,400 | 9,500 / 2,800 / 1,400 |
+| total | 91 | 75,426 | 85,700 |
+
+- Contract: 71 arguments. CONTRACT A18 / A19 and the "80" in NOTES-lua.md belong to R7; the checker follows the amend file of the build. New line C61 = the turbine's states. Visibility nodes on 4 and 8 must be exactly the four of the turbine.
+- `LAUNCH_BAR` shell: underside 5 mm below the bar's center line (was 30): 0.052 m over the ground at 85 = 1 with all struts compressed.
+- Stencil: `make_hook_stencil.py` -> `mq25_hook_stencil_dark.png`, left side, X -6.88 (photo -7.05: moved 0.17 m forward, clear of our frame line at x_ref 14.95). `livery_r.py` also finds art beside the scripts.
+- `check_r6.py`: bar at the game's poses, wings folding; for an R7 aircraft also the surface sweeps and light tests.
+
+---
+# R7: R6 + control surfaces (2026-12-23)
+
+Build on the Linux box with `MQ25_ROUND=R7` (first stage only; the later stages see what the aircraft has). 80 arguments, 65 moving nodes, 607 keys.
+
+| Family | Objects | Triangles | Budget |
+|---|---|---|---|
+| fuselage / wing_tail / gear | 9 / 16 / 43 | 23,218 / 20,020 / 19,074 | 28,000 / 23,500 / 20,500 |
+| store / hook / lights | 9 / 12 / 12 | 9,454 / 2,560 / 1,400 | 9,500 / 2,800 / 1,400 |
+| total | 101 | 75,726 | 85,700 |
+
+- **Contract.** `build_mq25_r.surface_args()` merges wing and fin nodes per argument (11 / 12 list one of each); `fins` in the amend file = what each fin strip rides on (C41).
+- **Paint** (`surf_r.surface_kinds`): cove around the flaperon noses and the end plates dark; spoiler bay = upper livery color x 0.62, no markings; spoiler undersides white, their edges and slits dark; noses and end faces skin.
+  AO without posing: outer panel baked with its surfaces hidden, flaperons and spoilers each baked alone, fins without their roots and the other way round. Insignia: a second entry in `decals_mq25_r.json`
+  on `spoiler_inL` with `"plane": "mq25_wing_tail_outerL"` (its plane is laid on the first part). Lines: spar .60 and ribs stop at the spoilers, rib 7.60, rivets at 0.75 chord.
+- **Shells do not follow the surfaces**: the outer wing cell stays whole.
+- `check_r6.py` on an R7 aircraft: A wing sweeps and light, B `tail_check`, C fold on deck with rudder +-1, elevator to +-1, aileron +-1, D launch bar.
+- `rlib.is_visual` now knows `WING_L.001` as a collision cell; before, it counted as visible in a final blend.
+
+---
+# R8: R7 without roll on the fins (2026-12-23)
+
+Owner, after watching R7: "only feed back i have is the roll on the tailerons things ... seems kinda funny". Fins: arguments 15 / 16 (pitch) and 17 / 18 (yaw) only; 11 / 12 turn the wing ailerons. Still 80 arguments,
+63 moving nodes. Build with `MQ25_ROUND=R8`, from the first stage: a blend made before still has the old nodes. R7 itself: only from `snap_r7/`.
+Hook stencil: border 28 px = 14 mm (was 12), z 0.04 (was 0.13), so all of it lies on one UV piece. The font of all stencils stays USN Stencil (owner's decision, 12-23).

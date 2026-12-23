@@ -29,10 +29,10 @@ def weights(parts, cls):
     for p in parts:
         n = p.name; w = np.ones(p.nf); c = cls[n]
         if n.startswith('mq25_store') or 'door' in n or n == 'mq25_fuselage_nozzle_dark': w[:] = W_SEE
-        if n in ('mq25_wing_tail_wingL', PW.FOLD_OUTER['L']) or 'fin' in n: w[c['under'] > .5] = W_SEE
+        if n in ('mq25_wing_tail_wingL', PW.FOLD_OUTER['L']) or 'fin' in n or S.is_surface(n) and n.endswith('L'): w[c['under'] > .5] = W_SEE
         if n == 'mq25_fuselage_body': w[p.fc[:, 0] < AFT_X] = W_SEE
         hid = c['well'] | (n in (*S.BAY_PARTS, 'mq25_fuselage_duct_dark'))
-        me = p.o.data; near = [q for q in parts if q is not p and q.name != S.TWIN.get(n) and S.TWIN.get(q.name) != n and (box[q.name][0] < box[n][1]).all() and (box[q.name][1] > box[n][0]).all()]
+        me = p.o.data; near = [q for q in parts if q is not p and not S.twins(n, q.name) and (box[q.name][0] < box[n][1]).all() and (box[q.name][1] > box[n][0]).all()]
         for i, f in enumerate(me.polygons):
             if hid[i]: continue
             fc, fn = p.fc[i], p.fn[i]
@@ -46,6 +46,9 @@ def weights(parts, cls):
                 if not any(trees[q.name].ray_cast(o, r, .06)[0] for q in near+[p]): ok = False; break
             hid[i] = ok
         if n.startswith(S.HOOK_SEEN): hid[:] = False                # doors 14 mm from the stowed hook, arm near the ceiling: in plain sight when open
+        if 'tail_fin' in n and hasattr(PW, 'fin_pivots'):                                         # R6: root ribs, 1.5 mm from each other at neutral, in sight when the fin turns
+            import part_tail_cs as T; co, ax = T.axis(PW); sd = np.array([1, -1 if n.endswith('R') else 1, 1]); hid[(np.abs(((p.fc*sd-np.array(co))@np.array(ax))) < .006) & (np.abs((p.fn*sd)@np.array(ax)) > .9)] = False
+        hid[c['seen']] = False                                      # R6: bay, cove, noses, end faces, undersides: shut away here, in sight when the surfaces move
         if c['joint'] is not None: hid[c['joint'] > 0] = False; w[c['joint'] > 0] = 1        # in plain sight when the wing is folded
         w[hid] = W_HID; out[n] = w
     return out
@@ -144,7 +147,7 @@ def main():
     parts = [S.Part(o) for o in vis]; cls = S.classify(parts); S.say('objects', len(parts)); W = weights(parts, cls); S.say('weights')
     marked = sum(p.seams().sum() for p in parts)
     for p in parts:
-        if S.is_wing(p.name): border(p, cls[p.name]['joint'])
+        if S.is_wing(p.name) or S.is_surface(p.name): c = cls[p.name]; border(p, c['kind']*10+(c['joint'] if c['joint'] is not None else 0))
     for p in parts: W[p.name], _ = tidy(p, W[p.name])
     first = None; cuts = []
     for step, ang in enumerate((55, 35, 22, None, 0)):

@@ -18,6 +18,8 @@ PT = {'C2A_Greyhound': dict(S=65.03, cya=.117, cy0=0, cym=1.2, cyf=1.0, vl=53.0)
 # R5 test types (hook in a belly bay): same numbers and gear, hook_point with the hook down (-6.127, -2.207) (remodel session 12:33)
 PT['V224_MQ25D'] = dict(PT['V224_MQ25C'], hook=(-6.127, -2.207)); PT['V224_MQ25DH'] = dict(PT['V224_MQ25D'])
 for _t in ('V224_MQ25G', 'V224_MQ25H', 'V224_MQ25J'): PT[_t] = dict(PT['V224_MQ25D'])
+# R6 (remodel session 15:33): hook raised, hook_point down at (-6.6083, -1.8434)
+for _t in ('V224_MQ25K', 'V224_MQ25KJ', 'V224_MQ25M', 'V224_MQ25MN'): PT[_t] = dict(PT['V224_MQ25D'], hook=(-6.6083, -1.8434))
 P = {}
 g0 = 9.80665
 

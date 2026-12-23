@@ -3,12 +3,13 @@
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """OMM pack for the REMODELED MQ-25 (usage and refusals: NOTES-package.md).
 python3 build_mq25_r_ozp.py R4 --src DIR [--edm PATH] [--variant NAME] [--thumb PNG] [--entry auto|r3|r4] [--entry-only FILE]
+python3 build_mq25_r_ozp.py v0.33 --release --src DIR --thumb PNG      the member package V224_MQ-25_Stingray_TEST_v0.33: only on the owner's word (NOTES-package.md)
 The entry.lua text comes from entry_r4.py."""
 import argparse, difflib, hashlib, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import entry_r4, eval_entry
+import entry_r4, eval_entry, release_text
 
 ROOT = Path(__file__).resolve().parents[2]
 MOD = ROOT / 'mod' / 'V224_Drones'
@@ -62,6 +63,14 @@ def choose_entry(asked, model):
     return rnd, rnd == 'r4' and bool(got)
 
 
+def entry_r4_unheader(entry):
+    """a packaged text back to the header words of the mod's file, which entry_r4.header() looks for"""
+    for a, b in (('declare_plugin("V224 MQ-25 TEST",', 'declare_plugin("V224 Drones",'), ('displayName   = _("V224 MQ-25 Stingray (TEST)")', 'displayName   = _("V224 Drones")'), ('shortName     = "V224 MQ-25 TEST"', 'shortName     = "V224 Drones"')):
+        if entry.count(a) != 1: die(f'packaged entry: {entry.count(a)} x {a}')
+        entry = entry.replace(a, b)
+    return entry
+
+
 def refuel_lines(data):
     return [l for l in data.split(b'\n') if b'refueling_points' in l]
 
@@ -81,25 +90,38 @@ def main():
     ap.add_argument('--thumb', type=Path, help='PNG for thumbnail.png')
     ap.add_argument('--entry', choices=('auto', 'r3', 'r4'), default='auto', help='which entry.lua; auto = r4 when the model has the carrier connectors')
     ap.add_argument('--entry-only', type=Path, metavar='FILE', help='write only the packaged entry.lua to FILE and stop: no package')
+    ap.add_argument('--release', action='store_true', help='member package: ver = vN.NN, name V224_MQ-25_Stingray_TEST_<ver>, plain EDM')
     a = ap.parse_args()
 
     for label, s in (('version', a.ver), ('--variant', a.variant)):
         if not re.fullmatch(r'[A-Za-z0-9._-]*', s): die(f'{label} {s!r}: only letters, digits, . _ - are allowed')
     if not a.ver: die('version is empty')
     name = f'V224_MQ-25_Stingray_REMODEL_TEST_{a.ver}{a.variant}'
-    if 'REMODEL_TEST' not in name: die(f'name {name} does not contain REMODEL_TEST')
+    if a.release:
+        if not re.fullmatch(r'v\d+\.\d+', a.ver): die(f'--release: version {a.ver!r}, want the form v0.30')
+        if a.ver not in release_text.TEXT: die(f'--release: write the text of {a.ver} in release_text.py first')
+        if a.variant or a.edm: die('--release: the plain DIR/mq25.edm only, no --edm and no --variant')
+        core = 'V224_MQ-25_Stingray_TEST'; old = [tuple(map(int, m.groups())) for p in OUT.glob(core + '_v*.ozp') if (m := re.fullmatch(re.escape(core) + r'_v(\d+)\.(\d+)\.ozp', p.name))]; mine = tuple(map(int, a.ver[1:].split('.')))
+        if any(v > mine for v in old): die(f'--release: {a.ver} is older than v{".".join(map(str, max(old)))} in {OUT}: Open Mod Manager would offer no update')
+        if not (a.thumb or a.entry_only): die('--release needs --thumb PNG (members see it in Open Mod Manager)')
+        name = f'{core}_{a.ver}'
+    elif 'REMODEL_TEST' not in name: die(f'name {name} does not contain REMODEL_TEST')
 
     model = a.edm or a.src / 'mq25.edm'
     dds = a.src / 'dds'
     if not model.is_file(): die(f'missing input file(s):\n  {model}')
     has = model.read_bytes(); fold, blur, spin = b'ar_mq25_wing_tail_fold_L' in has, b'mq25_turbine_blur' in has, b'ar_mq25_store_turbine_spin_pivot' in has      # what this model needs around it
     folded = next((p for p in (model.parent / 'mq25_folded.edm', a.src / 'mq25_folded.edm') if p.is_file()), None)       # beside --edm first (tan/)
-    rnd, cells = choose_entry(a.entry, model); crnd = a.ver[:2] if re.fullmatch(r'R[45]([^0-9].*)?', a.ver) else 'R6'       # R4 and R5 packages keep their own text
+    rnd, cells = choose_entry(a.entry, model); surf = b'ar_mq25_wing_tail_flap_in_L' in has; crnd = a.ver[:2] if re.fullmatch(r'R[4-8]([^0-9].*)?', a.ver) else 'R8' if surf else 'R6'       # every round keeps its own text
+    if rnd == 'r4' and surf != (crnd in ('R7', 'R8')): die(f'{model} has {"" if surf else "no "}moving wing surfaces, the {crnd} entry is for a model {"with" if crnd in ("R7", "R8") else "without"} them')
     src_entry = (MOD / 'entry.lua').read_bytes()
     plain, entry = entry_r4.packaged_entry(src_entry.decode('utf-8'), a.ver, rnd, fold, bool(folded), cells, crnd)
-    todo = entry_r4.defaults_used() if rnd == 'r4' and crnd == 'R6' else []
-    net = rnd == 'r4' and crnd == 'R6'                                    # R6 and later
-    if rnd == 'r4': print(f'entry text of round {crnd}' + (' (frozen, WITHOUT the client hang fix)' if crnd != 'R6' else ', with the client hang fix'))
+    if a.release:                                    # version 0.30 in the plugin, a line a member can read; the rest is the R6 text byte for byte
+        if rnd != 'r4' or crnd not in ('R6', 'R7', 'R8') or not cells or not folded or not fold: die('--release: the model is not a complete R6 or R7 model (carrier connectors, five cells, wing fold, folded static)')
+        entry = entry_r4.header(entry_r4_unheader(entry), 'V224 MQ-25 TEST', release_text.display(a.ver), a.ver[1:], release_text.INFO.format(n=a.ver[1:]))      # the plugin name stays: saved missions may refer to it
+    todo = entry_r4.defaults_used() if rnd == 'r4' and crnd == 'R8' else []
+    net = rnd == 'r4' and crnd in ('R6', 'R7', 'R8')                                    # R6 and later
+    if rnd == 'r4': print(f'entry text of round {crnd}' + (' (frozen, WITHOUT the client hang fix)' if crnd in ('R4', 'R5') else ', with the client hang fix' + (' and the speed brake' if crnd in ('R7', 'R8') else '')))
     for w in todo: print('WARNING', w)
     if a.entry_only:
         if (ROOT / 'mod') in a.entry_only.resolve().parents or OUT in a.entry_only.resolve().parents: die('--entry-only: not into mod/ or release/out/')
@@ -142,8 +164,11 @@ def main():
             + ('Folding wings on draw argument 8. ' if fold else '') + ('Extra static object for land: MQ-25 wings folded (Static > Structures). ' if folded else '') +
             ('The store turbine spins in flight (argument 41). ' if spin else '') +
             ('Carrier fields (catapult, arresting gear), launch bar on argument 85, hook on 25, struts and steering, revised flight numbers. ' if rnd == 'r4' else '') +
+            ('Flaps, ailerons and fins move. ' if b'ar_mq25_wing_tail_flap_in_L' in has else '') +
             ('The hook stows in a belly bay with doors. ' if b'ar_mq25_hook_doorpivot_L' in has else '') +
             'Replaces the MQ-25 TEST package (do not enable both).')
+    readme = f'# V224 MQ-25 Stingray REMODEL TEST {a.ver}\n\n{desc}\n'
+    if a.release: desc = ' '.join(release_text.TEXT[a.ver]); readme = f'# V224 MQ-25 Stingray {a.ver}\n\n' + '\n\n'.join(release_text.TEXT[a.ver]) + '\n'
     if ours:
         shutil.rmtree(B)
         ozp.unlink(missing_ok=True)
@@ -157,7 +182,7 @@ def main():
     xml = desc.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     (B / 'modpack.xml').write_text('<Open_Mod_Manager_Package>\n\t<install>%s</install>\n\t<category>Generic</category>\n'
                                    '\t<description>%s</description>\n</Open_Mod_Manager_Package>\n' % (INSTALL, xml))
-    (B / 'readme.md').write_text(f'# V224 MQ-25 Stingray REMODEL TEST {a.ver}\n\n{desc}\n')
+    (B / 'readme.md').write_text(readme)
     if a.thumb:
         from PIL import Image
         im = Image.open(a.thumb).convert('RGB'); im.thumbnail((512, 512)); im.save(B / 'thumbnail.png')
@@ -188,6 +213,11 @@ def main():
             f'carrier fields: {rnd == "r4"}, damage cells for hook, bar, wheels: {cells}, as the model has them': (b'LaunchBar' in packed) == (rnd == 'r4') and (b'"LAUNCH_BAR"' in packed) == cells,
             ('net_animation is exactly {72, 950, 951, 952}, and the model has the baked hose' if net else 'no net_animation'):
                 (re.findall(rb'net_animation = ([^\n]*?\}),', packed) == [b'{72, 950, 951, 952}'] and packed.count(b'net_animation') == 1 and b'ar_mq25_hose_j7slinky' in has) if net else b'net_animation' not in packed,
+            f'release: display name and version say {a.ver[1:]}': not a.release or (f'"{release_text.display(a.ver)}"'.encode() in packed and f'version       = "{a.ver[1:]}"'.encode() in packed),
+            f'release: no roll input on the fins from 0.33 on': not a.release or mine < (0, 33) or b'taileron' not in has,
+            f'release: no working name in what members read, no DLL or script: {a.release}': not a.release or not (b'REMODEL' in packed or 'REMODEL' in desc or any(n.lower().endswith(('.dll', '.exe')) or n.endswith('.lua') and not n.endswith(('entry.lua', 'description.lua')) for n in z.namelist())),
+            f'nothing of ours named in what is public (entry.lua, description, readme, liveries, models): {crnd}': crnd != 'R8' or not any(entry_r4.PRIVATE.search(t) for t in [packed.decode('utf-8'), desc, readme]+[z.read(n).decode('utf-8', 'replace') for n in z.namelist() if n.endswith('.lua')])
+                and not any(w in z.read(n) for n in z.namelist() if n.endswith('.edm') for w in (b'/home/', b'192.168.', b'E:/Blender', b'E:\\Blender', b'C:\\Users')),
             f'entry.lua parses ({lua_parses(packed)[1]})': lua_parses(packed)[0],
             f'wing fold in entry.lua: {fold}, as the model has it': (b'FoldableWings' in packed) == fold,
             f'folded static: {bool(folded)}, declared and shipped': (b'"V224_MQ25_folded"' in packed) == bool(folded) == (base + 'Shapes/mq25_folded.edm' in z.namelist()),

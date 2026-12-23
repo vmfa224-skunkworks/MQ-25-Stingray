@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
-"""Pivot of the all-moving fins from web2/nimitz_2.jpg (T1 on USS Nimitz, both fins turned trailing edge down). numpy only.
+"""RESULT NOT USED for the pivot (see NOTES-tail-cs.md): too sensitive to where our fins sit. The camera (chL left out: it is the nozzle lip) is good to 1.7 px.
+Pivot of the all-moving fins from web2/nimitz_2.jpg (T1 on USS Nimitz, both fins turned trailing edge down). numpy only.
 1. camera from body points (model geometry). 2. pivot chord fraction p and both fin angles from the fin corners, given that camera (camera free too, body points weighted).
 3. independent of the angles: in the cut plane the fixed stub's trailing corner S and the turned fin's trailing corner T lie at the same distance from the pivot."""
 import numpy as np, math
-B = {'nose': ((7.75, 0, 0), (2955, 1283)), 'wtLE': ((-1.10, -11.45, 1.07), (3503, 1430)), 'wtTE': ((-1.95, -11.45, 1.07), (3490, 1441)), 'nzTL': ((-7.63, .69, .61), (2243, 1396)),
+B = {'nose': ((7.75, 0, 0), (2955, 1283)), 'wtLE': ((-1.10, -11.45, 1.07), (3511, 1429)), 'wtTE': ((-1.95, -11.45, 1.07), (3480, 1442)), 'nzTL': ((-7.63, .69, .61), (2243, 1396)),
      'nzTR': ((-7.63, -.69, .61), (2359, 1413)), 'chR': ((-7.75, -.97, .30), (2374, 1449)), 'chL': ((-7.75, .97, .30), (2201, 1418))}
 OBS = {'L': dict(tLE=(2048, 1262), tTE=(1973, 1329), rTE=(2191, 1446), sTE=(2203, 1404)), 'R': dict(tLE=(2735, 1364), tTE=(2694, 1431), rTE=(2452, 1481), sTE=(2441, 1441))}
 def fin_at(y): x = -5.85-.2*(y-1.70)/3; te = -7.25-.15*(y-1.05)/3.65; return x, x-te, 1.45-(4.7-y)*.334
@@ -34,8 +35,8 @@ def lm(f, q, n=300):
     return q, r, J
 if __name__ == '__main__':
     q, r, _ = lm(lambda q: resid(q, False, 1), np.array([0, 0, 0, 0, 0, .9, .33])); print('camera from body points: px', dict(zip(B, np.round(r.reshape(-1, 2), 1).tolist())), 'distance %.0f m' % (q[5]*100))
-    for w in (1, .5, .25):
-        for drop in ((), ('RsTE', 'LsTE'), ('wtLE', 'wtTE'), ('LrTE', 'RrTE'), ('chL', 'chR'), ('RtLE', 'RtTE', 'RrTE', 'RsTE'), ('LtLE', 'LtTE', 'LrTE', 'LsTE')):
+    for w in (1, .5):
+        for drop in ((), ('RsTE', 'LsTE'), ('wtLE', 'wtTE'), ('LrTE', 'RrTE'), ('chL', 'chR')):
             f = lambda q: resid(q, True, w, drop); Q, r, J = lm(f, np.array([*q, .33, 3, 3, 1.45])); C = np.linalg.pinv(J.T@J)*(r@r)/max(len(r)-11, 1)
             print(f'weight {w} without {drop}: pivot {Q[7]:.3f} +-{C[7,7]**.5:.3f}  angles L {Q[8]*10:.1f} R {Q[9]*10:.1f}  rms {math.sqrt(r@r/len(r)):.2f} px')
     Q, r, J = lm(lambda q: resid(q, True, .5), np.array([*q, .33, 3, 3, 1.45])); print('residual', np.round(r[:-1].reshape(-1, 2), 1).tolist())

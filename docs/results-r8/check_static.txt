@@ -1,0 +1,9 @@
+ok   S1 arguments none, animated types in the string table none; node types {'model::Node': 1}
+ok   S2 materials {'DrogueGlow': ('def_material', 0, [(0, 'mq25_drogue'), (8, 'mq25_drogue')]), 'Drogue': ('def_material', 0, [(0, 'mq25_drogue')]), 'Airframe': ('def_material', 0, [(0, 'mq25_navy_tps'), (1, 'mq25_nm'), (13, 'mq25_roughmet')])} = the aircraft's
+ok   S3 triangles {'DrogueGlow': 1400, 'Drogue': 1564, 'Airframe': 73584}, blend {'Drogue': 1564, 'Airframe': 73590, 'DrogueGlow': 1400}, aircraft in this pose {'Airframe': 73582, 'DrogueGlow': 1400, 'Drogue': 1564} (the exporter drops slivers)
+ok   S4 FOLDED WIDTH 9.400 m, HEIGHT 4.551 m, length 15.800 m; lowest y +0.0000
+ok   S5 15 shells, 240 triangles, [-7.58  0.08 -4.68]..[7.73 4.55 4.65]: ['mq25_folded_6_LEFT_GEAR_BOX_collision', 'mq25_folded_7_RIGHT_GEAR_BOX_collision', 'mq25_folded_2_FRONT_GEAR_BOX_collision', 'mq25_folded_0_CREW_1_collision', 'mq25_folded_3_FUSELAGE_TOP_collision', 'mq25_folded_1_ENGINE_collision', 'mq25_folded_11_WING_L_collision', 'mq25_folded_12_WING_L_001_collision', 'mq25_folded_13_WING_R_collision', 'mq25_folded_14_WING_R_001_collision', 'mq25_folded_8_WHEEL_F_collision', 'mq25_folded_9_WHEEL_L_collision', 'mq25_folded_10_WHEEL_R_collision', 'mq25_folded_5_LAUNCH_BAR_collision', 'mq25_folded_4_HOOK_collision']
+ok   S6 static against the posed aircraft: worst vertex 0.08 mm, back 0.08 mm
+ok   S7 connectors none, fake lights 0
+STATIC counts: 1 nodes, 3 render nodes, 76548 triangles, 65825 vertices, 4311262 B
+STATIC ok

@@ -59,6 +59,8 @@ for o in shells:
 if name == 'mq25' and bpy.data.objects.get('mq25_hook_pivot'):
     have = {int(o.animation_data.action.name.split('_')[0]) for o in bpy.data.objects if o.animation_data and o.animation_data.action and o.animation_data.action.name.split('_')[0].isdigit()}
     gone = {1, 2, 4, 6, 8, 25, 85, 101, 102, 103} - have
+    if bpy.data.objects.get('mq25_wing_tail_rudder_L'): gone |= {15, 16, 17, 18} - have                      # R6: fins
+    if bpy.data.objects.get('mq25_wing_tail_flap_in_L'): gone |= {9, 10, 11, 12, 21} - have                  # R6: flaps, ailerons, spoilers
     if gone: die(f'no action for argument {sorted(gone)}: run fold_parent_r.py before this stage')
 
 # ---------- checks + map lookup (before the Principled node goes) ----------

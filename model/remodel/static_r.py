@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout as L
 # gear down, doors open, wings folded; struts at the PARKED value (argument 0 would hang the legs 0.2 m low), wheels straight, hook and launch bar stowed;
 # 42 = 0 hose stowed, 72 = 0 lamps off
-POSE = {0: 1.0, 3: 1.0, 5: 1.0, 8: 1.0, 1: L.GEAR_PARKED['nose'], 4: L.GEAR_PARKED['main'], 6: L.GEAR_PARKED['main'], 2: 0.0, 25: 0.0, 85: 0.0}
+POSE = {0: 1.0, 3: 1.0, 5: 1.0, 8: 1.0, 1: L.GEAR_PARKED['nose'], 4: L.GEAR_PARKED['main'], 6: L.GEAR_PARKED['main'], 2: 0.0, 25: 0.0, 85: 0.0}      # every argument not named here is 0 too: moving surfaces of R7 neutral
 CELLS = {'FUSELAGE_TOP', 'CREW_1', 'ENGINE', 'WING_L', 'WING_R', 'FRONT_GEAR_BOX', 'LEFT_GEAR_BOX', 'RIGHT_GEAR_BOX', 'HOOK', 'WHEEL_F', 'WHEEL_L', 'WHEEL_R', 'LAUNCH_BAR'}
 MATS = {'Airframe', 'Drogue', 'DrogueGlow'}
 

@@ -14,7 +14,7 @@ Player: F/A-18C, cold, Andersen spot 65, about 240 km from the ship. He watches 
 import sys
 from pathlib import Path
 import dcs
-from dcs import mapping, task, planes, ships
+from dcs import action, mapping, task, triggers, planes, ships
 from dcs.mission import StartType
 from dcs.point import MovingPoint, PointAction, PointProperties
 
@@ -62,6 +62,10 @@ def brief_trap(typ):
             'wings fold 4:55 to 5:20 - parks at the back of the deck 6:20 - engine off 6:50. If it comes in fast and wide it goes around and tries again by itself: add about 6 minutes per try.')
 
 
+def start_script(m, path):
+    t = triggers.TriggerStart(comment='log'); t.actions.append(action.DoScriptFile(m.map_resource.add_resource_file(path))); m.triggerrules.triggers.append(t)
+
+
 def land_on(g, ship):
     mp = MovingPoint(ship.position); mp.type = 'Land'; mp.action = PointAction.Landing
     mp.helipad_id = mp.link_unit = ship.id; mp.alt = mp.speed = 0; mp.ETA_locked = False; mp.properties = PointProperties()
@@ -82,7 +86,7 @@ def brief_try(typ, what):
             'If it does not land after two tries, quit.')
 
 
-def build(name, which, cls, lights, home=False, near=False, what=None, trap=False):
+def build(name, which, cls, lights, home=False, near=False, what=None, trap=False, script=None, text=None, title=None):
     m = dcs.Mission(terrain=dcs.terrain.MarianaIslands())
     usa = m.country('USA'); s0 = mapping.Point(*(NEAR if home or near else (SHIP_X, SHIP_Y)), m.terrain); ap = m.terrain.airports['Andersen AFB']
     sg = m.ship_group(usa, SHIP, ships.CVN_71, s0, heading=SHIP_HDG)
@@ -103,7 +107,8 @@ def build(name, which, cls, lights, home=False, near=False, what=None, trap=Fals
     h = m.flight_group_from_airport(usa, 'PLAYER', planes.FA_18C_hornet, ap, maintask=task.CAP, start_type=StartType.Cold, group_size=1,
                                     parking_slots=[s for s in ap.parking_slots if s.slot_name == '65'])
     h.units[0].name = 'PLAYER'; h.units[0].skill = dcs.unit.Skill.Player
-    m.set_sortie_text('Deck watch ' + which); m.set_description_text(brief_trap(cls.id) if trap else brief_launch(cls.id, lights) if home else brief_try(cls.id, what) if what else brief(which, cls.id, lights))
+    m.set_sortie_text(title or 'Deck watch ' + which); m.set_description_text(text if text else brief_trap(cls.id) if trap else brief_launch(cls.id, lights) if home else brief_try(cls.id, what) if what else brief(which, cls.id, lights))
+    if script: start_script(m, script)
     m.start_time = m.start_time.replace(hour=11, minute=0)
     out = K / name; m.save(str(out)); print('saved', out)
 
@@ -112,4 +117,5 @@ RUNS = {'T': ('224_DeckWatch_T_mq25f.miz', 'T (F)', V224_MQ25F, 'off', False, Fa
         'LF': ('224_DeckWatch_L_mq25f.miz', 'L (F)', V224_MQ25F, 'off', True), 'LG': ('224_DeckWatch_L_mq25g.miz', 'L (G)', V224_MQ25G, 'on', True),
         'F': ('224_DeckWatch_F_mq25f.miz', 'F', V224_MQ25F, 'off'), 'G': ('224_DeckWatch_G_mq25g.miz', 'G', V224_MQ25G, 'on'),
         'H': ('224_DeckWatch_H_mq25h.miz', 'H', V224_MQ25H, 'on', False, True, 'banks up to 45 degrees'), 'J': ('224_DeckWatch_J_mq25j.miz', 'J', V224_MQ25J, 'on', False, True, 'banks up to 45 degrees, with a speed brake')}
-for r in sys.argv[1:] or ['T']: build(*RUNS[r])
+if __name__ == '__main__':
+    for r in sys.argv[1:] or ['T']: build(*RUNS[r])

@@ -125,5 +125,14 @@ later in `FLIGHT` or `layout.py`. `--prove` compares them byte for byte with the
 **Layout changes of R6** (hook 59 deg and its new down point, longer launch bar on a keyed curve): no text of ours quotes them. `LAUNCH_BAR_CONNECTED` is still 0.80. In the stroke the game
 holds 0.72 to 0.745, not 0.80 (run 12), whatever the Lua says.
 
-**Checker, for the assembly worker (A18 to A21):** C20 = the 71 of R5 + 9, 10, 11, 12, 15, 16, 17, 18, 21 = 80, none missing, none extra; keys of 11, 12, 15 to 18 cover -1..1, those of 9, 10, 21
+**Checker, for the assembly worker (A18 to A21; the 80 is R7, R6 has 71):** C20 = the 71 of R5 + 9, 10, 11, 12, 15, 16, 17, 18, 21 = 80, none missing, none extra; keys of 11, 12, 15 to 18 cover -1..1, those of 9, 10, 21
 hold still from -1 to 0 and move to 1; sides and senses as in A18; every surface neutral at 0; arguments 950, 951, 952 required, no longer optional.
+
+## R7 (2026-12-23): the speed brake
+R7 = the R6 text with `has_speedbrake = true` and `cx_brk = 0.05`, nothing else (`--prove`, line (r)). R6 is frozen in `ROUNDS` as exported; its texts are pinned by md5. The command line default stays R6: use `--round R7`.
+- Why: the R7 model has the spoilers on argument 21, and the server measured on V224_MQ25J that the game moves 21 once the type has a speed brake: out for about 35 s in the pattern slow-down
+  (206 to 140 kt), and on every landing from 14 m above the runway through the roll-out (orchestrator, 12-23). J's deck run was still flying when this was written.
+- The reference photos show the spoilers: panels on the outer wing's upper side in four pictures (`SCOPE-CONTROL-SURFACES.md`, "Spoilers"). No photo shows them used as a speed brake in flight.
+- The packer picks the round by the package version (R4 to R7) and refuses an R7 entry on a model without moving surfaces, and the other way round.
+
+**R8 (2026-12-23)** = R7's text, live (`--round R8`); R7 is frozen in `ROUNDS`, pinned by md5 in `--prove`. The fins' roll input was model only; no Lua change.

@@ -77,71 +77,19 @@ names. If no livery applies, DCS looks for the model's own names and finds the o
 Rounds: `build_mq25_watch_ozp.py [R4|R5] [OUTDIR]`, default R4; what differs is in its `ROUNDS` table. R5 = `..._R5_watch` with V224_MQ25D / V224_MQ25DH, textures `mq25_r5w_*`, install folder `V224_MQ25_R5_WATCH_TEST_224`.
 The R4 package rebuilt with the new script (into a scratch folder, file times set to the shipped ones) is byte-identical to the shipped .ozp.
 
-## Release candidate (plan only, 2026-12-23; nothing built, nothing published)
+## v0.30 is TAKEN (2026-12-23 15:02)
 
-Owner: "when can we ship the mod? without the hose physics?" and "yes do it. that's fine he needs to release an r6" (to the hose session). Publishing needs his word at the time.
+`release/out/V224_MQ-25_Stingray_TEST_v0.30.ozp` = the R5H package's files under the update name (`build_mq25_r5h_ozp.py --release v0.30`), owner: "now its a replacement release".
+**The R6 release must therefore be v0.31 or higher**, wherever the plan below says v0.30.
 
-### Name and contents
-
-| Item | Value | Why |
-|---|---|---|
-| Package | **`V224_MQ-25_Stingray_TEST_v0.30.ozp`**, Coremods (Saved Games), Generic | Open Mod Manager offers an update only when the text before the version is exactly the same and the number is higher. Members have `..._TEST_v0.21`; v0.22 was built but never published, so skip it |
-| Without "TEST" | not in this step | A new name is a new package to OMM: no update is offered, and both could be enabled at once over the same files. If he wants it, members must remove v0.21 first |
-| `<install>` | `V224_MQ25_TEST_224`, unchanged | same as v0.21 |
-| Folder, plugin name | `Mods/aircraft/V224_MQ25`, "V224 MQ-25 TEST", unchanged | same folder = replaced, not doubled. A mission saved in the editor may list the plugin by name as a required module [inference], so keep it |
-| Type, shape | **`V224_MQ25`**, `mq25` | existing missions name the type |
-| Livery folders | `navy_tps`, `navy_gray`, `navy_test_orange`, unchanged | missions name them |
-| New in it | `Shapes/mq25_folded.edm` + static object `V224_MQ25_folded`; `mq25_nm`, `mq25_roughmet`, `mq25_turbine_blur`; the R6 entry | |
-| Hose | the game's own. `net_animation = {72, 950, 951, 952}`: prepared for a server-side hose animation, off by default. **No DLL, hook or driver is in the package** | |
-| Size | about 121 MB (R5), v0.21 has 73 MB | |
-
-The packer needs one change before this: today it insists on `REMODEL_TEST` in the name. Add a release mode that sets the name and version above, member-readable text and a thumbnail
-(`--thumb`; v0.21 had one). All other checks stay.
-
-**Plain or tangents EDM: plain.** Everything he has watched up close and approved in pictures and video is the plain file, and so are the freeze runs. The tangents file has only been seen in the
-hose flights on R3. Changing it now would restart the client tests for no known gain.
-
-### What it meets on a PC
-
-| Already there | Effect | Action |
-|---|---|---|
-| v0.21 from OMM | replaced: same package, install folder, type, shape and file names | update in OMM |
-| `V224_MQ-25_Stingray_REMODEL_TEST_R*` | same folder, type, shape and static name | disable it first. As far as recorded, none is installed anywhere |
-| `V224_MQ25C`, `CH`, `F`, `G`, `H`, `J` | no clash: own types, shapes and texture names (`mq25_r4w_*`, `mq25_r5h?_*`) | delete; not needed any more |
-| `V224_MQ25N` (types N and P) | no clash: own names (`mq25n_r3_*`) | the hose session's; leave |
-| `v224_fakelight.dds` | one name in all of them, same bytes since v0.16 | none; do not change that file in R6 |
-| A hand-copied `V224_MQ25` folder, or changed files in it | OMM backs up and restores what it finds. His PC once had a hand-changed `mq25.edm` in that folder | check his folder before the update |
-| `V224_Drones` v0.19 or older | contains its own `V224_MQ25`: the same type twice | update the drones pack to v0.20 or later |
-| Old textures with new names | the model needs the DDS of its own build; the same file names carry new paint | never mix files by hand |
-
-**Servers and clients must change together.** The type definition changes a lot (gear points, flight numbers, cells). Every server that has `V224_MQ25` (test server A and test server B at least) needs the
-same version at the same time, with a DCS restart, on the owner's word. Missions of other groups that use the type get the new behavior too.
-
-**Existing missions:** the tanker's type, tasks, refueling point and TACAN fields are unchanged. New: it banks up to 45 degrees in turns, as the stock S-3B Tanker does; deck start and recovery work.
-
-### Before publishing
-
-| # | Must be true | State 2026-12-23 14:30 |
-|---|---|---|
-| 1 | R6 model built and exported; every contract, chain, fold, light and static check passes; `--prove` ALL OK | model open; Lua done |
-| 2 | R6 package built by the packer, all checks ok, `omx` validation ok | open |
-| 3 | Server, R6 type: runway take-off and landing, taxi, fold | R5 H run in progress |
-| 4 | Server, R6 type: launch and trap | H (R5) trapped on its first arrival |
-| 5 | **Lights-on freeze test on his PC** (mission C, V224_MQ25G). The release has the lights on; the clean runs were with the lights OFF | open as far as I know |
-| 6 | R6 itself watched on his PC: landing, take-off, deck. New geometry, new surfaces | open |
-| 7 | **Multiplayer watch on a client**, near the ground and on the deck | open; the last one (R4) froze |
-| 8 | Refueling contact from the released type, by a player and by an AI, turns at 45 deg included | open for this Lua; the refueling point is unchanged |
-| 9 | Speed brake decided. Without it the spoilers never move: say so in the text, or switch it on and re-fly 3, 4 and 8 | waits for the J run |
-| 10 | Update from v0.21 tried in OMM on one PC, then uninstall | open |
-| 11 | Servers' update planned for the same hour | open |
-| 12 | The owner's word to publish | open |
-
-### What shipping the MQ-25 alone leaves unfixed (the drones are a separate decision)
-- The V224 Drones pack keeps the same template: zero nozzle size, fire points at the origin, no crew entry, no wreck fire, no radio, for all 9 drones.
-- The jets in it (Shahed-238, S-70, GJ-11, Kaman-22) also share the MQ-25's engine type, so they are the likeliest to freeze a client near the ground. Nobody has tested this.
-- The fix is written, `flight/hangfix/entry_template_hangfix.diff`, unflown and not applied. **Apply it only to a drones pack:** together with the R6 entry it would need a merge.
+## Release packages
 
 ### Release mode (built 2026-12-23, never run to a package)
 `python3 build_mq25_r_ozp.py v0.30 --release --src out_r6 --thumb PNG` makes `V224_MQ-25_Stingray_TEST_v0.30`. Same checks as the test packages, and it refuses: a version not of the form vN.NN or lower than one in
 `release/out/`, `--edm` / `--variant` (plain EDM only), a model that is not a complete R6 one, no thumbnail, "REMODEL" anywhere in the entry or the description, a DLL, EXE or extra Lua file.
 The entry is the R6 text except `version` and `info`. The description names moving surfaces only when the model has them (R6 has none), and then says "The spoilers do not move yet" while `has_speedbrake` is false. `--entry-only FILE` shows the entry without building.
+
+## Texts of the member packages: `release_text.py` (2026-12-23 15:4x)
+
+`--release` takes the display name, the info line, readme and `modpack.xml` description from `release_text.py`. Every version needs its own entry there; without one the packer stops. **R7: write its text
+before packing** (control surfaces now move; say what was really tested). v0.31 = the R6 model with v0.30's definition, packed from `snap_r6/model/remodel/`.

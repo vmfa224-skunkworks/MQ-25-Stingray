@@ -61,7 +61,7 @@ def orange(p, P, under, px):
     """0..1 mask of the test aircraft's orange"""
     x, y = P[:, 0], np.abs(P[:, 1]); soft = lambda d: np.clip(d/px+.5, 0, 1)
     if p.name.startswith('mq25_fuselage') and '_dark' not in p.name: return soft(x-NOSE_CAP_X)
-    if S.is_wing(p.name):
+    if S.is_wing(p.name) or S.is_surface(p.name):
         t = (y-L.WING_ROOT['y'])/(L.WING_TIP['y']-L.WING_ROOT['y']); f = (L.WING_ROOT['le_X']+(L.WING_TIP['le_X']-L.WING_ROOT['le_X'])*t-x)/(L.WING_ROOT['chord']+(L.WING_TIP['chord']-L.WING_ROOT['chord'])*t)
         low = soft(y-(L.HALF_SPAN-(L.HALF_SPAN-WING_LOW_TE_Y)*np.clip(f, 0, 1.05))); return np.where(under > .5, low, soft(y-WING_TOP_Y))
     if 'tail_fin' in p.name:
@@ -75,6 +75,7 @@ def main():
     dec = json.load(open(S.opt('--decals', os.path.join(here, 'decals_mq25_r.json')))); livs = S.opt('--liveries', ','.join(S.LIVERIES)).split(','); os.makedirs(os.path.join(out, 'base'), exist_ok=True)
     if '--gpu' in S.args(): S.say('--gpu: this stage does not bake, nothing to speed up')
     for d in dec:
+        if not os.path.exists(os.path.join(A, d['img'])) and os.path.exists(os.path.join(here, d['img'])): d['img'] = os.path.join(here, d['img'])      # art of the remodel lies beside the scripts
         if not os.path.exists(os.path.join(A, d['img'])): S.die('no art file '+os.path.join(A, d['img']))
     parts = [S.Part(o) for o in S.visual()]; cls = S.classify(parts); R = S.Raster(parts, size); S.say('raster', len(R.pix)); src = S.grow(R.own, size, 16); have = src >= 0; S.say('margins')
     col = {l: np.zeros((len(R.pix), 3), np.float32) for l in livs}; mark = {l: np.zeros(len(R.pix), bool) for l in livs}; trees = {}
@@ -83,12 +84,13 @@ def main():
         for l in livs:
             r = RECIPES[l]; c = np.where(un[:, None] > .5, np.array(r['under'], float), np.array(r['base'], float)); c = np.where((k == S.WHITE)[:, None], COL_WHITE, c); c = np.where((k == S.DARK)[:, None], COL_DARK, c); c = np.where((k == S.METAL)[:, None], COL_METAL, c); c = np.where((k == S.STEEL)[:, None], COL_STEEL, c); c = np.where((k == S.LIP)[:, None], COL_LIP, c)/255
             if 'orange' in r: o = (orange(p, P, un, px)*(k == S.SKIN))[:, None]; c = c*(1-o)+np.array(r['orange'])/255*o
-            q = S.in_gap(cls[p.name], t, w, px)[:, None]; c = c*(1-q)+np.array(COL_EDGE if 'door' in p.name else COL_GAP)/255*q
+            c = np.where((k == S.BAY)[:, None], c*.62, c); q = S.in_gap(cls[p.name], t, w, px)[:, None]; c = c*(1-q)+np.array(COL_EDGE if 'door' in p.name else np.array(r['base'])*.6 if 'spoiler' in p.name else COL_GAP)/255*q
             if 'seal' in p.name: c[:] = np.array(COL_SEAL)/255
             for d in dec:
                 if d['livery'] != l or d['on'] != p.name: continue
-                if p.name not in trees: trees[p.name] = p.bvh()
-                q = Plane(p, d.get('proj', 'side'), d['x'], d['z'] if d.get('proj', 'side') == 'side' else d['y'], d.get('side', 1), d['w'], d['h'], trees[p.name])
+                on = d.get('plane', p.name)                                              # a marking over two parts: its plane is laid on the first
+                if on not in trees: trees[on] = next(o for o in parts if o.name == on).bvh()
+                q = Plane(p, d.get('proj', 'side'), d['x'], d['z'] if d.get('proj', 'side') == 'side' else d['y'], d.get('side', 1), d['w'], d['h'], trees[on])
                 near = (np.abs(P-q.c).max(1) < max(d['w'], d['h'])); i = np.nonzero(near & (k == S.SKIN))[0]; i = i[q.ok(P[i], p.tn[t[i]])]; u, v = q.uv(P[i]); s = (np.abs(u) < d['w']/2) & (np.abs(v) < d['h']/2); i, u, v = i[s], u[s], v[s]
                 if not len(i): S.say('DECAL MISSES', d); continue
                 s = sample(art(os.path.join(A, d['img']), np.median(g[t[i]]), d['w']), u/d['w']+.5, v/d['h']+.5); al = d.get('opacity', 1); c[i] = c[i]*(1-s[:, 3:]*al)+s[:, :3]*al

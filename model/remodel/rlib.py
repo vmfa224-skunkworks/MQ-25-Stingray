@@ -893,7 +893,7 @@ SHELL_NAMES = {'FUSELAGE_TOP', 'CREW_1', 'ENGINE', 'WING_L', 'WING_R', 'FRONT_GE
 
 
 def is_visual(o):
-    if o.type != 'MESH' or o.name in SHELL_NAMES or o.name.endswith('_collision') or not len(o.data.polygons): return False
+    if o.type != 'MESH' or o.name.split('.')[0] in SHELL_NAMES or o.name.endswith('_collision') or not len(o.data.polygons): return False
     return True
 
 

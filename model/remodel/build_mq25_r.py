@@ -93,13 +93,34 @@ def hook_turns():
     return {'ar_'+CR.HOOK_PIVOT: [(-1, 0), (h['arm_from'], 0), (1, -h['swing_deg'])], p+'R': r, p+'FR': r, p+'L': l, p+'FL': l}
 
 
+TURBINE_ARGS = dict(gear=0, strut=L.ARG_STRUT['right'], fold=PW.WING_FOLD_ARG)
+TURBINE_VIS = dict(strut=['v_mq25_store_turbine', 'v_mq25_store_turbine_air'], fold=['v_mq25_store_turbine_cold', 'v_mq25_store_turbine_unfolded'])      # EDM visibility nodes; nothing else may be shown or hidden by these two
+TURBINE_ACTS = {'': 'strut', '_spin': 'gear', '_blur': 'gear', '_air': 'strut', '_cold': 'fold', '_unfolded': 'fold', '_blur_air': 'gear'}      # mq25_store_turbine<name>: argument that shows or hides it
+
+
 def carrier_args():
     """added_args of A11; turn = one whole turn, sweep = [deg at the first key, deg at 0, deg at 1] of a plain turn;
     turns = {node: [(argument value, deg)]}, straight between (R5: hook and its four bay doors). A file of R4 has a sweep on 25, one of R5 turns: the checker follows the file"""
     A = {}
     for a in (*L.ARG_STRUT.values(), L.ARG_STEER, L.ARG_HOOK, L.ARG_LAUNCH_BAR, *L.ARG_WHEEL.values()): A[str(a)] = dict(carrier=True, nodes=edm_nodes_of(a), lo=-1 if a == L.ARG_STEER else 0, amendment='A11')
     for a in L.ARG_WHEEL.values(): A[str(a)].update(deg=360, node=next(iter(A[str(a)]['nodes'])))
-    s = CR.PG.STEER_DEG; A[str(L.ARG_STEER)]['sweep'] = [-s, 0, s]; A[str(L.ARG_HOOK)]['turns'] = hook_turns(); A[str(L.ARG_LAUNCH_BAR)]['turns'] = {'ar_mq25_gearlaunchbar_N': [list(q) for q in CR.PG.BAR['curve']]}
+    s = CR.PG.STEER_DEG; A[str(L.ARG_STEER)]['sweep'] = [-s, 0, s]; A[str(L.ARG_HOOK)]['turns'] = hook_turns(); A[str(L.ARG_LAUNCH_BAR)]['turns'] = {'ar_mq25_gearlaunchbar_N': CR.PG.BAR['curve']}      # R6: a curve, 22 keys
+    A[str(TURBINE_ARGS['strut'])]['vis'] = TURBINE_VIS['strut']; return A
+
+
+def fin_args():
+    """{side: arguments that turn that fin}, read from part_tail_cs: what the strips on the fins ride on (C41)"""
+    import part_tail_cs as T
+    return {k: sorted({int(nm.split('_')[0]) for _, nm, _ in T.specs() if nm.endswith('_'+s)}) for s, k in (('R', 'right'), ('L', 'left'))}
+
+
+def surface_args():
+    """added_args of A18: fins (part_tail_cs) and, once the wing part has them, flaps, ailerons, elevons, spoilers. One argument may turn nodes of both."""
+    if not hasattr(PW, 'fin_pivots'): return {}                     # R6: no moving surfaces
+    import part_tail_cs as T
+    A = PW.surface_contract() if hasattr(PW, 'surface_contract') else {}
+    for p, nm, deg in T.specs():
+        s = A.setdefault(nm.split('_')[0], dict(carrier=True, nodes={}, lo=-1, turns={}, amendment='A18')); s['lo'] = -1; s['nodes']['ar_'+p.name] = 'rot'; s['turns']['ar_'+p.name] = [(-1, -deg), (0, 0), (1, deg)]
     return A
 
 
@@ -178,7 +199,7 @@ def main():
     mat = airframe_material(out); mods = build_parts(mat)
     if 'fuselage' not in mods or 'wing_tail' not in mods: die('no fuselage or no wing_tail: nothing to hang the lights and cells on')
     if 'gear' not in mods or 'hook' not in mods: die('no gear or no hook: R4 needs both')
-    CR.actions(False)
+    CR.actions(False); PW.fold_actions(False)      # before anything is measured: frame 200 would fold the wings and deflect the fins
     sc.frame_set(200); bpy.context.view_layer.update(); P = LP.points(); bano = LP.connectors(P); fake = LP.fake_lights(P)
     fixed = dict(Engine_1=L.ENGINE_1, REFUEL_DROGUE=L.REFUEL_DROGUE, Pylon1=L.PYLON1)
     PW.fold_actions(False)                                          # wings spread at every frame, see SAVED STATE above
@@ -189,7 +210,7 @@ def main():
     for n in GEAR_CELLS:                                            # the gear cells come without a material slot
         if n in bpy.data.objects and not bpy.data.objects[n].data.materials: bpy.data.objects[n].data.materials.append(mat)
     for o in bpy.data.objects:                                      # what the later stages and the exporter count on
-        if o.type == 'MESH' and [m.name for m in o.data.materials if m] != ['TurbineBlur' if o.name.startswith('mq25_store_turbine_blur') else 'Airframe']: die(f'{o.name}: materials {[m and m.name for m in o.data.materials]}, want Airframe alone (TurbineBlur on the blur disc)')
+        if o.type == 'MESH' and [m.name for m in o.data.materials if m] != ['TurbineBlur' if o.name.startswith('mq25_store_turbine_blur') else 'Airframe']: die(f'{o.name}: materials {[m and m.name for m in o.data.materials]}, want Airframe alone (TurbineBlur on the two discs)')
         if o.name.startswith(('mq25_hose', 'mq25_basket', 'mq25_lamp_', 'mq25_swing4')) or o.name == 'Drogue1': die(f'{o.name}: that name belongs to add_drogue.py')
     carrier_nodes(warn)
     piv, tur = (bpy.data.objects.get('mq25_store_turbine'+s) for s in ('_pivot', ''))         # amendment A6
@@ -197,7 +218,9 @@ def main():
     if not (tur and piv and tur.parent == piv and ad and ad.action and ad.action.name == '448_store_turbine'): warn('store turbine (A6): mq25_store_turbine on mq25_store_turbine_pivot with action 448_store_turbine is NOT there')
     act = lambda n: (lambda o: o and o.animation_data and o.animation_data.action and o.animation_data.action.name)(bpy.data.objects.get(n))
     hub = bpy.data.objects.get('mq25_store_turbine_hub')
-    if not (hub and hub.parent == piv and act('mq25_store_turbine') == '4_store_turbine' and act('mq25_store_turbine_blur') == '0_store_turbine_blur'): warn('store turbine blur (R3): hub, disc or one of the actions 4_store_turbine / 0_store_turbine_blur is NOT there')
+    if not (hub and hub.parent == piv): warn('store turbine: the hub is not on its pivot')
+    lost = [f'{TURBINE_ARGS[a]}_store_turbine{n}' for n, a in TURBINE_ACTS.items() if act('mq25_store_turbine'+n) != f'{TURBINE_ARGS[a]}_store_turbine{n}']; par = lambda n: (lambda o: o and o.parent and o.parent.name)(bpy.data.objects.get('mq25_store_turbine'+n))
+    if lost or [par(n) for n in ('_air', '_cold', '_unfolded', '_blur_air')] != ['mq25_store_turbine'+n for n in ('_pivot', '_air', '_air', '_unfolded')]: die(f'store turbine (R6, who shows when): actions {lost} missing or a gate hangs wrong')
     spin, spiv = (bpy.data.objects.get('mq25_store_turbine_spin'+s) for s in ('', '_pivot'))   # amendment A10: flight blades turn on argument 41
     if not (spin and spiv and spin.parent == spiv and act('mq25_store_turbine_spin') == '0_store_turbine_spin' and act('mq25_store_turbine_spin_pivot') == '41_store_turbine_spin'): warn('store turbine spin (A10): mq25_store_turbine_spin on mq25_store_turbine_spin_pivot with actions 0_store_turbine_spin / 41_store_turbine_spin is NOT there')
     v = LP.Skin(LP.BODY).V; x0, x1 = min(p.x for p in v), max(p.x for p in v); r4 = lambda p: [round(c, 4) for c in p]
@@ -207,8 +230,9 @@ def main():
                  tires=dict(nose=dict(dia=L.GEAR_NOSE['tire_dia'], width=L.GEAR_NOSE['tire_width'], y_offsets=[-L.GEAR_NOSE['twin_spacing']/2, L.GEAR_NOSE['twin_spacing']/2]),
                             main=dict(dia=L.GEAR_MAIN['tire_dia'], width=L.GEAR_MAIN['tire_width'], y_offsets=[0.0])),
                  added_args={'448': dict(node='ar_mq25_store_turbine_pivot', deg=360, amendment='A6'),
-                             '41': dict(node='ar_mq25_store_turbine_spin_pivot', deg=4320, amendment='A10'), **carrier_args(),
-                             str(PW.WING_FOLD_ARG): dict(fold=True, nodes=['ar_'+p.name for p in PW.fold_pivots()], deg=PW.FOLD['deg'], amendment='A7')},
+                             '41': dict(node='ar_mq25_store_turbine_spin_pivot', deg=4320, amendment='A10'), **carrier_args(), **surface_args(),
+                             str(PW.WING_FOLD_ARG): dict(fold=True, nodes=['ar_'+p.name for p in PW.fold_pivots()], deg=PW.FOLD['deg'], vis=TURBINE_VIS['fold'], amendment='A7')},
+                 **(dict(fins=fin_args()) if hasattr(PW, 'fin_pivots') else {}), turbine=TURBINE_ARGS,
                  fold=dict(arg=PW.WING_FOLD_ARG, y=round(FOLD_Y, 4), connectors=[n for n in bano if n in LP.RIDERS], fake_lights=[f['name'] for f in fake if f['name'] in LP.RIDERS], shells=[n[:6] for n in OUTER_CELLS]),
                  carrier=carrier_contract(),
                  extra_materials={'TurbineBlur': dict(max_triangles=100, texture='mq25_turbine_blur', amendment='A8')},

@@ -1,0 +1,78 @@
+00:00.538  blend            | Read blend: "model/remodel/snap_r8/model/remodel/out_r8/mq25.blend"
+WING PART part_wing_tail_cs
+CHECK sweep: 204 poses per side, touching: none; least clearance to the outer panel (m): spoiler_in 0.0017 at (0, 0, 1.0), spoiler_out 0.0018 at (0, 0, 1.0), flaperon_in 0.0006 at (0.15, 0, 0), flaperon_out 0.0006 at (0.0, 0, 0)
+CHECK light: 1139103 lines through the hinge gaps and end slits, 0 pass
+CHECK fold, neutral: basket 1.551 m at 0.25, fins 3.530 m at 1, fuselage 0.678 m at 1, gear 1.300 m at 1, hook 3.560 m at 1, hose 1.692 m at 0.25, lamp 1.483 m at 0.25, lights 0.832 m at 1, other panel 0.309 m at 1, store 0.725 m at 1, surfaces to inner wing 0.503 m at 1
+CHECK fold, flaps 1: basket 1.446 m at 0.05, fins 3.629 m at 1, fuselage 0.678 m at 1, gear 1.300 m at 1, hook 3.670 m at 1, hose 1.516 m at 0.05, lamp 1.376 m at 0.05, lights 0.832 m at 1, other panel 0.373 m at 1, store 0.725 m at 1, surfaces to inner wing 0.503 m at 1
+CHECK fold, flaps 1, aileron -1, brake 1: basket 1.446 m at 0.05, fins 3.629 m at 1, fuselage 0.470 m at 1, gear 1.066 m at 1, hook 3.687 m at 1, hose 1.516 m at 0.05, lamp 1.376 m at 0.05, lights 0.664 m at 1, other panel 0.442 m at 1, store 0.480 m at 1, surfaces to inner wing 0.294 m at 1
+PASS A wing surfaces: no contact, no light
+PASS C folding on deck, 243 poses: fins and wing panels against everything: 0 contacts []; fin to folding wing least 3.612 m (mq25_wing_tail_outerL) at fold 1.0, rudder -1, elevator -1, aileron -1
+PASS D bar 0.73, nose strut 0.667: T-head center 0.132 m over the deck, lowest metal 0.102, 0.690 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 0.80, nose strut 0.667: T-head center 0.120 m over the deck, lowest metal 0.090, 0.678 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 1.00, nose strut 0.667: T-head center 0.090 m over the deck, lowest metal 0.061, 0.645 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 0.73, nose strut 1.000: T-head center 0.132 m over the deck, lowest metal 0.102, 0.690 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 0.80, nose strut 1.000: T-head center 0.120 m over the deck, lowest metal 0.090, 0.678 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 1.00, nose strut 1.000: T-head center 0.090 m over the deck, lowest metal 0.061, 0.645 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+
+TAIL 1. nodes, actions, keys
+  ok    mq25_wing_tail_finL < mq25_wing_tail_rudder_L < mq25_wing_tail_elevator_L < mq25_wing_tail_fin_L_frame
+  ok    L: parent-inverse identity
+  ok    mq25_wing_tail_finrootL fixed
+  ok    mq25_wing_tail_finR < mq25_wing_tail_rudder_R < mq25_wing_tail_elevator_R < mq25_wing_tail_fin_R_frame
+  ok    R: parent-inverse identity
+  ok    mq25_wing_tail_finrootR fixed
+  ok    15_elevator_R    on ar_mq25_wing_tail_elevator_R: keys [[-1.0, -22.000000043], [0.0, 0.0], [1.0, 22.000000043]]
+  ok    16_elevator_L    on ar_mq25_wing_tail_elevator_L: keys [[-1.0, -22.000000043], [0.0, 0.0], [1.0, 22.000000043]]
+  ok    17_rudder_R      on ar_mq25_wing_tail_rudder_R: keys [[-1.0, -15.000000417], [0.0, 0.0], [1.0, 15.000000417]]
+  ok    18_rudder_L      on ar_mq25_wing_tail_rudder_L: keys [[-1.0, 15.000000417], [0.0, -0.0], [1.0, -15.000000417]]
+TAIL 2. measured motion of the trailing edge at the tip (y left, z up, m)
+  ok    arg 15 (elevator right) = +1: right fin, trailing edge UP 0.322 and to the LEFT 0.104; other fin still
+  ok    arg 15 (elevator right) = -1: right fin, trailing edge DOWN 0.320 and to the RIGHT 0.111; other fin still
+  ok    arg 16 (elevator left) = +1: left fin, trailing edge UP 0.322 and to the RIGHT 0.104; other fin still
+  ok    arg 16 (elevator left) = -1: left fin, trailing edge DOWN 0.320 and to the LEFT 0.111; other fin still
+  ok    arg 17 (rudder right) = +1: right fin, trailing edge UP 0.222 and to the LEFT 0.073; other fin still
+  ok    arg 17 (rudder right) = -1: right fin, trailing edge DOWN 0.221 and to the RIGHT 0.076; other fin still
+  ok    arg 18 (rudder left) = +1: left fin, trailing edge DOWN 0.221 and to the LEFT 0.076; other fin still
+  ok    arg 18 (rudder left) = -1: left fin, trailing edge UP 0.222 and to the RIGHT 0.073; other fin still
+  ok    mixed 15 = 16 = +0.5, 17 = 18 = -0.25: R fin 7.25 deg, formula 7.25
+  ok    mixed 15 = 16 = +0.5, 17 = 18 = -0.25: L fin 14.75 deg, formula 14.75
+  ok    left taxi turn, 17 = 18 = +1, 15 = 16 = +0.02: both trailing edges to the LEFT (left fin 0.073, right fin 0.075), one down -0.215, one up 0.229
+  ok    right taxi turn, 17 = 18 = -1: both trailing edges to the RIGHT
+  ok    roll, 11 = +1, 12 = -1: both fins still, no fin node on 11 / 12
+TAIL 3. closed solids at neutral and at the extremes
+  ok    neutral: manifold, outward, no zero faces
+  ok    {15: 1, 16: 1, 17: 1, 18: -1}: manifold, outward, no zero faces
+  ok    {15: -1, 16: -1, 17: -1, 18: 1}: manifold, outward, no zero faces
+TAIL 4. root: is there a way to see through or into it?
+  ok    left fin  +0 deg: 114 of 12000 sight lines through the 1.5 mm gap (all within 13.0 deg of the cut plane); 0 back faces first in 20,000 rays
+  ok    left fin +11 deg: 151 of 12000 sight lines through the 1.5 mm gap (all within 36.0 deg of the cut plane); 0 back faces first in 20,000 rays
+  ok    left fin -11 deg: 111 of 12000 sight lines through the 1.5 mm gap (all within 4.0 deg of the cut plane); 0 back faces first in 20,000 rays
+  ok    left fin +25 deg: 88 of 12000 sight lines through the 1.5 mm gap (all within 3.4 deg of the cut plane); 0 back faces first in 20,000 rays
+  ok    left fin -25 deg: 81 of 12000 sight lines through the 1.5 mm gap (all within 5.5 deg of the cut plane); 0 back faces first in 20,000 rays
+  ok    left fin +37 deg: 120 of 12000 sight lines through the 1.5 mm gap (all within 27.4 deg of the cut plane); 0 back faces first in 20,000 rays
+  ok    left fin -37 deg: 87 of 12000 sight lines through the 1.5 mm gap (all within 4.4 deg of the cut plane); 0 back faces first in 20,000 rays
+TAIL 5. clearance over the whole range (combined angle -37 .. +37 in 3 deg steps and at both ends = every mix of the two arguments), m
+  ok    fuselage body        0.1120 at (-5.85, -1.66, 0.33), fin R at +2 deg, fold 0.0, hook 0
+  ok    nozzle               0.7179 at (-7.26, -1.51, 0.53), fin R at +8 deg, fold 0.0, hook 0
+  ok    antennas             1.1230 at (-7.07, -1.38, 0.95), fin R at +37 deg, fold 0.0, hook 0
+  ok    hook and its doors   1.3817 at (-6.91, 0.19, 0.17), fin L at +17 deg, fold 0.0, hook 0
+  ok    gear                 3.4394 at (-5.83, 1.64, 0.41), fin L at +29 deg, fold 0.0, hook 0
+  ok    outer wing panels    3.6110 at (-3.04, -1.99, 3.02), fin R at -34 deg, fold 1.0, hook 0
+  ok    inner wings          2.5830 at (-5.83, 1.64, 0.41), fin L at +29 deg, fold 0.0, hook 0
+  ok    store                4.3700 at (-1.8, 3.37, -0.61), fin L at +17 deg, fold 0.0, hook 0
+  ok    fin to fin           2.9813 at (-7.11, 1.55, 0.41), fin L at +37 deg, fold 0, hook 0
+  ok    own fixed root       0.0015 at (-6.33, -1.59, 0.45), fin R at -37 deg, fold 0, hook 0
+  ok    ground, elevator +-0.3 with rudder +-1, flaps and spoilers 0 / 1, fold 0 .. 1: least distance to the outer wing panels 3.625 at (-5.94, -2.51, 0.9), fin R, elevator -0.30, rudder -1.00, aileron +0.00, fold 1.0
+  ok    air, elevator +-0.8 with rudder +-0.45 and aileron +-0.55 (wing only), spread: least distance to the outer wing panels 4.088 at (-6.01, -3.94, 1.11), fin R, elevator +0.80, rudder -0.45, aileron -0.55, fold 0
+TAIL 6. against the old fin at neutral
+  ok    656 old skin vertices: farthest 2.17 mm off the new skin at (-6.03, 1.55, 0.39), mean 0.136 mm
+TAIL 7. formation strips ride on the fins (made here with lightpos_r / lights_r, thrown away again)
+  ok    mq25_lights_slime_finL_test on mq25_wing_tail_rudder_L, not moved at neutral, center (-6.698, 2.899, 0.803)
+  ok    mq25_lights_slime_finR_test on mq25_wing_tail_rudder_R, not moved at neutral, center (-6.698, -2.899, 0.803)
+  ok    left strip 0.00 mm from its place in the old model
+  ok    distance strip to fin skin the same at 0 / +37 / -37 deg: 8.21 mm at most
+triangles {'mq25_wing_tail_finL': 1106, 'mq25_wing_tail_finR': 1106, 'mq25_wing_tail_finrootL': 1772, 'mq25_wing_tail_finrootR': 1772} sum 5756 old 5800
+
+TAIL all checks passed
+PASS B tail_check
+R6 SURFACES ok

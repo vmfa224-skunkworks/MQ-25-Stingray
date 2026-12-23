@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import bpy
 from mathutils import Vector
-import rlib as R, layout as L, lightpos_r as LP
+import rlib as R, layout as L, lightpos_r as LP, part_wing_tail as PW
 
 V = dict(red=.475, white=.615, green=.895, rim=.02)                           # swatch rows of mq25_drogue at u 0.76
 # strip cells in mq25_drogue: (u0, v0, u1, v1), v up = along the strip. u .64 .. .76 has been unused since 0.35
@@ -79,6 +79,7 @@ def main():
     A = sys.argv[sys.argv.index('--')+1:]; out = os.path.abspath(A[A.index('--out')+1]); src = bpy.data.materials.get('Drogue')
     if not src: print('LIGHTS ERROR no material Drogue: run add_drogue.py first'); sys.stdout.flush(); os._exit(3)
     im = next(n.image for n in src.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image); paint(im, os.path.join(out, 'mq25_drogue.png'))
+    PW.fold_actions(False)                                                   # fins neutral, wings spread: places are measured
     glow = src.copy(); glow.name = 'DrogueGlow'; P = LP.points(); fwd, made = Vector((1, 0, 0)), []
     for name, (size, rim, seg, arcs, c) in LENS.items(): made.append(lens(f'mq25_lights_{name}_on', P[name][0], P[name][1], fwd, size, rim, seg, arcs, c, glow))
     for k, rows in LP.strips().items():
@@ -91,6 +92,7 @@ def main():
     rows = [R.check_object(o) for o in made]; t = sum(r['tris'] for r in rows)
     for o, r in zip(made, rows):
         c = sum((v.co for v in o.data.vertices), Vector())/len(o.data.vertices); side = LP.RIDERS.get(o.name[12:-3])
+        if o.name[12:-3] in ('slime_finL', 'slime_finR') and hasattr(PW, 'ride_fin'): PW.ride_fin(o, o.name[-4])      # R7: the fin strips turn with the fins
         if side: LP.ride(o, side)                                                         # tip lens and tip strip go up with the folding wing
         print(f'LIGHT {o.name:32} {r["tris"]:4} tris  at ({c.x:.3f}, {c.y:.3f}, {c.z:.3f})' + (f'  on the folding panel {side}' if side else ''))
     if t > L.BUDGET['lights']: print(f'LIGHTS WARNING {t} triangles > budget {L.BUDGET["lights"]}')

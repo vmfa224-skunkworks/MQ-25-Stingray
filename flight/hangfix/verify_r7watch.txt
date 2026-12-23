@@ -1,0 +1,41 @@
+224_R7Watch_A_runway_mq25m.miz  7703 B  sha256 5488b6ca46a247e58e8ca6d28751b7549f8c4ed921c439c4515ce718973e665e
+  ok   zip sound, Marianas, 11:00, no wind
+  ok   one script = r7watch_log.lua with this mission, ship and height filled in
+  ok   one mission-start trigger that runs it
+  ok   units: ['MQ-25', 'PLAYER']
+  ok   V224_MQ25M, livery navy_tps, 9,000 + 4000 kg; no other type of ours
+  ok   player: cold Hornet at Andersen spot 65
+  ok   cold start on Andersen spot 01 at 0 s
+  ok   pattern at 1,500 m, 400 km/h; its last point = the server runway mission's
+  ok   arrives there on heading 150 as the server run, then lands at Andersen; legs [5.0, 18.0, 5.0] km
+  ok   plain route, no tanker task
+  ok   briefing:
+         R7 WATCH A, RUNWAY: one AI MQ-25 with moving control surfaces (V224_MQ25M) at Andersen: taxi, take-off, short pattern, landing. About 15 minutes until it has folded its wings, 21 until it has parked. Keep DCS in a window, NOT minimized. Press F2 at the start until you see the MQ-25. No recording needed (the mission writes a log), but a video is welcome. A message on the screen says when you can quit.
+         ABOUT WHEN: engine 0:30 - taxi 1:00, still folded - wings unfold 3:50, then flaps down - take-off 4:40 - turns 6:00 to 10:30 - gear and flaps down 10:45 - touchdown 13:40 - folds 14:30.
+         PLEASE LOOK AT: tail fins swinging with the nose wheel in taxi turns, and moving with pitch and roll in the air. Ailerons in the turns. Flaps down before take-off and on approach. Spoilers on top of the wing: up once in the pattern while it slows, up again just before touchdown, and staying up through the roll-out.
+224_R7Watch_T_mq25m.miz  7775 B  sha256 008e9218c80cdad9d25d8415b5e273466f298fe9021e3c5101e75eec5b7290e2
+  ok   zip sound, Marianas, 11:00, no wind
+  ok   one script = r7watch_log.lua with this mission, ship and height filled in
+  ok   one mission-start trigger that runs it
+  ok   units: ['CVN-71', 'MQ-25', 'PLAYER']
+  ok   V224_MQ25M, livery navy_tps, 9,000 + 3200 kg; no other type of ours
+  ok   player: cold Hornet at Andersen spot 65
+  ok   whole mission table = 224_DeckWatch_T_mq25f.miz but for the type, script, briefing, title and tail numbers
+  ok   briefing:
+         R7 WATCH T, TRAP: one AI MQ-25 with moving control surfaces (V224_MQ25M) starts in the air 8 km behind CVN-71 and lands on it. About 7 minutes. Keep DCS in a window, NOT minimized. Press F2 at the start until you see the MQ-25. No recording needed (the mission writes a log), but a video is welcome. A message on the screen says when you can quit.
+         ABOUT WHEN: hook down early - over the ship, turns left, gear and flaps down 1:20 - past the ship on its left side 2:15 - turns in 2:30 - lined up 3:45 - WIRE 4:20 - folds 4:30 to 4:50 - parks 5:50 - engine off 6:20. If it goes around it tries again by itself: about 6 minutes more.
+         PLEASE LOOK AT: the hook against the wheels (it now hangs about half a meter below them) and its bay doors. Spoilers up in the turn over the ship. Tail fins and ailerons on approach. The turbine on the refueling store: a spinning disc with the gear down. Nose high at touchdown is normal.
+224_R7Watch_L_mq25m.miz  7878 B  sha256 8128b0fb39d2d488cc6e489d8fcb536e51f1c673af332a4e4e291b45a420052b
+  ok   zip sound, Marianas, 11:00, no wind
+  ok   one script = r7watch_log.lua with this mission, ship and height filled in
+  ok   one mission-start trigger that runs it
+  ok   units: ['CVN-71', 'MQ-25', 'PLAYER']
+  ok   V224_MQ25M, livery navy_tps, 9,000 + 3500 kg; no other type of ours
+  ok   player: cold Hornet at Andersen spot 65
+  ok   whole mission table = 224_DeckWatch_L_mq25g.miz but for the type, script, briefing, title and tail numbers
+  ok   briefing:
+         R7 WATCH L, LAUNCH: one AI MQ-25 with moving control surfaces (V224_MQ25M) launches from CVN-71 and lands on the runway at Andersen, not on the ship. About 19 minutes until it has folded, 25 until it has parked. Keep DCS in a window, NOT minimized. Press F2 at the start until you see the MQ-25. No recording needed (the mission writes a log), but a video is welcome. A message on the screen says when you can quit.
+         ABOUT WHEN: engine 0:23 - taxi 0:55 - wings unfold 2:18, then flaps down - launch bar down 2:32 - on the catapult 2:48 - SHOT 3:28 - gear up 3:35 - flaps up 3:50 - lands at Andersen about 17:30 - folds about 18:30.
+         PLEASE LOOK AT: tail fins swinging while it taxis on deck. Flaps down after the wings unfold. The launch bar head: does it sit on the shuttle? Tail fins as it leaves the bow. The turbine on the refueling store: a spinning disc once airborne. At Andersen: spoilers up just before touchdown and through the roll-out.
+  ok   mod folder (V224_MQ-25_Stingray_REMODEL_TEST_R7_watch): declares V224_MQ25M with the speed brake and livery navy_tps
+RESULT PASS

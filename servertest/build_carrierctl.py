@@ -40,6 +40,17 @@ VARIANTS = {
     'gdeck': ('224_MQ25ServerTest_gdeck_v0.1.miz', [('GROUND N', 'MQG', 3500, 0, None)]),
     # run 15: H at 14.0 t does the whole cycle; H at 15.8 t launches only, 240 s later (bow sink at full fuel)
     'hdeck2': ('224_MQ25ServerTest_hdeck_v0.2.miz', [('GROUND N', 'MQH', 5000, 0, None), ('GROUND S', 'MQH', 6800, 240, None, 'away')]),
+    # R6 test types (remodel session 15:33): K = R6 model + H definition + net_animation; KJ = K + speed brake. Raised hook: the trap is the test.
+    'kdeck': ('224_MQ25ServerTest_kdeck_v0.1.miz', [('GROUND N', 'MQK', 3500, 0, None)]),
+    'kdeck2': ('224_MQ25ServerTest_kdeck_v0.2.miz', [('GROUND N', 'MQK', 5000, 0, None), ('GROUND S', 'MQK', 6800, 240, None, 'away')]),
+    'kjdeck': ('224_MQ25ServerTest_kjdeck_v0.1.miz', [('GROUND N', 'MQKJ', 3500, 0, None)]),
+    # R7 (moving surfaces; remodel session 15:57): M = R7 model + speed brake (KJ's Lua), MN = R7 model, brake off (K's Lua)
+    'mdeck': ('224_MQ25ServerTest_mdeck_v0.1.miz', [('GROUND N', 'MQM', 3500, 0, None)]),
+    'mdeck2': ('224_MQ25ServerTest_mdeck_v0.2.miz', [('GROUND N', 'MQM', 5000, 0, None)]),   # M at 14.0 t, alone
+    'mdeck3': ('224_MQ25ServerTest_mdeck_v0.3.miz', [('GROUND N', 'MQM', 4000, 0, None)]),   # M at 13.0 t, alone
+    'kjdeck2': ('224_MQ25ServerTest_kjdeck_v0.2.miz', [('GROUND N', 'MQKJ', 5000, 0, None)]),  # KJ at 14.0 t, alone (fallback release pair)
+    'kdeck3': ('224_MQ25ServerTest_kdeck_v0.3.miz', [('GROUND N', 'MQK', 5000, 0, None)]),    # K at 14.0 t, alone, flown to the end (run 19's failure)
+    'mndeck': ('224_MQ25ServerTest_mndeck_v0.1.miz', [('GROUND N', 'MQMN', 3500, 0, None)]),
     'hheavy': ('224_MQ25ServerTest_hheavy_v0.1.miz', [('GROUND N', 'MQH', 6800, 0, None, 'away')]),
     'r4heavy': ('224_MQ25ServerTest_r4heavy_v0.1.miz', [('GROUND N', 'MQC', 6800, 0, None, 'away')]),
 }
@@ -106,7 +117,9 @@ def build(out):
     out_info = []
     CLS = {'C2A': C2A_Greyhound, 'S3B': planes.S_3B_Tanker, 'MQC': V224_MQ25C, 'MQCH': V224_MQ25CH,
            'MQD': type('V224_MQ25D', (V224_MQ25C,), {'id': 'V224_MQ25D'}), 'MQDH': type('V224_MQ25DH', (V224_MQ25C,), {'id': 'V224_MQ25DH'}),
-           'MQG': type('V224_MQ25G', (V224_MQ25C,), {'id': 'V224_MQ25G'}), 'MQH': type('V224_MQ25H', (V224_MQ25C,), {'id': 'V224_MQ25H'}), 'MQJ': type('V224_MQ25J', (V224_MQ25C,), {'id': 'V224_MQ25J'})}
+           'MQG': type('V224_MQ25G', (V224_MQ25C,), {'id': 'V224_MQ25G'}), 'MQH': type('V224_MQ25H', (V224_MQ25C,), {'id': 'V224_MQ25H'}), 'MQJ': type('V224_MQ25J', (V224_MQ25C,), {'id': 'V224_MQ25J'}),
+           'MQK': type('V224_MQ25K', (V224_MQ25C,), {'id': 'V224_MQ25K'}), 'MQKJ': type('V224_MQ25KJ', (V224_MQ25C,), {'id': 'V224_MQ25KJ'}),
+           'MQM': type('V224_MQ25M', (V224_MQ25C,), {'id': 'V224_MQ25M'}), 'MQMN': type('V224_MQ25MN', (V224_MQ25C,), {'id': 'V224_MQ25MN'})}
     for row in VARIANTS[VARIANT][1]:
         name, ck, fuel, delay, tsk = row[:5]
         away = len(row) > 5 and row[5] == 'away'

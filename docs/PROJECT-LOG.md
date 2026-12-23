@@ -5,7 +5,7 @@ Working notes of the build rounds, newest first, as written at the time (scrubbe
 people are removed or replaced by neutral words). "The owner" is the person who runs the project. File paths under `release/out`,
 `out_r*` and `model/out` are build outputs that are not in this repository.
 
-## MQ-25 airframe REMODEL R4 + R5 (carrier round; R5 = hook in a belly bay) BUILT AND FLOWN; R6 (release candidate) IN PROGRESS since 2026-12-23 14:15
+## MQ-25 airframe REMODEL R4-R8 (2026-12-23): **v0.33 (R8 model) PUBLISHED 17:19 in Coremods and on the PUBLIC GitHub repository**
 
 Owner 12-23 10:45: "I want you to enhance the mq25 with what is required and yes do both.  Infact spawn off your own session
 to manage server tests once hose is done with the server". Reading (orchestrator's): build what a cat shot and a trap need.
@@ -282,6 +282,111 @@ to manage server tests once hose is done with the server". Reading (orchestrator
   which flew runway, deck trap wire 4 and tanker legs), with R5's known cosmetic flaws (hook hangs low, bar head hovers,
   turbine stops gear-down).
 
+- RUN 15 (test server B 14:37-15:02, type H; `servertest/runs/run15/`): 14.0 t aircraft TRAPPED on its first break, WIRE 1,
+  game grade C (fast, low in close and at the ramp): groove 108.8 kt, ramp wheels +3.73 m / hook point +3.04 m,
+  touchdown 68.6 m from the stern. 15.8 t LAUNCH: 117 kt, lowest -0.23 m, climbing from +1.2 s. Three traps so far:
+  12.1 t wire 3, 12.2 t wire 4, 13.7 t wire 1: heavier = faster and lower over the ramp. Run 16 (J runway + H and S-3B
+  tankers each with an AI receiver) flying since 15:02.
+- R7 TAIL DONE (`part_tail_cs.py`): taileron node between elevator and rudder nodes, `11_taileron_R` / `12_taileron_L`,
+  8 deg; pivot 0.33 chord confirmed on the deck photo `ref/web2/nimitz_2.jpg`; fin-to-folded-wing clearance 3.6 m.
+  Wing file `part_wing_tail_cs.py` final without elevons. Both wait for R7 assembly after R6.
+
+- RUN 16 early (test server B from 15:02; `servertest/runs/run16/`): **FIRST REFUELING CONTACT ON A REMODEL AIRFRAME**: an AI
+  Hornet on type H (R5 model) at 6,000 m / 250 KIAS: REFUELING t=221.6 to 384.9 (163 s); stock S-3B beside it 148 s. With
+  a receiver in contact BOTH tankers hold about 13 deg of bank in the race-track turn (and for 60 s after), then 43: the
+  45 deg limit does not reach a plugged receiver. 950-952 = 0.000 throughout (no hose driver), 72 0 -> 1 in contact.
+  Hose arg 42 in contact: ours settles at 0.67, the S-3B's at 0.95 (passed to the hose job as an observation). Still to
+  come: J (speed brake) runway numbers and argument 21. A CLIENT plug on the released type is still to be flown.
+
+- 15:26 R6 ASSEMBLED (no control surfaces; 75,426 triangles, 71 arguments, 13 connectors, 15 shells, 49 moving nodes / 559
+  keys; all blend-side checks pass; `NOTES-assembly.md` R6, `EXPORT-NOTES.md` section 11). Hook point 0.508 m below the
+  mains at +3.7 deg (struts extended), bar head 0.132 / 0.120 / 0.090 m over the deck at 85 = 0.73 / 0.80 / 1.0, stencil
+  at X -6.88, `part_wing_tail.py` is now a round selector (`part_wing_tail_r5.py` = R5 md5 1f2c601b...). PC EXPORT R6
+  STARTED (export worker; marker `out_r6/PUSHED` after the push; waits while DCS runs). It also builds, UNPUBLISHED, the
+  release file `V224_MQ-25_Stingray_TEST_v0.31.ozp` and server types `V224_MQ25K` / `V224_MQ25KJ` (KJ = speed brake).
+  R7 ASSEMBLY STARTED after the marker (wing surfaces + taileron fins, 80 arguments, speed brake ON in R7's Lua).
+- RUN 16 final (J = H + speed brake, runway): **argument 21 MOVES**: out for about 35 s in the pattern slow-down (206 ->
+  140 kt) and on every landing from 14 m above the runway through the roll-out. J: lift-off 101 kt / 477 m, final 128 kt,
+  touchdown 112 kt, 22 m/s after 554 m (H 614, C 672). Run 17 (J alone on the deck) flying since 15:25.
+
+- **R6 EXPORT** (PC 15:26:53-15:30:41, first try, DCS not running; `mq25\mq25_r6\`; marker `out_r6/PUSHED`; the R6
+  scripts are FROZEN in `model/remodel/snap_r6/`: run R6 again only from there, the live scripts are moving to R7):
+  `out_r6/mq25.edm` md5 a9cc2edc3eb387c8a57efd5a7459445b (83,611 triangles, 33 render nodes, 216 nodes, 71 arguments,
+  13 connectors, 15 shells), `out_r6/tan/mq25.edm` 1b7ccee6..., `out_r6/mq25_folded.edm` 41cc6f4b.... `out_r6/post.txt`:
+  every check passed (turbine states C61, hook -59 deg, bar shell 0.052 m, `hkL` flaw gone, bar curve kept by the
+  exporter, 13 nodes one key each restored). Packages (none published): `V224_MQ-25_Stingray_REMODEL_TEST_R6.ozp`
+  c77a407f..., `_R6_tangents.ozp` b4863898..., `_R6_watch.ozp` 95b90b71... (types K / KJ), and the release file
+  `V224_MQ-25_Stingray_TEST_v0.31.ozp` (type definition identical to the published v0.30: 0 values differ; being
+  repacked for its display name and text; publish only on the owner's word, after a server trap with the raised hook).
+  Server test types `out_r6/servertest/V224_MQ25K` and `V224_MQ25KJ` (speed brake) handed to `mq25-server-tests` 15:33.
+  Known: stencil border lines look broken up close (`r6_final_fly_stencil.png`): fix in R7.
+
+- RUN 17 (J = H + speed brake, alone on the deck, test server B from 15:25; `servertest/runs/run17/`): **TRAPPED ON ITS FIRST
+  PASS WITH NO 360, WIRE 3**, 161 s sooner than H. Brake (arg 21) out at 332 kt on arrival and again in the break (211 ->
+  100 kt), in for the groove. Downwind 1,858 m abeam (H 2,588; controls 1,270). Groove 99.0 kt, AoA 7.2, pitch 4.2-4.45;
+  ramp wheels +5.13 m; touchdown 93.9 m from the stern at PITCH 9.3 deg with the mains at 0.36-0.41 (highest of any trap:
+  watch belly blade and open hook-bay doors; blade strike is 11.0 deg parked, 13.6 extended). So the speed brake goes
+  into R7's Lua. Next on the server: stop, K and KJ in, start, K deck 12.5 t (raised hook), 14.0 t + 15.8 t, runway +
+  tanker legs with a receiver, then KJ.
+
+- 15:48 R7 ASSEMBLED (R6 + flaperons 9/10 + 11/12, spoilers 21, taileron fins 15-18 + 11/12; 75,726 triangles, 80 arguments,
+  65 moving nodes / 607 keys; blend-side checks pass; Lua = R6 + `has_speedbrake = true`, `cx_brk = 0.05`; `NOTES-assembly.md`
+  R7, `EXPORT-NOTES.md` section 12; `entry_r4.py --round R7`, R6 texts frozen). PC EXPORT R7 STARTED (export worker):
+  out `out_r7/`, snapshot `snap_r7/`, test types `V224_MQ25M` (R7) / `V224_MQ25MN` (brake off), unpublished release file
+  v0.32. Outer wing collision cells do not follow flaps or spoilers (by contract).
+
+- **R7 EXPORT** (PC 15:48:58-15:53:01, first try; `mq25\mq25_r7\`; frozen scripts `model/remodel/snap_r7/`):
+  `out_r7/mq25.edm` md5 86f7eaf5b7d2a6f29cd7650ed5ab7985 (83,910 triangles, 33 render nodes, 232 nodes, 80 arguments, 13
+  connectors, 15 shells), `tan/mq25.edm` ef818038..., `mq25_folded.edm` a6567d1f.... `out_r7/post.txt`: every check
+  passed. On the real EDM: 9/10 flaps 30 deg; 11/12 aileron 20 deg AND that side's fin 8 deg; 15/16 fins 22 deg; 17/18
+  fins 15 deg; 21 four spoilers 60 deg; fin strips ride (C41); 21 of 65 moving nodes lost one key each, all restored.
+  Packages (none published): `V224_MQ-25_Stingray_TEST_v0.32.ozp` sha256 d528db6d8315173a... (entry = published v0.30
+  plus exactly `has_speedbrake` true and `cx_brk` 0.05), `REMODEL_TEST_R7.ozp` e236ba16..., `_R7_tangents.ozp`
+  aab71646..., `_R7_watch.ozp` 7c4fe0f9... (types M / MN). Server types `out_r7/servertest/V224_MQ25M` (R7 Lua) and
+  `V224_MQ25MN` (brake off), handed to `mq25-server-tests` 15:5x: to go in at its next stop of test server B.
+  Known: the hook stencil's frame line is under one texel and crosses a texture seam (fix: line width 28 in
+  `make_hook_stencil.py`, `z` 0.13 -> 0.04 in `decals_mq25_r.json`, new livery bake); v0.32's text says "update of
+  0.31": reword if v0.31 is never published.
+- RUN 18 (K = R6 model, deck, test server B started 15:49 with K and KJ, no load errors): launched t=212.7; arg 85 at the
+  hold still 0.730 with the longer bar (the game sets it itself). Trap with the raised hook expected about 16:12.
+
+- **RUN 18: THE R6 MODEL (type K) TRAPPED WITH THE RAISED HOOK, first break, WIRE 2** (test server B, t=1316; `servertest/runs/
+  run18/`): groove 103.6 kt, pitch 1.9; ramp wheels +4.48 m, hook point +4.14 m (0.34 m below the wheels); hook point on
+  the deck between wires 1 and 2; touchdown 81.8 m from the stern at pitch 7.0, mains 0.21-0.28; no error or damage
+  line. One sample, from a low pass (H's high pass would still give wire 4 by the station arithmetic). THE GATE FOR
+  v0.31 IS MET; publishing is the owner's word (option: skip to v0.32 after his own R7 flight).
+
+- **16:43 RUN 19: THE BRAKELESS DEFINITION FAILED A RECOVERY AT 14.0 t** (type K = R6 model, same Lua as the PUBLISHED v0.30;
+  test server B 16:16-16:41; `servertest/runs/run19/`): no 360 after the first turn, pattern 3,577 m abeam, abandoned on
+  downwind, second attempt fell apart, last lines show it descending through sea level (-114 m; the run was ended by
+  a timer before any crash event). Launches fine (14.0 t -0.06 m, 15.8 t -0.23 m). Score without a speed brake: 4
+  patterns good (H 12.5, H 14.0, K 12.5, D second pass), 2 abandoned (D first pass at bank 30, K 14.0). With the brake
+  (J): 1 of 1, no 360 needed, tightest pattern. **DECISION (orchestrator): v0.31 is NOT to be published as built (it has
+  the brakeless definition); the speed-brake definition becomes the release definition, pending M's deck runs
+  (12.5 t flying since 16:41, then 14.0 t twice) and the owner's own look at R7. Fallback if R7's surfaces show a
+  problem: the R6 model with the brake Lua (type KJ), which must then trap too.** Tell mission makers: with v0.30,
+  recover at 12.5 t or less.
+
+- **17:01 RUN 20: THE PUBLISHED MODEL (R7 as type M, brake definition, 12.5 t) TRAPPED on its first pass, no 360, WIRE 2**
+  (test server B): touchdown 81.3 m from the stern at 38.2 m/s over the deck, pitch 9.7 deg at the touch event, AoA 10.9;
+  no error or damage line naming M. Brake definition on the carrier pattern: 2 of 2 (J, M). M at 14.0 t next.
+
+- 17:04 RUN 20 TABLE (M = the published 0.32 model, 12.2 t; `servertest/runs/run20/`): clean log (0 error / warning / hit lines
+  naming M). Brake out on arrival (331 -> 247 kt) and in the break (217 -> 99 kt), no 360, downwind 1,890 m abeam, groove
+  98.1 kt at AoA 7.7 / pitch 4.95, ramp wheels +4.36 m / hook point +3.74 m, wire 2, touchdown 81.3 m from the stern.
+  **PITCH 10.9 deg in the contact line with the mains at 0.056 (near extended)**, 9.7 at the event, +1.2 one line later.
+  By the R5/R6 tables: belly blade strikes at 13.6 deg extended (clear by 2.7 deg); the OPEN hook-bay doors' lowest point
+  is about 0.09 m above the deck there (0.349 m at +8 deg extended, about -0.09 m per degree): clear, but the tightest
+  yet. BACKLOG for the next model round: open the bay doors further (or make them shorter) so they tuck against the
+  belly; elevator held at +0.25 through the groove, rudder +/-1 on taxi, ailerons to +/-0.73 in the pattern.
+  R8 EXPORT STARTED 17:0x (export worker) -> `V224_MQ-25_Stingray_TEST_v0.33`, to be published when it passes.
+
+- **17:26 RUN 21: M at 14.0 t TRAPPED on its first pass, no 360, WIRE 1** (game grade C: fast, low in close and at the ramp;
+  `servertest/runs/run21/`): downwind 2,005 m abeam, groove 103.5 kt, ramp wheels +3.70 m / hook point +3.16 m,
+  touchdown 69.8 m from the stern, pitch 8.6-8.9 at the wheels; clean log. BRAKE DEFINITION ON THE CARRIER PATTERN: 3 of 3
+  (12.2 t wire 3 on the R5 model, 12.2 t wire 2, 13.7 t wire 1). Lighter = more nose-up at the wheels (10.9 deg at
+  12.2 t). Second 14.0 t sample loading.
+
 ## MQ-25 airframe REMODEL R3 (2026-12-23 01:50 to 02:58 CST; BUILT + CHECKED + PACKAGED, NOT PUBLISHED, NOT INSTALLED, NEVER RUN IN DCS)
 
 **R3 is the current build** (R2 and R1 kept beside it; their sections below still hold for everything not named here).
@@ -473,13 +578,13 @@ better. if you look into the drouge things arenot lined up. and the hose retract
 - Kept from 0.34: hose tip inside the coupling at every pose (`check_hose34.py`: +0.375..0.377 m), fake lights 4.6/8 px, 10 km.
   Drogue1 + connectors + shells identical to 0.34/0.33.
 - Build `mq25\mq25_v35`; renders model/out/mq25_v35/ (sheets: _sheet_basket, _sheet_alignment, _sheet_reel, _sheet_swing).
-- Pack `release/out/V224_MQ-25_Stingray_TEST_v0.21.ozp` 73,292,700 B, sha256 17cfec18…4c23cc7a6; omx validate OK (24 entries).
+- Pack `release/out/V224_MQ-25_Stingray_TEST_v0.21.ozp` 73,292,700 B, sha256 17cfec18…4c23cc7a6; package validation OK (24 entries).
   Changes vs 0.20: mq25.edm, mq25_drogue.dds, entry.lua version/info, pack text.
 - **0.35b (owner on the side render: "why is the tube off center?"):** the hose runs along the store->basket line, 3.67 deg nose-up
   of the basket's X axis, so it met the coupling 32 mm above center (tip 24 mm). The basket MESH is now pitched onto the hose line
   (`add_drogue.py`, after pivot_at); the basket object and Drogue1 (position + axes) untouched. `model/check_joint35b.py`: 0.0 mm /
   0.00 deg at all 45 poses (was 31.9 mm / 3.67 deg). Build mq25\mq25_v35b, renders model/out/mq25_v35b/ (mq25_v35b_sheet_joint.png).
-  Pack 0.21 REBUILT from 0.35b: 73,297,743 B, sha256 4608f01f…91cba8740 (replaces the 17cfec18 build), omx OK. Not published.
+  Pack 0.21 REBUILT from 0.35b: 73,297,743 B, sha256 4608f01f…91cba8740 (replaces the 17cfec18 build), package validation OK. Not published.
 - NEXT (owner): renders -> publish 0.21 on his word (retire 0.20) -> optional MP proof plug with the check mission on test server B.
 
 ## MQ-25 0.34 / TEST pack 0.20 — drogue + lights visual fixes (2026-12-19 evening, BUILT, NOT PUBLISHED)
@@ -509,7 +614,7 @@ DCS dos some funky stuff with lights." Tanking itself works (owner: "tanking isn
 - Verified: Drogue1 + all connectors + shells identical to 0.33 at 4 poses; anim nodes 12 -> 19 (hose root + 6 reel pieces);
   EDM materials spot 4.6 px / 10 km, omni 8 px / 10 km. Basket 4.5k tris (was 1.0k).
 - Build `mq25\mq25_v34` (`pc_build_mq25.ps1` now aborts if DCS.exe runs, renders `render_drogue34.py`). Renders model/out/mq25_v34/.
-- Pack `release/out/V224_MQ-25_Stingray_TEST_v0.20.ozp` 73,359,162 B, sha256 4fbcb93e…dd756a941d; omx validate_package OK (24 entries,
+- Pack `release/out/V224_MQ-25_Stingray_TEST_v0.20.ozp` 73,359,162 B, sha256 4fbcb93e…dd756a941d; package validation OK (24 entries,
   entry.lua = the usual script entry). Changes vs 0.19: mq25.edm, mq25_drogue.dds, entry.lua version/info, modpack/readme text.
 - Review renders (owner first): model/out/mq25_v34/mq25_v34_sheet_basket.png, _sheet_reel.png, _sheet_swing.png (+ single PNGs).
 - NEXT (owner): look at the renders; publish 0.20 on his word -> retire 0.19 -> OMM update (test server B/test server A/PC) -> fly: basket look,
@@ -530,7 +635,7 @@ Owner 12-19: "lets fix the mq25 model so it doesn't spam the logs and rebuild". 
 - Verified offline: Lua cells == model shells (v32: 3 missing; v33: none); Drogue1 + all connectors identical to 0.32 at 4 arg poses;
   same 12 animated nodes; livery (gear down) and four-view (gear up) renders pixel-identical to 0.32; textures byte-identical.
 - Pack `release/out/V224_MQ-25_Stingray_TEST_v0.19.ozp` 73,274,279 B, sha256 9c8904d0…f4aa2f8c, XXH3 5ebeab0481174a1f;
-  omx validate_package OK (24 entries, nothing flagged). Changes vs 0.18: mq25.edm, entry.lua version/info, modpack/readme only.
+  package validation OK (24 entries, nothing flagged). Changes vs 0.18: mq25.edm, entry.lua version/info, modpack/readme only.
 - Same mismatch (test-only, not shipped, NOT fixed): V224_T_MQ25B (v224t_mq25b.edm) and mod/V224_T_MQ25L (v224t_mq25l.edm).
 - NEXT (owner): publish 0.19 on his word -> OMM update on test server B / test server A / his PC -> reload the mission -> grep dcs.log for
   `V224_MQ25` (no "No cell" / "Corrupt damage model" lines). Then retire 0.18.

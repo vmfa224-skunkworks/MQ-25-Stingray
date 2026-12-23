@@ -1,0 +1,41 @@
+log runs/run20/run20-serverB-mdeck.log
+logger start: 2026-12-23 22:41:54.853 INFO    SCRIPTING (Main): HGS groundscan running: mqscan v1.4 (deck run, ship CTL CVN), units GROUND N, GROUND S, GROUND T, 1 Hz watch + 5 Hz near the ground or deck, no DLL, read only
+1 Hz csv rows: 1287
+SHIP 257 lines t=6..1288: heading 238.6 (min 238.6 max 238.6), speed 12.9 m/s (25 kt) (min 12.86 max 12.86), wind over deck 12.9 m/s (25 kt), off the bow 0.0 deg
+SERVER FRAMES 128 ten-second samples: mean of means 16.04 ms, worst mean 16.09 ms, worst single frame 130.1 ms, worst p99 20.4 ms
+NOTE previous groundscan instance retired
+NOTE GROUND S not present at t=6.00 (waiting or gone), phase=nil
+NOTE GROUND T not present at t=6.00 (waiting or gone), phase=nil
+
+===== GROUND N (V224_MQ25M): 1287 one-second lines, 1069 fast lines, t=6..1292
+  events: ENGINE_STARTUP@22.7[CTL_CVN], RUNWAY_TAKEOFF@214.7[CTL_CVN], TAKEOFF@225.7[CTL_CVN], RUNWAY_TOUCH@1156.7[CTL_CVN], LAND@1157.7[CTL_CVN], LANDING_QUALITY_MARK@1157.8[CTL_CVN], ENGINE_SHUTDOWN@1275.9[CTL_CVN]
+  phases: parked-cold@6, started@23, taxi@55, takeoff-roll@209, airborne-climb@212, pattern@284, approach@910, landing-roll@1157, taxi-in@1158, shut@1257
+  PARKED t=6: deck spot rx -10.5 rz 34.0, rh 21.60 m (taken as deck reference), heading off the ship -90 deg, fold 8=1.0 555=0.0, hook 25=0.0, bar 85=0.0, struts 1=0.667 4=0.667 6=0.667, mass 12500 kg
+  engine start: t=22.7; first taxi line: t=55
+  wing fold (8) moves: t=137.0 1.000 -> t=146.0 0.000; t=1164.0 0.000 -> t=1185.0 1.000
+  argument 555: never moved (stays 0.000)
+  launch bar (85) moves: t=151.0 0.000 -> t=154.0 1.000; t=167.0 1.000 -> t=169.0 0.800; t=175.0 0.800 -> t=179.0 0.729; t=211.9 0.741 -> t=214.1 0.000
+  hook (25) moves: t=916.0 0.000 -> t=919.0 1.000; t=1156.0 1.000 -> t=1163.0 0.000
+  nose gear (0) moves: t=214.0 1.000 -> t=219.0 0.000; t=977.0 0.000 -> t=982.0 1.000
+  flaps (9) moves: t=145.0 0.000 -> t=150.0 1.000; t=225.0 1.000 -> t=230.0 0.000; t=977.0 0.000 -> t=982.0 1.000; t=1164.0 1.000 -> t=1169.0 0.000
+  speed brake (21) moves: t=909.0 0.000 -> t=912.0 1.000; t=931.0 1.000 -> t=934.0 0.000; t=982.0 0.000 -> t=985.0 1.000; t=1028.0 1.000 -> t=1031.0 0.000
+  steering (2): min -0.400 max 0.400
+  strut (1): parked 0.667, whole run min 0.000 max 1.000
+  strut (4): parked 0.667, whole run min 0.000 max 0.694
+  strut (6): parked 0.667, whole run min 0.000 max 0.694
+  CAT STROKE t=207.9..211.9 (4.0 s): from rx 60.6 rz 18.0 at rs 4.9 to rx 166.6 rz 7.4; length 107 m; end of deck run: rs 47.2 m/s (92 kt), ias 59.5 m/s (116 kt), pitch -0.8; mean acceleration 10.6 m/s2
+    launch bar in the 60 s before the stroke: min 0.000 max 1.000, at stroke start 0.745; nose strut at stroke start 0.902, at the end 0.925
+  AIRBORNE t=212.1: ias 60.5 m/s (118 kt), rs 48.3, pitch 1.1, aoa 1.2, vy -0.07, rx 176.1 rz 6.2 rh 21.6; event TAKEOFF t=225.7 place CTL_CVN
+    first 8 s: lowest rh 21.6 m (+0.0 m against the deck reference) at t=212.3, ias 60.9 m/s (118 kt) .. 74.3 m/s (144 kt), max pitch 4.5, max aoa 3.4
+  PATTERN t=284..909: level ias mean 102.5 m/s (199 kt), aoa mean 2.5, alt 904..1504 m
+  gear starts down t=978: ias 125.7 m/s (244 kt), alt 241 m, 1350 m from the ship
+  flaps full t=982: ias 115.4 m/s (224 kt), alt 255 m, 1786 m from the ship
+  hook starts down t=918: ias 147.1 m/s (286 kt), alt 778 m, 5625 m from the ship
+  PASS 1 t=1148.5..1156.5: lowest rh 22.0 m (+0.4 m against the deck reference) at rx -90 rz -3, ias 50.5 m/s (98 kt), hook 0.42 -> LANDED
+  GROOVE t=1139.7..1154.5 (18 to 3 s before touchdown): ias 50.5 m/s (98 kt) (min 50.5 max 50.5), aoa 7.7, pitch 4.9, vy -2.51, closure on the ship 38.2 m/s (74 kt), path relative to the deck 3.8 deg, track over the deck -9.1 deg off the ship's axis (angled deck is about -9), hook 1.00
+  TOUCHDOWN LAND t=1157.69 place CTL_CVN: rx -58.2 rz -7.8 rh 21.63; ias 24.2 m/s (47 kt), rs 11.7, pitch 1.4, aoa 1.4, fuel 0.4757; last airborne fast lines vy -2.33, -2.19, -1.97, -1.69, -1.38, ias 50.5, rs 38.2, pitch 9.3, hook 0.42
+    arrest: from rs 16.0 at rx -60.6 rz -7.4 to rs 3.1 at rx -59.6 rz -7.6: 1 m in 3.4 s, mean 3.8 m/s2; struts max 1=0.19 4=0.67 6=0.67
+    back in the air within 60 s of touchdown: no
+    game LSO mark t=1157.8: LSO: GRADE:--- : _LOAR_  _EGTL_  WIRE# 2
+    after landing: first stop t=1238; engine shutdown t=1275.9; last line t=1292 phase shut at rx -140.1 rz 23.7, fold 8=1.0, hook 0.0
+  other events: none

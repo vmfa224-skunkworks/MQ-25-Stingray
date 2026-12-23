@@ -124,7 +124,7 @@ ENGINE_1 = NOZZLE['point']            # FIXED (C13, C19)
 # BANO_5 (-2.00, 0, 0.67). Keep the X of BANO_4 (-0.50) and BANO_5 (-2.00); only Z moves to the skin.
 
 # ------------------------------------------------------------------ triangle budget (visual, airframe only; hose rig excluded)
-BUDGET = dict(fuselage=28000, wing_tail=20000, gear=20500, store=9500, lights=1400, hook=2800)   # R4: gear +2,400 (launch bar, strut/steer nodes), hook new; R5: hook 1,500 -> 2,800 (bay walls and two doors)   # about 76,000
+BUDGET = dict(fuselage=28000, wing_tail=23500, gear=20500, store=9500, lights=1400, hook=2800)   # R4: gear +2,400 (launch bar, strut/steer nodes), hook new; R5: hook 1,500 -> 2,800 (bay walls and two doors); R6: wing_tail 20,000 -> 23,500 (moving fins and wing surfaces)   # about 76,000
 
 if __name__ == '__main__':
     for xr in (0, 1, 2.3, 4.7, 7, 9.3, 11.7, 14, 15.5):

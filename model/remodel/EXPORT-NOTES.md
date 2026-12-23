@@ -198,3 +198,38 @@ The R4 scripts still work on `out_r4/`, but `pc_push_r4.sh` would now push R5's 
 strip about 2 mm wide and 18 mm high; its two triangles (11 + 16 mm2) face opposite ways and share one normal that points inward. The check then pairs those two vertices with the bay's edge wall across the 4 mm gap. The skin faces are right.
 Nothing to see at that size; put the corner right in `part_hook.py` at the next export.
 Server types `out_r5/servertest/` (V224_MQ25D, V224_MQ25DH); client package: `python3 build_mq25_watch_ozp.py R5`.
+
+## 11. Round six (R6, release candidate, no moving surfaces): run on the PC 2026-12-23 15:26:53 to 15:30:41
+
+`./pc_push_r6.sh`; `../pc_ps.sh - < pc_build_mq25_r6.ps1`; `./post_r6.sh SCRATCH`; `python3 build_mq25_r_ozp.py R6 --src out_r6`; `... R6 --src out_r6 --edm out_r6/tan/mq25.edm --variant _tangents`.
+PC folder `mq25_r6\`. New in `post_r6.sh`: `check_r6.py`, views approach, pod_air_gear_down, bar073; sheet R5 against R6. `mq25_turbine_blur.png` is new (1024 x 512): never mix the DDS of rounds.
+Member package, only on the owner's word: `python3 build_mq25_r_ozp.py v0.31 --release --src out_r6 --thumb PNG` (v0.30 is taken).
+`pc_push_r5.sh` would now push R6's part files; the R5 sources are in `mq25_r5\scripts\` on the PC.
+
+
+**Result (first try, every stage exit 0; `out_r6/post.txt`: every check passed; no chain script changed).** Thinned: the same 13 nodes as R5, one key each, all put back; all 22 launch-bar keys survived the exporter. The `hkL` corner flaw of R5 is gone.
+**`snap_r6/` = the R6 sources, frozen at the push** (all scripts copied, every other folder a link; checked against `push.txt`). `post_r6.sh` and all R6 packages were run from `snap_r6/model/remodel/`; run R6 again only from there.
+Server types `out_r6/servertest/` (V224_MQ25K, V224_MQ25KJ). `V224_MQ-25_Stingray_TEST_v0.31.ozp` is built, NOT published.
+
+## 12. Round seven (R7 = R6 + control surfaces): run on the PC 2026-12-23 15:48:58 to 15:53:01
+
+`./pc_push_r7.sh`; `../pc_ps.sh - < pc_build_mq25_r7.ps1`; `./post_r7.sh SCRATCH`; `python3 build_mq25_r_ozp.py R7 --src out_r7`; `... R7 --src out_r7 --edm out_r7/tan/mq25.edm --variant _tangents`.
+PC folder `mq25_r7\`. The push sends `part_wing_tail_cs.py` under the name `part_wing_tail.py`, with `layout_cs.py` and `part_tail_cs.py`. Entry: round R7 (speed brake on), chosen from the version text.
+Expect new names in `check_keys_raw.txt`: the exporter drops the middle key of every -1 / 0 / +1 surface curve; the motion is the same, the repair puts them back.
+
+**Result (first try, every stage exit 0; `out_r7/post.txt`: every check passed).** Thinned: 21 nodes, one key each (argument 0): the 13 of R6 plus aileron, taileron, elevator and rudder on both sides; all put back. Flaps and spoilers were not thinned.
+Changed before the run: `pc_build_mq25_r7.ps1` waits only for a Blender working in its own folder (another job now uses 4.5.18 too).
+**`snap_r7/` = the R7 sources frozen at the push**, as `snap_r6/`; later additions to it: the R7 row in `build_mq25_watch_ozp.py`, v0.32 in `release_text.py` (both also in the live files). Run R7 again only from there.
+**Hook stencil, broken border (R6 and R7 the same).** Two causes: the frame line is 12 art pixels = 6 mm, 0.9 texel where the skin has 146 texels/m; and the upper part of the frame lies across the seam between UV pieces of 146 and 220 texels/m
+(about Z 0.15 to 0.20). Fix, not applied: line width 28 in `make_hook_stencil.py` (14 mm) and `z` 0.13 -> about 0.04 in `decals_mq25_r.json`, so all of it lies on the 220 piece. Needs a livery bake.
+Server types `out_r7/servertest/` (V224_MQ25M, V224_MQ25MN). `V224_MQ-25_Stingray_TEST_v0.32.ozp` is built, NOT published.
+
+## 13. Round eight (R8 = R7 without roll on the fins, whole hook stencil border): run on the PC 2026-12-23 17:04:18 to 17:08:18
+
+`./pc_push_r8.sh`; `../pc_ps.sh - < pc_build_mq25_r8.ps1`; `./post_r8.sh SCRATCH`; `python3 build_mq25_r_ozp.py R8 --src out_r8`; `... R8 --src out_r8 --edm out_r8/tan/mq25.edm --variant _tangents`.
+Member package: `python3 build_mq25_r_ozp.py v0.33 --release --src out_r8 --thumb PNG` = `V224_MQ-25_Stingray_TEST_v0.33`, an ordinary update of v0.32. PC folder `mq25_r8\`. The Lua is R7's text.
+The push stops when `part_tail_cs.py` still has a taileron.
+
+**Result (first try, every stage exit 0; `out_r8/post.txt`: every check passed; no chain script changed).** Thinned: 19 nodes, one key each (argument 0): R7's 21 without the two tailerons; all put back. Measured on the EDM: 11 / 12 move no fin vertex.
+Stencil border whole on all four sides; its outer edge is slightly stepped along the top and the right, seen only from very near.
+**`snap_r8/` = the R8 sources frozen at the push.** Server type `out_r8/servertest/V224_MQ25Q`. Release file `V224_MQ-25_Stingray_TEST_v0.33.ozp`: sha256 025c393d71715d029df4f53dc6cd88e3a5e53778a083cece426202aaee36f9d6, XXH3 e4ae2ac6228bfaf3.

@@ -1,0 +1,561 @@
+bake of the build: b88401ddaaf955f9ea0ffd95ed3d5f29  -   in push.txt: b88401ddaaf955f9ea0ffd95ed3d5f29  hose_bake.json
+
+#### key repair + tangents
+RESTORED 61 nodes, 840 keys put back; kept-key mismatch 2.98e-08, key-time mismatch 2.38e-08; non-target nodes identical 169/169; render groups identical: True; size 5,005,309 -> 5,038,685 B
+ok     hose key repair
+as the exporter wrote it (a FAIL here is the known thinning):
+ok   T1 1 node(s) ar_mq25_store_turbine_spin_pivot; argument 41 is used by ['ar_mq25_store_turbine_spin_pivot']
+ok   T2 49 keys, table 49
+ok   T3 key times off by at most 2.9e-08
+ok   T4 key angles (mod 360) off by at most 1.0e-04 deg
+ok   T5 largest step between neighbors 90.0 deg; quaternion sign flips 0
+ok   T6 4320 deg over 0..1 at 200 values: largest error 0.0004 deg (at 0.9196), 0 values off by more than 0.05
+TURBINE KEYS ok
+RESTORED ar_mq25_store_turbine_spin_pivot: argument 41, 49 -> 49 keys, 0 put back; kept keys against the table: time 2.9e-08, quaternion 1.8e-06; other nodes identical 229/229, bytes outside the key list identical; size 5,038,685 -> 5,038,685 B
+ok     turbine key repair
+all other keys as the exporter wrote them (a FAIL here is the thinning, repaired next):
+FAIL ar_mq25_gearlinkAup_L (argument 5): 14 of 15 keys, missing [0.0]
+FAIL ar_mq25_gearlinkAup_N (argument 0): 14 of 15 keys, missing [0.0]
+FAIL ar_mq25_gearlinkAup_R (argument 3): 14 of 15 keys, missing [0.0]
+FAIL ar_mq25_gearlinkBup_L (argument 5): 14 of 15 keys, missing [0.0]
+FAIL ar_mq25_gearlinkBup_N (argument 0): 14 of 15 keys, missing [0.0]
+FAIL ar_mq25_gearlinkBup_R (argument 3): 14 of 15 keys, missing [0.0]
+FAIL al_mq25_gearshrink_L (argument 5): 3 of 4 keys, missing [0.0]
+FAIL al_mq25_gearshrink_N (argument 0): 3 of 4 keys, missing [0.0]
+FAIL al_mq25_gearshrink_R (argument 3): 3 of 4 keys, missing [0.0]
+FAIL ar_mq25_gearsteer_N (argument 2): 2 of 3 keys, missing [0.0]
+FAIL ar_mq25_hook_doorpivot_FL (argument 25): 4 of 5 keys, missing [0.0]
+FAIL ar_mq25_hook_doorpivot_L (argument 25): 4 of 5 keys, missing [0.0]
+FAIL ar_mq25_hook_pivot (argument 25): 3 of 4 keys, missing [0.0]
+FAIL ar_mq25_wing_tail_aileron_L (argument 12): 2 of 3 keys, missing [0.0]
+FAIL ar_mq25_wing_tail_aileron_R (argument 11): 2 of 3 keys, missing [0.0]
+FAIL ar_mq25_wing_tail_elevator_L (argument 16): 2 of 3 keys, missing [0.0]
+FAIL ar_mq25_wing_tail_elevator_R (argument 15): 2 of 3 keys, missing [0.0]
+FAIL ar_mq25_wing_tail_rudder_L (argument 18): 2 of 3 keys, missing [0.0]
+FAIL ar_mq25_wing_tail_rudder_R (argument 17): 2 of 3 keys, missing [0.0]
+KEYS FAILED 19: 63 moving nodes, 601 keys, 19 nodes thinned; worst kept value 1.8e-06 (ar_mq25_store_turbine_spin_pivot); worst motion 0.0002 deg or mm (ar_mq25_store_turbine_spin_pivot)
+  ar_mq25_wing_tail_aileron_L: argument 12, 2 -> 3 keys
+  ar_mq25_wing_tail_aileron_R: argument 11, 2 -> 3 keys
+  ar_mq25_wing_tail_elevator_L: argument 16, 2 -> 3 keys
+  ar_mq25_wing_tail_rudder_L: argument 18, 2 -> 3 keys
+  ar_mq25_wing_tail_elevator_R: argument 15, 2 -> 3 keys
+  ar_mq25_wing_tail_rudder_R: argument 17, 2 -> 3 keys
+  ar_mq25_gearsteer_N: argument 2, 2 -> 3 keys
+  al_mq25_gearshrink_N: argument 0, 3 -> 4 keys
+  ar_mq25_gearlinkBup_N: argument 0, 14 -> 15 keys
+  ar_mq25_gearlinkAup_N: argument 0, 14 -> 15 keys
+  al_mq25_gearshrink_L: argument 5, 3 -> 4 keys
+  ar_mq25_gearlinkBup_L: argument 5, 14 -> 15 keys
+  ar_mq25_gearlinkAup_L: argument 5, 14 -> 15 keys
+  al_mq25_gearshrink_R: argument 3, 3 -> 4 keys
+  ar_mq25_gearlinkBup_R: argument 3, 14 -> 15 keys
+  ar_mq25_gearlinkAup_R: argument 3, 14 -> 15 keys
+  ar_mq25_hook_pivot: argument 25, 3 -> 4 keys
+  ar_mq25_hook_doorpivot_FL: argument 25, 4 -> 5 keys
+  ar_mq25_hook_doorpivot_L: argument 25, 4 -> 5 keys
+RESTORED 19 keys in 19 of 63 moving nodes; kept keys against the table: time 2.4e-08, value 1.8e-06; other nodes identical 211/211; size 5,038,685 -> 5,039,421 B
+ok     key repair, all moving nodes
+tangents written: 62105 vertices; 23 without usable UVs got an arbitrary perpendicular; 3 shared by mirrored and unmirrored UV triangles
+ok     tangents mq25
+tangents written: 61515 vertices; 20 without usable UVs got an arbitrary perpendicular; 3 shared by mirrored and unmirrored UV triangles
+ok     tangents mq25_folded
+ok     amend file
+
+#### out_r8/mq25.edm
+ok     out_r8 turbine keys
+ok   T1 1 node(s) ar_mq25_store_turbine_spin_pivot; argument 41 is used by ['ar_mq25_store_turbine_spin_pivot']
+ok   T2 49 keys, table 49
+ok   T3 key times off by at most 0.0e+00
+ok   T4 key angles (mod 360) off by at most 0.0e+00 deg
+ok   T5 largest step between neighbors 90.0 deg; quaternion sign flips 0
+ok   T6 4320 deg over 0..1 at 200 values: largest error 0.0002 deg (at 0.8543), 0 values off by more than 0.05
+TURBINE KEYS ok
+ok     out_r8 keys of every moving node
+KEYS ok: 63 moving nodes, 601 keys, 0 nodes thinned; worst kept value 1.8e-06 (ar_mq25_store_turbine_spin_pivot); worst motion 0.0002 deg or mm (ar_mq25_store_turbine_spin_pivot)
+ok     out_r8 contract
+PASS: 0 contract line(s) failed 
+C60 PASS  ground checks (C32, C42-C45) at the parked struts {1: 0.6667, 4: 0.6667, 6: 0.6667} (A13); strokes, tire diameters, bar value of this build = layout.py now (entry_r4.numbers(), from layout.GEAR_STROKES)
+C04 PASS  length on the skin, probes left out (A3) 15.500 m, Lua 15.5 +/- 0.15, built 15.500; 300 probe vertices reach x 8.050 (limit 8.06); overall 15.800
+C05 PASS  span 22.964 m, Lua 22.9 +/- 0.15 (old 23.004)
+C06 PASS  height (gear down) 3.084 m, Lua 3.0 +/- 0.1 (old 3.030)
+C17 PASS  connector set: 13 (old 9 + 4 of the carrier round (A12)), missing none, extra none
+C17 PASS  hook_joint: parents move with arguments [] (want []); of the carrier arguments it follows []
+C17 PASS  hook_point: parents move with arguments [25] (want [25]); of the carrier arguments it follows [25]
+C17 PASS  launch_bar_point: parents move with arguments [0, 1, 2, 85] (want [0, 1, 2, 85]); of the carrier arguments it follows [1, 2, 85]
+C17 PASS  holdback_bar_point: parents move with arguments [0, 1, 2] (want [0, 1, 2]); of the carrier arguments it follows [1, 2]
+C17 PASS  the 9 old connectors do not move with any of [1, 2, 4, 6, 9, 10, 11, 12, 15, 16, 17, 18, 21, 25, 85, 101, 102, 103]: worst 0.0e+00 (REFUEL_DROGUE, argument 103)
+C20 PASS  argument list: 80 args (old 56 + amended (A6, A7, A9, A10, A11, A18) [1, 2, 4, 6, 8, 9, 10, 11, 12, 15, 16, 17, 18, 21, 25, 41, 85, 101, 102, 103, 448, 950, 951, 952]), missing none, extra none
+C20 PASS  arg 1 (A11 carrier): 3 moving nodes
+C20 PASS  arg 2 (A11 carrier): 1 moving nodes; turns to -74.99 / 0.00 / 74.99 deg at -1 / 0 / 1
+C20 PASS  arg 4 (A11 carrier): 3 moving nodes
+C20 PASS  arg 6 (A11 carrier): 3 moving nodes
+C20 PASS  arg 8 (A7 wing fold): ar_mq25_wing_tail_fold_L 158.6 deg, ar_mq25_wing_tail_fold_R 158.6 deg; 0 = spread 22.96 m wide, 1 = folded 9.40 m wide, top y 3.09
+C20 PASS  arg 9 (A11 carrier): 2 moving nodes; wing_tail_flap_in_R 0.0@0 -30.0@1; wing_tail_flap_out_R 0.0@0 -30.0@1
+C20 PASS  arg 10 (A11 carrier): 2 moving nodes; wing_tail_flap_in_L 0.0@0 -30.0@1; wing_tail_flap_out_L 0.0@0 -30.0@1
+C20 PASS  arg 11 (A11 carrier): 1 moving nodes; wing_tail_aileron_R 0.0@0 20.0@1
+C20 PASS  arg 12 (A11 carrier): 1 moving nodes; wing_tail_aileron_L 0.0@0 20.0@1
+C20 PASS  arg 15 (A11 carrier): 1 moving nodes; wing_tail_elevator_R 0.0@0 22.0@1
+C20 PASS  arg 16 (A11 carrier): 1 moving nodes; wing_tail_elevator_L 0.0@0 22.0@1
+C20 PASS  arg 17 (A11 carrier): 1 moving nodes; wing_tail_rudder_R 0.0@0 15.0@1
+C20 PASS  arg 18 (A11 carrier): 1 moving nodes; wing_tail_rudder_L 0.0@0 -15.0@1
+C20 PASS  arg 21 (A11 carrier): 4 moving nodes; wing_tail_spoiler_in_L 0.0@0 60.0@1; wing_tail_spoiler_out_L 0.0@0 60.0@1; wing_tail_spoiler_in_R 0.0@0 60.0@1; wing_tail_spoiler_out_R 0.0@0 60.0@1
+C20 PASS  arg 25 (A11 carrier): 5 moving nodes; hook_pivot 0.0@0.1 -59.0@1; hook_doorpivot_FL 0.0@0.03 -108.0@0.15 -108.0@1; hook_doorpivot_FR 0.0@0 108.0@0.12 108.0@1; hook_doorpivot_L 0.0@0.03 -108.0@0.15 -108.0@1; hook_doorpivot_R 0.0@0 108.0@0.12 108.0@1
+C20 PASS  arg 41 (A10) turns ar_mq25_store_turbine_spin_pivot by 4320.0 deg over 0..1 in 48 steps of at most 90 deg (want 4320, every step < 180); keys 0.00..1.00
+C20 PASS  arg 85 (A11 carrier): 1 moving nodes; gearlaunchbar_N 0.0@0 6.4@0.05 12.6@0.1 18.6@0.15 24.3@0.2 29.6@0.25 34.3@0.3 38.4@0.35 42.1@0.4 45.6@0.45 48.9@0.5 51.9@0.55 54.5@0.6 56.6@0.65 58.2@0.7 59.3@0.75 60.2@0.8 61.0@0.85 61.9@0.9 62.7@0.95 63.5@1
+C20 PASS  arg 101 (A11 carrier): 1 moving nodes
+C20 PASS  arg 101 (A11) turns ar_mq25_gearwheel_N by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 102 (A11 carrier): 1 moving nodes
+C20 PASS  arg 102 (A11) turns ar_mq25_gearwheel_R by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 103 (A11 carrier): 1 moving nodes
+C20 PASS  arg 103 (A11) turns ar_mq25_gearwheel_L by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 448 (A6) turns ar_mq25_store_turbine_pivot by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 950 (slinky, baked): 20 animated nodes (want 20: 19 joints + payout), missing none, extra none, nodes without all 81 table keys 0
+C20 PASS  arg 951 (droop, baked): 21 animated nodes (want 21: 20 joints + payout), missing none, extra none, nodes without all 9 table keys 0
+C20 PASS  arg 952 (whip, baked): 20 animated nodes (want 20: 19 joints + payout), missing none, extra none, nodes without all 41 table keys 0
+C30 PASS  collision shells (15): ['WING_L', 'WING_R', 'LAUNCH_BAR', 'WHEEL_F', 'FRONT_GEAR_BOX', 'WHEEL_L', 'LEFT_GEAR_BOX', 'WHEEL_R', 'RIGHT_GEAR_BOX', 'HOOK', 'CREW_1', 'FUSELAGE_TOP', 'ENGINE', 'WING_L', 'WING_R']; missing none, extra none; carrier cells (
+C38 PASS  no further materials (liveries and the package copy only the listed textures): extra none; amended (A8): {'TurbineBlur': 96} triangles
+C38 PASS  material TurbineBlur: BLENDING [1] (want [1] = alpha)
+C40 PASS  fake lights at the amended places (A1): worst 0.00 mm (limit 1 mm), 0 unexpected, directions same
+C40 INFO  moved fake lights: mq25_fl_red (-0.530, 0.090, -11.500)->(-1.199, 1.072, -11.500), mq25_fl_green (-0.530, 0.090, 11.500)->(-1.199, 1.072, 11.500), mq25_fl_rear_l (-0.600, 0.090, -11.500)->(-1.269, 1.072, -11.500), mq25_fl_rear_r (-0.600, 0.090, 11.50
+C54 PASS  strut 1 (nose): wheel bottom y -1.660 at 0, -1.460 parked (0.667), -1.360 at 1 (want -1.660 / -1.460 / -1.360); worst of 6 values 0.0 mm; Lua point (extended) -1.660; sideways 0.0 mm
+C54 PASS  strut 4 (right main): wheel bottom y -1.700 at 0, -1.460 parked (0.667), -1.340 at 1 (want -1.700 / -1.460 / -1.340); worst of 6 values 0.0 mm; Lua point (extended) -1.700; sideways 34.7 mm
+C54 PASS  strut 6 (left main): wheel bottom y -1.700 at 0, -1.460 parked (0.667), -1.340 at 1 (want -1.700 / -1.460 / -1.340); worst of 6 values 0.0 mm; Lua point (extended) -1.700; sideways 34.7 mm
+C55 PASS  hook_point at argument 25 = 0: (-7.125, 0.099, 0.000), layout (-7.125, 0.099, -0.000): 0.05 mm
+C55 PASS  hook_point at argument 25 = 1: (-6.608, -1.843, 0.000), layout (-6.608, -1.843, -0.000): 0.05 mm
+C55 PASS  hook_joint (-5.150, -0.416, 0.000): 0.01 mm from layout; hook_point keeps 2.041 m from it over the swing (within 0.00 mm)
+C56 PASS  launch_bar_point at 85 = 0, strut parked: (5.531, -0.611, 0.000), 0.849 m over the ground, layout (5.531, -0.611, 0.000): 0.00 mm
+C56 PASS  launch_bar_point at 85 = 0.8, strut parked: (5.328, -1.340, 0.000), 0.120 m over the ground, layout (5.328, -1.340, 0.000): 0.00 mm
+C56 PASS  holdback_bar_point, strut parked: (4.410, -1.170, 0.000), layout (4.410, -1.170, -0.000): 0.00 mm
+C56 PASS  launch bar fully down: lowest metal 0.061 m over the ground (need 0.05)
+C57 PASS  steering -1 / +1 points the nose wheel -75.0 / 75.0 deg (positive = LEFT, want 75.0)
+C58 PASS  argument 101 rising: the top of the wheel goes forward (+0.59 r at 0.1, +1.00 r at 0.25)
+C58 PASS  argument 102 rising: the top of the wheel goes forward (+0.59 r at 0.1, +1.00 r at 0.25)
+C58 PASS  argument 103 rising: the top of the wheel goes forward (+0.59 r at 0.1, +1.00 r at 0.25)
+C59 PASS  shells over the ground, parked, highest ground of the three wheels: LAUNCH_BAR (85 = 1) 0.072, WHEEL_R 0.080, WHEEL_L 0.080, WHEEL_F 0.080 m (need 0.05)
+C59 PASS  shells over the ground, full compression, highest ground of the three wheels: LAUNCH_BAR (85 = 1) 0.052, WHEEL_F 0.060, WHEEL_R 0.080, WHEEL_L 0.080 m (need 0.05)
+C59 PASS  HOOK shell swings down with 25: lowest y -0.471 -> -1.956
+C52 INFO  triangles 83910 (old 13496); render nodes 33 (old 28); transform nodes 230 (old 98); LOD nodes 0; file 5039421 B (old 919346)
+C52 INFO  triangles by material new {'Drogue': 8192, 'Airframe': 74222, 'DrogueGlow': 1400, 'TurbineBlur': 96, 'fake_omni_lights2': 0, 'fake_spot_lights2_wdir': 0} | old {'DrogueGlow': 912, 'Drogue': 8192, 'Airframe': 4392, 'fake_omni_lights2': 0, 'fake_spot_l
+ok     out_r8 tip lights ride on argument 8 (2 = undecided; fallback: EXPORT-NOTES.md)
+merged spot node: 3 lights, 3 parents ['ar_mq25_wing_tail_fold_L', 'ar_mq25_wing_tail_fold_R', ''], parent index in the lights [0, 1, 2]
+merged spot node: 2 lights, 2 parents ['ar_mq25_wing_tail_fold_L', 'ar_mq25_wing_tail_fold_R'], parent index in the lights [0, 1]
+FOLD LIGHTS all ride with the panels
+ok     out_r8 hose chain ran (no verdict of its own: compare with out_r1h38b/check_chain38.txt)
+  other args > 948: none
+  900-948: 0.37 54 animation entries, 0.38 54; same node names: True; identical keys: True
+  42/43/44/72: 0.37 32 animation entries, 0.38 32; same node names: True; identical keys: True
+  144 poses (42 x 43 x 44): worst hose vertex |diff| 0.0775 mm, worst Drogue1 matrix |diff| 0.00e+00, summary worst {'tip': 6.624570207380831e-05, 'front': 0.0, 'back': 6.626431963674406e-05, 'rmax': 4.256165835805209e-05, 'store_
+  12 random poses with 900-948 non-zero (new args 0): worst hose vertex |diff| 0.1061 mm
+  950 slinky: 81 keys, worst |measured - hand| 0.134 mm; worst tip distance from the line 4.42 mm (at 0.1375); worst tip shift along the line 0.11 mm
+  951 droop: 9 keys, worst |measured - hand| 0.133 mm; worst tip distance from the line 9.31 mm (at 1.0000); worst tip shift along the line 0.10 mm
+  952 whip: 41 keys, worst |measured - hand| 0.135 mm; worst tip distance from the line 0.28 mm (at 0.2750); worst tip shift along the line 0.11 mm
+  droop 1.0 + slinky at its worst key (0.1250): 23.69 deg; worst over all slinky keys: 23.69 deg (slinky 0.1250)
+  droop 1.0 + whip, worst over all whip keys: 19.52 deg
+== 5. store lip with baked payout (948 = 0; fill pieces are gated on 948 only): front of drawn hose (< 0 = inside the store), gaps
+  baked max, 948 = 0: 42 0.80-1.00 (41 steps) x 43 x 44: most-forward hose front -0.057 m from the lip, worst gap 0.0000 m, worst radius in store 0.202 m
+  droop 1 only: 42 0.80-1.00 (41 steps) x 43 x 44: most-forward hose front -0.099 m from the lip, worst gap 0.0000 m, worst radius in store 0.214 m
+  baked max + 948 = 0.5: 42 0.80-1.00 (41 steps) x 43 x 44: most-forward hose front +0.003 m from the lip, worst gap 0.0000 m, worst radius in store 0.129 m
+  baked max + 948 = 1: 42 0.80-1.00 (41 steps) x 43 x 44: most-forward hose front +0.253 m from the lip, worst gap 0.0000 m, worst radius in store 0.056 m
+facing exit 1 (1 is known: open edges where the exporter dropped slivers, 21 on R2; outward must be 1.0000)
+ok     out_r8 facing
+airframe total 75718 triangles, outward 1.0000, bad shells 2
+out_r8/mq25.edm 5039421 B
+  node  24 Drogue      verts    9192 tris    4764 index u16 max    9191 parents  21 
+  node  25 Airframe    verts   61217 tris   73262 index u16 max   61216 parents  49 
+  node  26 DrogueGlow  verts    1210 tris    1400 index u16 max    1209 parents   5 
+  node  27 Airframe    verts     296 tris     320 index u16 max     295 parents   1 
+  node  28 TurbineBlur verts      50 tris      48 index u8 max      49 parents   1 
+  node  29 Airframe    verts     296 tris     320 index u16 max     295 parents   1 
+  node  30 TurbineBlur verts      50 tris      48 index u8 max      49 parents   1 
+  node  31 Airframe    verts     296 tris     320 index u16 max     295 parents   1 
+ok     out_r8 index ranges
+ok     out_r8 doors ran
+out_r8/mq25.edm
+door      pairs          gap mm     normal deg median / p95 / max    off plane mm p95 / max
+LI           38     4.00..10.75             0.034 / 0.169 / 0.286             0.221 / 0.241
+LO           39     4.00..10.01             0.022 / 0.138 / 0.276             0.124 / 0.184
+NF           18     4.00..11.76             0.015 / 0.399 / 0.408             0.067 / 0.073
+NL           16     4.00..11.13             0.102 / 0.149 / 0.165             0.130 / 0.140
+NR           11     4.00.. 5.24             0.091 / 0.153 / 0.162             0.105 / 0.140
+RI           39     4.00..10.20             0.034 / 0.240 / 0.284             0.163 / 0.215
+RO           42     4.00..11.78             0.018 / 0.201 / 0.309             0.193 / 0.241
+hkFL         12     4.00.. 9.34             0.038 / 0.069 / 0.096             0.074 / 0.077
+hkFR         11     4.00.. 5.88             0.038 / 0.046 / 0.048             0.069 / 0.074
+hkL          17     4.00.. 5.91             0.013 / 0.037 / 0.048             0.037 / 0.048
+hkR          16     4.00.. 5.89             0.014 / 0.034 / 0.036             0.043 / 0.046
+fins: 1159 / 1160 vertices left / right, mirror mismatch max 0.000 mm, normal 0.028 deg
+wings: 1687 / 1685 vertices left / right, mirror mismatch max 0.000 mm, normal 0.028 deg
+
+#### out_r8/tan/mq25.edm
+ok     out_r8/tan turbine keys
+ok   T1 1 node(s) ar_mq25_store_turbine_spin_pivot; argument 41 is used by ['ar_mq25_store_turbine_spin_pivot']
+ok   T2 49 keys, table 49
+ok   T3 key times off by at most 0.0e+00
+ok   T4 key angles (mod 360) off by at most 0.0e+00 deg
+ok   T5 largest step between neighbors 90.0 deg; quaternion sign flips 0
+ok   T6 4320 deg over 0..1 at 200 values: largest error 0.0002 deg (at 0.8543), 0 values off by more than 0.05
+TURBINE KEYS ok
+ok     out_r8/tan keys of every moving node
+KEYS ok: 63 moving nodes, 601 keys, 0 nodes thinned; worst kept value 1.8e-06 (ar_mq25_store_turbine_spin_pivot); worst motion 0.0002 deg or mm (ar_mq25_store_turbine_spin_pivot)
+ok     out_r8/tan contract
+PASS: 0 contract line(s) failed 
+C60 PASS  ground checks (C32, C42-C45) at the parked struts {1: 0.6667, 4: 0.6667, 6: 0.6667} (A13); strokes, tire diameters, bar value of this build = layout.py now (entry_r4.numbers(), from layout.GEAR_STROKES)
+C04 PASS  length on the skin, probes left out (A3) 15.500 m, Lua 15.5 +/- 0.15, built 15.500; 300 probe vertices reach x 8.050 (limit 8.06); overall 15.800
+C05 PASS  span 22.964 m, Lua 22.9 +/- 0.15 (old 23.004)
+C06 PASS  height (gear down) 3.084 m, Lua 3.0 +/- 0.1 (old 3.030)
+C17 PASS  connector set: 13 (old 9 + 4 of the carrier round (A12)), missing none, extra none
+C17 PASS  hook_joint: parents move with arguments [] (want []); of the carrier arguments it follows []
+C17 PASS  hook_point: parents move with arguments [25] (want [25]); of the carrier arguments it follows [25]
+C17 PASS  launch_bar_point: parents move with arguments [0, 1, 2, 85] (want [0, 1, 2, 85]); of the carrier arguments it follows [1, 2, 85]
+C17 PASS  holdback_bar_point: parents move with arguments [0, 1, 2] (want [0, 1, 2]); of the carrier arguments it follows [1, 2]
+C17 PASS  the 9 old connectors do not move with any of [1, 2, 4, 6, 9, 10, 11, 12, 15, 16, 17, 18, 21, 25, 85, 101, 102, 103]: worst 0.0e+00 (REFUEL_DROGUE, argument 103)
+C20 PASS  argument list: 80 args (old 56 + amended (A6, A7, A9, A10, A11, A18) [1, 2, 4, 6, 8, 9, 10, 11, 12, 15, 16, 17, 18, 21, 25, 41, 85, 101, 102, 103, 448, 950, 951, 952]), missing none, extra none
+C20 PASS  arg 1 (A11 carrier): 3 moving nodes
+C20 PASS  arg 2 (A11 carrier): 1 moving nodes; turns to -74.99 / 0.00 / 74.99 deg at -1 / 0 / 1
+C20 PASS  arg 4 (A11 carrier): 3 moving nodes
+C20 PASS  arg 6 (A11 carrier): 3 moving nodes
+C20 PASS  arg 8 (A7 wing fold): ar_mq25_wing_tail_fold_L 158.6 deg, ar_mq25_wing_tail_fold_R 158.6 deg; 0 = spread 22.96 m wide, 1 = folded 9.40 m wide, top y 3.09
+C20 PASS  arg 9 (A11 carrier): 2 moving nodes; wing_tail_flap_in_R 0.0@0 -30.0@1; wing_tail_flap_out_R 0.0@0 -30.0@1
+C20 PASS  arg 10 (A11 carrier): 2 moving nodes; wing_tail_flap_in_L 0.0@0 -30.0@1; wing_tail_flap_out_L 0.0@0 -30.0@1
+C20 PASS  arg 11 (A11 carrier): 1 moving nodes; wing_tail_aileron_R 0.0@0 20.0@1
+C20 PASS  arg 12 (A11 carrier): 1 moving nodes; wing_tail_aileron_L 0.0@0 20.0@1
+C20 PASS  arg 15 (A11 carrier): 1 moving nodes; wing_tail_elevator_R 0.0@0 22.0@1
+C20 PASS  arg 16 (A11 carrier): 1 moving nodes; wing_tail_elevator_L 0.0@0 22.0@1
+C20 PASS  arg 17 (A11 carrier): 1 moving nodes; wing_tail_rudder_R 0.0@0 15.0@1
+C20 PASS  arg 18 (A11 carrier): 1 moving nodes; wing_tail_rudder_L 0.0@0 -15.0@1
+C20 PASS  arg 21 (A11 carrier): 4 moving nodes; wing_tail_spoiler_in_L 0.0@0 60.0@1; wing_tail_spoiler_out_L 0.0@0 60.0@1; wing_tail_spoiler_in_R 0.0@0 60.0@1; wing_tail_spoiler_out_R 0.0@0 60.0@1
+C20 PASS  arg 25 (A11 carrier): 5 moving nodes; hook_pivot 0.0@0.1 -59.0@1; hook_doorpivot_FL 0.0@0.03 -108.0@0.15 -108.0@1; hook_doorpivot_FR 0.0@0 108.0@0.12 108.0@1; hook_doorpivot_L 0.0@0.03 -108.0@0.15 -108.0@1; hook_doorpivot_R 0.0@0 108.0@0.12 108.0@1
+C20 PASS  arg 41 (A10) turns ar_mq25_store_turbine_spin_pivot by 4320.0 deg over 0..1 in 48 steps of at most 90 deg (want 4320, every step < 180); keys 0.00..1.00
+C20 PASS  arg 85 (A11 carrier): 1 moving nodes; gearlaunchbar_N 0.0@0 6.4@0.05 12.6@0.1 18.6@0.15 24.3@0.2 29.6@0.25 34.3@0.3 38.4@0.35 42.1@0.4 45.6@0.45 48.9@0.5 51.9@0.55 54.5@0.6 56.6@0.65 58.2@0.7 59.3@0.75 60.2@0.8 61.0@0.85 61.9@0.9 62.7@0.95 63.5@1
+C20 PASS  arg 101 (A11 carrier): 1 moving nodes
+C20 PASS  arg 101 (A11) turns ar_mq25_gearwheel_N by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 102 (A11 carrier): 1 moving nodes
+C20 PASS  arg 102 (A11) turns ar_mq25_gearwheel_R by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 103 (A11 carrier): 1 moving nodes
+C20 PASS  arg 103 (A11) turns ar_mq25_gearwheel_L by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 448 (A6) turns ar_mq25_store_turbine_pivot by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 950 (slinky, baked): 20 animated nodes (want 20: 19 joints + payout), missing none, extra none, nodes without all 81 table keys 0
+C20 PASS  arg 951 (droop, baked): 21 animated nodes (want 21: 20 joints + payout), missing none, extra none, nodes without all 9 table keys 0
+C20 PASS  arg 952 (whip, baked): 20 animated nodes (want 20: 19 joints + payout), missing none, extra none, nodes without all 41 table keys 0
+C30 PASS  collision shells (15): ['WING_L', 'WING_R', 'LAUNCH_BAR', 'WHEEL_F', 'FRONT_GEAR_BOX', 'WHEEL_L', 'LEFT_GEAR_BOX', 'WHEEL_R', 'RIGHT_GEAR_BOX', 'HOOK', 'CREW_1', 'FUSELAGE_TOP', 'ENGINE', 'WING_L', 'WING_R']; missing none, extra none; carrier cells (
+C38 PASS  no further materials (liveries and the package copy only the listed textures): extra none; amended (A8): {'TurbineBlur': 96} triangles
+C38 PASS  material TurbineBlur: BLENDING [1] (want [1] = alpha)
+C40 PASS  fake lights at the amended places (A1): worst 0.00 mm (limit 1 mm), 0 unexpected, directions same
+C40 INFO  moved fake lights: mq25_fl_red (-0.530, 0.090, -11.500)->(-1.199, 1.072, -11.500), mq25_fl_green (-0.530, 0.090, 11.500)->(-1.199, 1.072, 11.500), mq25_fl_rear_l (-0.600, 0.090, -11.500)->(-1.269, 1.072, -11.500), mq25_fl_rear_r (-0.600, 0.090, 11.50
+C54 PASS  strut 1 (nose): wheel bottom y -1.660 at 0, -1.460 parked (0.667), -1.360 at 1 (want -1.660 / -1.460 / -1.360); worst of 6 values 0.0 mm; Lua point (extended) -1.660; sideways 0.0 mm
+C54 PASS  strut 4 (right main): wheel bottom y -1.700 at 0, -1.460 parked (0.667), -1.340 at 1 (want -1.700 / -1.460 / -1.340); worst of 6 values 0.0 mm; Lua point (extended) -1.700; sideways 34.7 mm
+C54 PASS  strut 6 (left main): wheel bottom y -1.700 at 0, -1.460 parked (0.667), -1.340 at 1 (want -1.700 / -1.460 / -1.340); worst of 6 values 0.0 mm; Lua point (extended) -1.700; sideways 34.7 mm
+C55 PASS  hook_point at argument 25 = 0: (-7.125, 0.099, 0.000), layout (-7.125, 0.099, -0.000): 0.05 mm
+C55 PASS  hook_point at argument 25 = 1: (-6.608, -1.843, 0.000), layout (-6.608, -1.843, -0.000): 0.05 mm
+C55 PASS  hook_joint (-5.150, -0.416, 0.000): 0.01 mm from layout; hook_point keeps 2.041 m from it over the swing (within 0.00 mm)
+C56 PASS  launch_bar_point at 85 = 0, strut parked: (5.531, -0.611, 0.000), 0.849 m over the ground, layout (5.531, -0.611, 0.000): 0.00 mm
+C56 PASS  launch_bar_point at 85 = 0.8, strut parked: (5.328, -1.340, 0.000), 0.120 m over the ground, layout (5.328, -1.340, 0.000): 0.00 mm
+C56 PASS  holdback_bar_point, strut parked: (4.410, -1.170, 0.000), layout (4.410, -1.170, -0.000): 0.00 mm
+C56 PASS  launch bar fully down: lowest metal 0.061 m over the ground (need 0.05)
+C57 PASS  steering -1 / +1 points the nose wheel -75.0 / 75.0 deg (positive = LEFT, want 75.0)
+C58 PASS  argument 101 rising: the top of the wheel goes forward (+0.59 r at 0.1, +1.00 r at 0.25)
+C58 PASS  argument 102 rising: the top of the wheel goes forward (+0.59 r at 0.1, +1.00 r at 0.25)
+C58 PASS  argument 103 rising: the top of the wheel goes forward (+0.59 r at 0.1, +1.00 r at 0.25)
+C59 PASS  shells over the ground, parked, highest ground of the three wheels: LAUNCH_BAR (85 = 1) 0.072, WHEEL_R 0.080, WHEEL_L 0.080, WHEEL_F 0.080 m (need 0.05)
+C59 PASS  shells over the ground, full compression, highest ground of the three wheels: LAUNCH_BAR (85 = 1) 0.052, WHEEL_F 0.060, WHEEL_R 0.080, WHEEL_L 0.080 m (need 0.05)
+C59 PASS  HOOK shell swings down with 25: lowest y -0.471 -> -1.956
+C52 INFO  triangles 83910 (old 13496); render nodes 33 (old 28); transform nodes 230 (old 98); LOD nodes 0; file 5039421 B (old 919346)
+C52 INFO  triangles by material new {'Drogue': 8192, 'Airframe': 74222, 'DrogueGlow': 1400, 'TurbineBlur': 96, 'fake_omni_lights2': 0, 'fake_spot_lights2_wdir': 0} | old {'DrogueGlow': 912, 'Drogue': 8192, 'Airframe': 4392, 'fake_omni_lights2': 0, 'fake_spot_l
+ok     out_r8/tan tip lights ride on argument 8 (2 = undecided; fallback: EXPORT-NOTES.md)
+merged spot node: 3 lights, 3 parents ['ar_mq25_wing_tail_fold_L', 'ar_mq25_wing_tail_fold_R', ''], parent index in the lights [0, 1, 2]
+merged spot node: 2 lights, 2 parents ['ar_mq25_wing_tail_fold_L', 'ar_mq25_wing_tail_fold_R'], parent index in the lights [0, 1]
+FOLD LIGHTS all ride with the panels
+ok     out_r8/tan hose chain ran (no verdict of its own: compare with out_r1h38b/check_chain38.txt)
+  other args > 948: none
+  900-948: 0.37 54 animation entries, 0.38 54; same node names: True; identical keys: True
+  42/43/44/72: 0.37 32 animation entries, 0.38 32; same node names: True; identical keys: True
+  144 poses (42 x 43 x 44): worst hose vertex |diff| 0.0775 mm, worst Drogue1 matrix |diff| 0.00e+00, summary worst {'tip': 6.624570207380831e-05, 'front': 0.0, 'back': 6.626431963674406e-05, 'rmax': 4.256165835805209e-05, 'store_
+  12 random poses with 900-948 non-zero (new args 0): worst hose vertex |diff| 0.1061 mm
+  950 slinky: 81 keys, worst |measured - hand| 0.134 mm; worst tip distance from the line 4.42 mm (at 0.1375); worst tip shift along the line 0.11 mm
+  951 droop: 9 keys, worst |measured - hand| 0.133 mm; worst tip distance from the line 9.31 mm (at 1.0000); worst tip shift along the line 0.10 mm
+  952 whip: 41 keys, worst |measured - hand| 0.135 mm; worst tip distance from the line 0.28 mm (at 0.2750); worst tip shift along the line 0.11 mm
+  droop 1.0 + slinky at its worst key (0.1250): 23.69 deg; worst over all slinky keys: 23.69 deg (slinky 0.1250)
+  droop 1.0 + whip, worst over all whip keys: 19.52 deg
+== 5. store lip with baked payout (948 = 0; fill pieces are gated on 948 only): front of drawn hose (< 0 = inside the store), gaps
+  baked max, 948 = 0: 42 0.80-1.00 (41 steps) x 43 x 44: most-forward hose front -0.057 m from the lip, worst gap 0.0000 m, worst radius in store 0.202 m
+  droop 1 only: 42 0.80-1.00 (41 steps) x 43 x 44: most-forward hose front -0.099 m from the lip, worst gap 0.0000 m, worst radius in store 0.214 m
+  baked max + 948 = 0.5: 42 0.80-1.00 (41 steps) x 43 x 44: most-forward hose front +0.003 m from the lip, worst gap 0.0000 m, worst radius in store 0.129 m
+  baked max + 948 = 1: 42 0.80-1.00 (41 steps) x 43 x 44: most-forward hose front +0.253 m from the lip, worst gap 0.0000 m, worst radius in store 0.056 m
+facing exit 1 (1 is known: open edges where the exporter dropped slivers, 21 on R2; outward must be 1.0000)
+ok     out_r8/tan facing
+airframe total 75718 triangles, outward 1.0000, bad shells 2
+out_r8/tan/mq25.edm 5039421 B
+  node  24 Drogue      verts    9192 tris    4764 index u16 max    9191 parents  21 
+  node  25 Airframe    verts   61217 tris   73262 index u16 max   61216 parents  49 
+  node  26 DrogueGlow  verts    1210 tris    1400 index u16 max    1209 parents   5 
+  node  27 Airframe    verts     296 tris     320 index u16 max     295 parents   1 
+  node  28 TurbineBlur verts      50 tris      48 index u8 max      49 parents   1 
+  node  29 Airframe    verts     296 tris     320 index u16 max     295 parents   1 
+  node  30 TurbineBlur verts      50 tris      48 index u8 max      49 parents   1 
+  node  31 Airframe    verts     296 tris     320 index u16 max     295 parents   1 
+ok     out_r8/tan index ranges
+ok     out_r8/tan doors ran
+out_r8/tan/mq25.edm
+door      pairs          gap mm     normal deg median / p95 / max    off plane mm p95 / max
+LI           38     4.00..10.75             0.034 / 0.169 / 0.286             0.221 / 0.241
+LO           39     4.00..10.01             0.022 / 0.138 / 0.276             0.124 / 0.184
+NF           18     4.00..11.76             0.015 / 0.399 / 0.408             0.067 / 0.073
+NL           16     4.00..11.13             0.102 / 0.149 / 0.165             0.130 / 0.140
+NR           11     4.00.. 5.24             0.091 / 0.153 / 0.162             0.105 / 0.140
+RI           39     4.00..10.20             0.034 / 0.240 / 0.284             0.163 / 0.215
+RO           42     4.00..11.78             0.018 / 0.201 / 0.309             0.193 / 0.241
+hkFL         12     4.00.. 9.34             0.038 / 0.069 / 0.096             0.074 / 0.077
+hkFR         11     4.00.. 5.88             0.038 / 0.046 / 0.048             0.069 / 0.074
+hkL          17     4.00.. 5.91             0.013 / 0.037 / 0.048             0.037 / 0.048
+hkR          16     4.00.. 5.89             0.014 / 0.034 / 0.036             0.043 / 0.046
+fins: 1159 / 1160 vertices left / right, mirror mismatch max 0.000 mm, normal 0.028 deg
+wings: 1687 / 1685 vertices left / right, mirror mismatch max 0.000 mm, normal 0.028 deg
+ok     strike angles and open bay doors ran
+1. strike, hook stowed, doors closed
+ main struts 4 = 6   axle y what                     strike deg       X   y EDM   clearance at 9.9 deg
+        0 extended   -1.300 belly blades, small parts      13.57   -6.60  -0.351          301 mm
+        0 extended   -1.300 hook bay doors, seals         14.71   -6.19  -0.340          422 mm
+        0 extended   -1.300 body skin and bay             14.72   -6.19  -0.339          422 mm
+        0 extended   -1.300 hook arm and shoe             15.89   -7.16   0.050          494 mm
+        0 extended   -1.300 HOOK shell                    15.90   -7.24   0.073          493 mm
+        0 extended   -1.300 fins, wings                   16.54   -7.74   0.296          762 mm
+      0.667 parked   -1.060 belly blades, small parts      10.99   -4.21  -0.832           62 mm
+      0.667 parked   -1.060 hook bay doors, seals         12.04   -5.83  -0.426          182 mm
+      0.667 parked   -1.060 body skin and bay             12.05   -5.83  -0.425          183 mm
+      0.667 parked   -1.060 HOOK shell                    13.31   -5.17  -0.471          253 mm
+      0.667 parked   -1.060 hook arm and shoe             13.32   -5.16  -0.471          254 mm
+      0.667 parked   -1.060 fins, wings                   14.57   -7.24   0.164          523 mm
+      1 compressed   -0.940 belly blades, small parts       8.88   -4.21  -0.832          -58 mm
+      1 compressed   -0.940 hook bay doors, seals         10.65   -5.83  -0.426           62 mm
+      1 compressed   -0.940 body skin and bay             10.66   -5.83  -0.425           63 mm
+      1 compressed   -0.940 HOOK shell                    11.70   -5.17  -0.471          134 mm
+      1 compressed   -0.940 hook arm and shoe             11.71   -5.16  -0.471          134 mm
+      1 compressed   -0.940 fins, wings                   13.51   -7.24   0.164          403 mm
+2. bay doors and their seals, lowest point, m over the ground at pitch
+ main struts 4 = 6                argument 25      +0      +3      +6      +8
+        0 extended     swinging, 0.03 .. 0.14   0.973   0.755   0.530   0.352
+        0 extended          open, 0.15 and up   0.973   0.755   0.528   0.349
+      0.667 parked     swinging, 0.03 .. 0.14   0.733   0.515   0.289   0.112
+      0.667 parked          open, 0.15 and up   0.733   0.515   0.287   0.109
+      1 compressed     swinging, 0.03 .. 0.14   0.613   0.394   0.169  -0.008
+      1 compressed          open, 0.15 and up   0.613   0.394   0.167  -0.011
+ok     hook bay in the final blend: closed doors, sweep of argument 25
+PASS doors closed: 0 of 281196 rays from below get into the bay 
+PASS swing 0 .. 1 in steps of 0.02: 0 pairs touch
+HOOK BAY ok
+ok     moving surfaces, fins, launch bar in the final blend
+CHECK sweep: 204 poses per side, touching: none; least clearance to the outer panel (m): spoiler_in 0.0017 at (0, 0, 1.0), spoiler_out 0.0018 at (0, 0, 1.0), flaperon_in 0.0006 at (0.15, 0, 0), flaperon_out 0.0006 at (0.0, 0, 0)
+CHECK light: 1139103 lines through the hinge gaps and end slits, 0 pass
+CHECK fold, neutral: basket 1.551 m at 0.25, fins 3.530 m at 1, fuselage 0.678 m at 1, gear 1.300 m at 1, hook 3.560 m at 1, hose 1.692 m at 0.25, lamp 1.483 m at 0.25, lights 0.832 m at 1, other panel 0.309 m at 1, store 0.725 m at 1, surfaces to inner wing 0
+CHECK fold, flaps 1: basket 1.446 m at 0.05, fins 3.629 m at 1, fuselage 0.678 m at 1, gear 1.300 m at 1, hook 3.670 m at 1, hose 1.516 m at 0.05, lamp 1.376 m at 0.05, lights 0.832 m at 1, other panel 0.373 m at 1, store 0.725 m at 1, surfaces to inner wing 0
+CHECK fold, flaps 1, aileron -1, brake 1: basket 1.446 m at 0.05, fins 3.629 m at 1, fuselage 0.470 m at 1, gear 1.066 m at 1, hook 3.687 m at 1, hose 1.516 m at 0.05, lamp 1.376 m at 0.05, lights 0.664 m at 1, other panel 0.442 m at 1, store 0.480 m at 1, sur
+PASS A wing surfaces: no contact, no light
+PASS C folding on deck, 243 poses: fins and wing panels against everything: 0 contacts []; fin to folding wing least 3.612 m (mq25_wing_tail_outerL) at fold 1.0, rudder -1, elevator -1, aileron -1
+PASS D bar 0.73, nose strut 0.667: T-head center 0.132 m over the deck, lowest metal 0.102, 0.690 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 0.80, nose strut 0.667: T-head center 0.120 m over the deck, lowest metal 0.090, 0.678 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 1.00, nose strut 0.667: T-head center 0.090 m over the deck, lowest metal 0.061, 0.645 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 0.73, nose strut 1.000: T-head center 0.132 m over the deck, lowest metal 0.102, 0.690 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 0.80, nose strut 1.000: T-head center 0.120 m over the deck, lowest metal 0.090, 0.678 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+PASS D bar 1.00, nose strut 1.000: T-head center 0.090 m over the deck, lowest metal 0.061, 0.645 m ahead of the wheel contact; nearest part 34 mm (mq25_gear_steerN) 
+TAIL 1. nodes, actions, keys
+TAIL 2. measured motion of the trailing edge at the tip (y left, z up, m)
+TAIL 3. closed solids at neutral and at the extremes
+TAIL 4. root: is there a way to see through or into it?
+TAIL 5. clearance over the whole range (combined angle -37 .. +37 in 3 deg steps and at both ends = every mix of the two arguments), m
+TAIL 6. against the old fin at neutral
+TAIL 7. formation strips ride on the fins (made here with lightpos_r / lights_r, thrown away again)
+TAIL all checks passed
+PASS B tail_check
+R6 SURFACES ok
+ok     hose in the store cup ran
+hose cup: 72 poses with hose there, smallest gap 6.0 mm, most overlapping triangles 0 (R1 + 0.38: 5.9 mm, 0)
+ok     hose clear of the cup
+OVERLAP texels 35
+OVERLAP by object pair {('mq25_gear_doorNL', 'mq25_gear_doorNL'): 1, ('mq25_gear_sealB_dark', 'mq25_gear_sealB_dark'): 33, ('mq25_hook_sealB_dark', 'mq25_hook_sealB_dark'): 1}
+"overlap_texels": 35
+
+#### out_r8/mq25_folded.edm
+ok     out_r8 static
+ok   S1 arguments none, animated types in the string table none; node types {'model::Node': 1}
+ok   S2 materials {'DrogueGlow': ('def_material', 0, [(0, 'mq25_drogue'), (8, 'mq25_drogue')]), 'Drogue': ('def_material', 0, [(0, 'mq25_drogue')]), 'Airframe': ('def_material', 0, [(0, 'mq25_navy_tps'), (1, 'mq25_nm'), (13, 'mq25_roughmet')])} = the aircraft's
+ok   S3 triangles {'DrogueGlow': 1400, 'Drogue': 1564, 'Airframe': 73584}, blend {'Drogue': 1564, 'Airframe': 73590, 'DrogueGlow': 1400}, aircraft in this pose {'Airframe': 73582, 'DrogueGlow': 1400, 'Drogue': 1564} (the exporter drops slivers)
+ok   S4 FOLDED WIDTH 9.400 m, HEIGHT 4.551 m, length 15.800 m; lowest y +0.0000
+ok   S5 15 shells, 240 triangles, [-7.58  0.08 -4.68]..[7.73 4.55 4.65]: ['mq25_folded_6_LEFT_GEAR_BOX_collision', 'mq25_folded_7_RIGHT_GEAR_BOX_collision', 'mq25_folded_2_FRONT_GEAR_BOX_collision', 'mq25_folded_0_CREW_1_collision', 'mq25_folded_3_FUSELAGE_TOP_collision', 'mq25_folded_1_ENGINE_colli
+ok   S6 static against the posed aircraft: worst vertex 0.08 mm, back 0.08 mm
+ok   S7 connectors none, fake lights 0
+STATIC counts: 1 nodes, 3 render nodes, 76548 triangles, 65825 vertices, 4311262 B
+STATIC ok
+ok     out_r8 static facing
+airframe total 74984 triangles, outward 1.0000, bad shells 2
+out_r8/mq25_folded.edm 4311262 B
+  node   0 DrogueGlow  verts    1210 tris    1400 index u16 max    1209 parents   1 
+  node   2 Airframe    verts   61515 tris   73584 index u16 max   61514 parents   1 
+ok     out_r8 static index ranges
+
+#### out_r8/tan/mq25_folded.edm
+ok     out_r8/tan static
+ok   S1 arguments none, animated types in the string table none; node types {'model::Node': 1}
+ok   S2 materials {'DrogueGlow': ('def_material', 0, [(0, 'mq25_drogue'), (8, 'mq25_drogue')]), 'Drogue': ('def_material', 0, [(0, 'mq25_drogue')]), 'Airframe': ('def_material', 0, [(0, 'mq25_navy_tps'), (1, 'mq25_nm'), (13, 'mq25_roughmet')])} = the aircraft's
+ok   S3 triangles {'DrogueGlow': 1400, 'Drogue': 1564, 'Airframe': 73584}, blend {'Drogue': 1564, 'Airframe': 73590, 'DrogueGlow': 1400}, aircraft in this pose {'Airframe': 73582, 'DrogueGlow': 1400, 'Drogue': 1564} (the exporter drops slivers)
+ok   S4 FOLDED WIDTH 9.400 m, HEIGHT 4.551 m, length 15.800 m; lowest y +0.0000
+ok   S5 15 shells, 240 triangles, [-7.58  0.08 -4.68]..[7.73 4.55 4.65]: ['mq25_folded_6_LEFT_GEAR_BOX_collision', 'mq25_folded_7_RIGHT_GEAR_BOX_collision', 'mq25_folded_2_FRONT_GEAR_BOX_collision', 'mq25_folded_0_CREW_1_collision', 'mq25_folded_3_FUSELAGE_TOP_collision', 'mq25_folded_1_ENGINE_colli
+ok   S6 static against the posed aircraft: worst vertex 0.08 mm, back 0.08 mm
+ok   S7 connectors none, fake lights 0
+STATIC counts: 1 nodes, 3 render nodes, 76548 triangles, 65825 vertices, 4311262 B
+STATIC ok
+ok     out_r8/tan static facing
+airframe total 74984 triangles, outward 1.0000, bad shells 2
+out_r8/tan/mq25_folded.edm 4311262 B
+  node   0 DrogueGlow  verts    1210 tris    1400 index u16 max    1209 parents   1 
+  node   2 Airframe    verts   61515 tris   73584 index u16 max   61514 parents   1 
+ok     out_r8/tan static index ranges
+
+| Model | Triangles | Airframe | Drogue (hose rig) | DrogueGlow | TurbineBlur | Vertices | Render nodes | All nodes | Shells | Arguments | MB |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.37 | 13,496 | 4,392 | 8,192 | 912 | 0 | 22,478 | 28 | 98 | 8 | 56 | 0.92 |
+| R1 | 76,147 | 66,959 | 8,192 | 996 | 0 | 68,990 | 28 | 113 | 8 | 57 | 4.24 |
+| R2 | 77,721 | 68,133 | 8,192 | 1,396 | 0 | 70,246 | 28 | 113 | 8 | 57 | 4.31 |
+| R3 | 79,877 | 70,237 | 8,192 | 1,400 | 48 | 73,170 | 31 | 180 | 10 | 62 | 4.63 |
+| R4 | 82,347 | 72,707 | 8,192 | 1,400 | 48 | 75,944 | 31 | 208 | 15 | 71 | 4.83 |
+| R5 | 83,639 | 73,999 | 8,192 | 1,400 | 48 | 78,135 | 31 | 212 | 15 | 71 | 4.97 |
+| R6 | 83,611 | 73,923 | 8,192 | 1,400 | 96 | 78,211 | 33 | 216 | 15 | 71 | 4.98 |
+| R7 | 83,910 | 74,222 | 8,192 | 1,400 | 96 | 79,103 | 33 | 232 | 15 | 80 | 5.04 |
+| R8 | 83,910 | 74,222 | 8,192 | 1,400 | 96 | 79,103 | 33 | 230 | 15 | 80 | 5.04 |
+| R8 folded static | 76,548 | 73,584 | 1,564 | 1,400 | 0 | 65,825 | 3 | 1 | 15 | 0 | 4.31 |
+5592580 mq25_drogue.dds
+22369796 mq25_navy_gray.dds
+22369796 mq25_navy_test_orange.dds
+22369796 mq25_navy_tps.dds
+22369796 mq25_nm.dds
+22369796 mq25_roughmet.dds
+699236 mq25_turbine_blur.dds
+349732 v224_fakelight.dds
+
+#### renders from the EDMs
+EDM2BLEND 82790 triangles {0: 0.0, 3: 0.0, 5: 0.0, 8: 0.0, 42: 1.0, 72: 1.0, 41: 0.01}
+ok     EDM to blend fly
+EDM2BLEND 76626 triangles {0: 1.0, 3: 1.0, 5: 1.0, 8: 0.0, 72: 1.0, 1: 0.666667, 4: 0.666667, 6: 0.666667}
+ok     EDM to blend gear
+EDM2BLEND 76546 triangles {0: 1.0, 3: 1.0, 5: 1.0, 8: 1.0, 1: 0.666667, 4: 0.666667, 6: 0.666667}
+ok     EDM to blend fold
+EDM2BLEND 76546 triangles {0: 1.0, 3: 1.0, 5: 1.0, 8: 0.5, 1: 0.666667, 4: 0.666667, 6: 0.666667}
+ok     EDM to blend half
+EDM2BLEND 76354 triangles {0: 1.0, 3: 1.0, 5: 1.0, 25: 1.0, 72: 1.0}
+ok     EDM to blend trap
+EDM2BLEND 76626 triangles {0: 1.0, 3: 1.0, 5: 1.0, 1: 0.666667, 4: 0.666667, 6: 0.666667, 85: 0.8, 72: 1.0}
+ok     EDM to blend cat
+EDM2BLEND 76546 triangles {0: 1.0, 3: 1.0, 5: 1.0, 8: 1.0, 25: 1.0, 1: 0.666667, 4: 0.666667, 6: 0.666667}
+ok     EDM to blend deck
+EDM2BLEND 76546 triangles {0: 1.0, 3: 1.0, 5: 1.0, 1: 0.666667, 4: 0.666667, 6: 0.666667, 2: 0.6, 101: 0.1}
+ok     EDM to blend steer
+EDM2BLEND 76548 triangles {}
+ok     EDM to blend static
+VIEW receiver 2.4 s
+VIEW receiver_close 1.6 s
+VIEW rear34_left_low 1.6 s
+VIEW front34 1.1 s
+VIEW side_left 1.7 s
+VIEW top 1.3 s
+VIEW underside 1.1 s
+VIEW store_close 1.7 s
+VIEW inlet 1.7 s
+VIEW nozzle_tail 1.1 s
+VIEW side_right 1.1 s
+VIEW finroot 1.4 s
+VIEW finroot_low 1.3 s
+VIEW wingroot_up 1.4 s
+VIEW wingroot_low 1.5 s
+VIEW turbine 1.3 s
+VIEW foldline_top 1.5 s
+VIEW foldline_low 1.4 s
+VIEW tip_left 1.2 s
+VIEW tip_right 1.1 s
+VIEW gear_nose 1.8 s
+VIEW gear_main_left 1.1 s
+VIEW turbine_ground 1.0 s
+VIEW front34 1.5 s
+VIEW rear34 0.8 s
+VIEW hook 1.0 s
+VIEW rear34 1.7 s
+VIEW hook 1.2 s
+VIEW gear_nose 1.6 s
+VIEW rear34 1.4 s
+VIEW front34 0.8 s
+VIEW gear_nose 1.8 s
+VIEW nose_left 2.5 s
+VIEW hook 1.7 s
+VIEW hook 2.4 s
+VIEW belly 1.8 s
+EDM2BLEND 76354 triangles {0: 1.0, 3: 1.0, 5: 1.0, 25: 0.15, 72: 1.0}
+ok     EDM to blend bay
+VIEW rear34 2.5 s
+VIEW into 1.7 s
+EDM2BLEND 76354 triangles {0: 1.0, 3: 1.0, 5: 1.0, 25: 1.0, 9: 1.0, 10: 1.0, 72: 1.0}
+ok     EDM to blend app
+VIEW rear_right 2.7 s
+VIEW left 1.5 s
+EDM2BLEND 76626 triangles {0: 1.0, 3: 1.0, 5: 1.0, 1: 0.666667, 4: 0.666667, 6: 0.666667, 21: 1.0, 9: 1.0, 10: 1.0, 72: 1.0}
+ok     EDM to blend brk
+VIEW spoilers 2.2 s
+VIEW flaps_low 1.0 s
+EDM2BLEND 82790 triangles {0: 0.0, 3: 0.0, 5: 0.0, 11: 0.5, 12: -0.5, 42: 1.0, 72: 1.0}
+ok     EDM to blend roll
+VIEW aileron_right 2.5 s
+VIEW aileron_left 1.4 s
+EDM2BLEND 76546 triangles {0: 1.0, 3: 1.0, 5: 1.0, 1: 0.666667, 4: 0.666667, 6: 0.666667, 8: 1.0, 17: 1.0, 18: 1.0}
+ok     EDM to blend rud
+VIEW rudder 1.9 s
+EDM2BLEND 82790 triangles {0: 0.0, 3: 0.0, 5: 0.0, 15: -0.75, 16: -0.75, 42: 1.0, 72: 1.0}
+ok     EDM to blend pitch
+EDM2BLEND 82790 triangles {0: 0.0, 3: 0.0, 5: 0.0, 11: 1.0, 12: -1.0, 15: 0.2, 16: 0.2, 42: 1.0, 72: 1.0}
+ok     EDM to blend rollf
+VIEW rear 2.5 s
+VIEW rear 2.3 s
+EDM2BLEND 76274 triangles {0: 1.0, 3: 1.0, 5: 1.0}
+ok     EDM to blend podair
+VIEW air_gear_down 2.3 s
+EDM2BLEND 76626 triangles {0: 1.0, 3: 1.0, 5: 1.0, 1: 1.0, 4: 0.6666666666666666, 6: 0.6666666666666666, 85: 0.73, 72: 1.0}
+ok     EDM to blend barc
+VIEW gear_nose 2.0 s
+EDM2BLEND 82710 triangles {0: 0.0, 3: 0.0, 5: 0.0, 42: 1.0, 41: 0.0}
+ok     EDM to blend t41
+VIEW turbine41_0 2.0 s
+EDM2BLEND 82710 triangles {0: 0.0, 3: 0.0, 5: 0.0, 42: 1.0, 41: 0.005}
+ok     EDM to blend t41
+VIEW turbine41_0.005 2.0 s
+EDM2BLEND 82710 triangles {0: 0.0, 3: 0.0, 5: 0.0, 42: 1.0, 41: 0.01}
+ok     EDM to blend t41
+VIEW turbine41_0.01 1.9 s
+EDM2BLEND 82710 triangles {0: 0.0, 3: 0.0, 5: 0.0, 42: 1.0, 41: 0.015}
+ok     EDM to blend t41
+VIEW turbine41_0.015 1.9 s
+out_r8/final/turbine41_strip.png (3618, 940)
+VIEW front34 1.5 s
+VIEW nose_on 0.8 s
+VIEW side 0.9 s
+VIEW top 1.0 s
+VIEW rear34 0.9 s
+VIEW joint 1.0 s
+VIEW joint_right 0.9 s
+VIEW front34 1.1 s
+VIEW nose_on 0.6 s
+VIEW side 0.7 s
+VIEW top 0.6 s
+VIEW rear34 0.7 s
+VIEW joint 1.1 s
+VIEW joint_right 1.0 s
+VIEW front34 1.3 s
+VIEW nose_on 0.7 s
+VIEW side 0.8 s
+VIEW top 1.1 s
+VIEW rear34 1.0 s
+VIEW joint 1.1 s
+VIEW joint_right 1.0 s
+VIEW front34 2.4 s
+VIEW side_left 1.5 s
+VIEW front34 2.3 s
+VIEW side_left 1.5 s
+out_r8/sheet_r8_final.png (1806, 6480) 12 views
+out_r8/sheet_r8_static.png (1806, 3240) 6 views
+
+R8 POST: every check passed

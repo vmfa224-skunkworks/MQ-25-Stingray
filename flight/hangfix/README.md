@@ -9,6 +9,30 @@ You sit in a parked Hornet with the engines off. About 8 minutes each.
 | 1st | `224_HangTest_A_control.miz` | two normal DCS S-3B Tankers, nothing of ours | Does your DCS freeze even without our aircraft? |
 | 2nd | `224_HangTest_B_mq25f.miz` | two `V224_MQ25F` = our MQ-25 with every likely fix in it | Do the fixes stop the freeze? |
 
+## R7 watch: the moving control surfaces (for 0.32)
+
+Aircraft `V224_MQ25M` (already on your PC). Nobody has seen these surfaces move in the game yet, so you are the first. Three missions, any order; A shows the most.
+
+| Mission | What | Until it has folded | Until it has parked |
+|---|---|---|---|
+| `224_R7Watch_A_runway_mq25m.miz` | taxi, take-off, short pattern, landing at Andersen | about 15 min | about 21 min |
+| `224_R7Watch_T_mq25m.miz` | only the landing on the carrier | about 5 min | about 7 min |
+| `224_R7Watch_L_mq25m.miz` | the catapult shot, then a runway landing at Andersen | about 19 min | about 25 min |
+
+- **Keep DCS in a window, not minimized. Press F2 at the start.** In T do it at once: it is over the ship after a minute.
+- No recording needed: the missions write a log every second, and five times a second at take-off and landing. A video is welcome.
+- A message tells you when it has landed and folded (you can quit then), and again when it has shut down.
+- If DCS freezes, close it and do not start it again until we have copied `Saved Games\DCS\Logs\dcs.log`.
+
+**Please look at:**
+- **Tail fins:** they swing with the nose wheel in taxi turns, and move with pitch and roll in the air.
+- **Flaps:** down after the wings unfold, up after take-off, down again for landing.
+- **Ailerons:** in the turns. Small movements.
+- **Spoilers** on top of the wing: up once in the pattern while it slows, then up just before touchdown and through the roll-out.
+- **On the carrier:** the hook hangs about half a meter below the wheels now; hook bay doors; launch bar head on the shuttle; a spinning disc on the refueling store with the gear down.
+
+**Remove:** delete `224_R7Watch_*.miz`.
+
 ## Trap watch: only the landing on the carrier
 
 `224_DeckWatch_T_mq25f.miz`, aircraft `V224_MQ25F` (already on your PC). One MQ-25 starts in the air 8 km behind CVN-71 and lands on it. About 7 minutes.
