@@ -1,0 +1,32 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+# AI flight tests on a dedicated server
+
+AI-only missions, a read-only logger that runs inside the mission, and scripts that read the server log. Nobody has to fly.
+
+| File | What |
+|---|---|
+| `build_carrierctl.py VARIANT` | deck missions (CVN-71, 25 kt over the deck, no wind). Needs pydcs |
+| `build_laweights.py VARIANT` | runway missions at Andersen, optional aircraft at altitude |
+| `verify_carrierctl.py` | reads a built mission back and checks it |
+| `mqscan_chunk.lua` | the logger, newest version; `mqscan_v1*_chunk.lua` = the versions flown |
+| `hook/zz_mq25servertest_loader.lua` | server hook that keeps such a mission unpaused and starts the logger. Acts only on missions holding the groups `HOSEGROUNDSCAN1` and `GROUND N` |
+| `tests/` | offline mocks for the hook and the logger |
+| `hgs.py`, `analyze_*.py` | log reader and analysis |
+
+One `dcs.log` holds every mission of a DCS process: cut the run out by its `loadMission` lines first.
+
+| Run | What | Result |
+|---|---|---|
+| 9 | C-2A (community mod) and stock S-3B from CVN-71 | C-2A cat shot and trap (wire 1). S-3B launched, then hit the parked C-2A on final. Catapult end speed about 48 m/s for both masses |
+| 10 | MQ-25 type LA light landing, 250 and 300 KIAS legs | landing in band, both speeds held; heavy landing not reached |
+| 11 | R4 on the runway at 13.0 and 15.8 t | all landed. A watching client froze (`../flight/CLIENT-HANG.md`) |
+| 12 | R5 on the deck | launch good; first recovery abandoned (30 degree bank limit), second trapped, wire 3 |
+| 13 | type H (hang fix, bank 45) on the deck | trapped on the first arrival, wire 4 |
+| 14 | type H on the runway; tanker turns against a stock S-3B | landed; both bank 45 degrees at 250 KIAS |
+
+Runs 5, 7 and 8 were flown earlier by the hose project; their tables are in `../flight/`. Raw logs are not included.
+
+Lessons:
+- After a trap the game parks the aircraft beside the landing area. Use one aircraft per recovery.
+- The catapult gives about 48 m/s over the deck whatever the mass.
+- A delayed-start aircraft on a ship waits at its mission-file position in the sea until its start time.

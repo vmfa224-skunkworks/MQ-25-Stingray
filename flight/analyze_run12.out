@@ -1,0 +1,77 @@
+run 12 log: run12-serverB-r5deck.partial.log last line t = 1315.01
+
+1. TURNS in the recovery (radius = TAS / turn rate)
+  C2A: largest bank 45
+     t 900-921: 207->269 kt, mean bank 43, heading change -84, radius 1.91 km, rx -16551->-14684, rz 417->1774, gear 0->0, flap 0.0->0.0
+     t 978-983: 322->324 kt, mean bank 23, heading change -8, radius 6.37 km, rx -5743->-4964, rz 638->482, gear 0->0, flap 0.0->0.0
+     t 993-1053: 321->220 kt, mean bank 43, heading change -224, radius 2.22 km, rx -3421->-4598, rz 92->-3725, gear 0->0, flap 0.0->0.0
+     t 1095-1100: 167->159 kt, mean bank 35, heading change -28, radius 0.89 km, rx -4809->-4466, rz -133->-14, gear 0->0, flap 0.0->0.0
+     t 1189-1215: 147->134 kt, mean bank 42, heading change -175, radius 0.66 km, rx 1277->1021, rz 148->-1119, gear 0->1, flap 0.0->1.0
+     t 1257-1285: 107->116 kt, mean bank 30, heading change -164, radius 0.56 km, rx -1945->-2762, rz -1404->-450, gear 1->1, flap 1.0->1.0
+  S3B: largest bank 45
+     t 1337-1358: 231->236 kt, mean bank 19, heading change -31, radius 4.84 km, rx 530->2706, rz -38->-922, gear 0->0, flap 0.0->0.0
+     t 1362-1400: 234->245 kt, mean bank 40, heading change -150, radius 1.86 km, rx 3057->1463, rz -1230->-4443, gear 0->0, flap 0.0->0.0
+     t 1443-1481: 245->245 kt, mean bank 43, heading change -157, radius 1.78 km, rx -4521->-4431, rz -3424->-92, gear 0->0, flap 0.0->0.0
+     t 1531-1560: 244->118 kt, mean bank 43, heading change -178, radius 0.82 km, rx 1351->1681, rz 150->-1276, gear 0->0, flap 0.1->1.0
+     t 1616-1633: 87->87 kt, mean bank 31, heading change -127, radius 0.35 km, rx -1800->-2405, rz -1413->-921, gear 1->1, flap 1.0->1.0
+  D: largest bank 30
+     t 838-890: 202->329 kt, mean bank 29, heading change -104, radius 4.57 km, rx -15799->-9911, rz 189->3425, gear 0->0, flap 0.0->0.0
+     t 923-931: 324->327 kt, mean bank 25, heading change -14, radius 5.84 km, rx -4725->-3571, rz 1595->1030, gear 0->0, flap 0.0->0.0
+     t 999-1029: 141->106 kt, mean bank 29, heading change -157, radius 0.67 km, rx 3898->3431, rz -3052->-4363, gear 1->1, flap 1.0->1.0
+     t 1225-1242: 120->126 kt, mean bank 28, heading change -80, radius 0.78 km, rx -10612->-11577, rz -4360->-3695, gear 1->1, flap 0.0->0.0
+     t 1251-1278: 151->245 kt, mean bank 29, heading change -76, radius 2.15 km, rx -11736->-10258, rz -3043->-1128, gear 0->0, flap 0.0->0.0
+
+2. SPEED LOSS (10 s windows, energy form dV/dt + g vy/V), and state
+  C2A t 1008-1018: 308->288 kt, -1.30 m/s2, bank -45, gear 0.0 flap 0.0 brake 0.0
+  C2A t 1020-1040: 283->242 kt, -1.06 m/s2, bank -45, gear 0.0 flap 0.0 brake 0.0
+  C2A t 1096-1110: 166->148 kt, -0.60 m/s2, bank -14, gear 0.0 flap 0.0 brake 0.0
+  C2A t 1208-1218: 151->129 kt, -1.05 m/s2, bank -30, gear 1.0 flap 1.0 brake 0.0
+  S3B t 1274-1284: 313->244 kt, -3.87 m/s2, bank 0, gear 0.0 flap 0.0 brake 1.0
+  S3B t 1535-1545: 222->158 kt, -3.48 m/s2, bank -45, gear 0.0 flap 1.0 brake 1.0
+  S3B t 1545-1555: 158->128 kt, -1.80 m/s2, bank -45, gear 0.0 flap 1.0 brake 1.0
+  D t 950-960: 313->297 kt, -1.26 m/s2, bank 1, gear 0.0 flap 0.0 brake 0.0
+  D t 960-970: 294->276 kt, -1.09 m/s2, bank 0, gear 0.0 flap 0.0 brake 0.0
+  D t 975-985: 247->191 kt, -3.33 m/s2, bank 0, gear 1.0 flap 1.0 brake 0.0
+  D t 985-995: 187->154 kt, -1.95 m/s2, bank 0, gear 1.0 flap 1.0 brake 0.0
+  D t 995-1003: 152->134 kt, -1.29 m/s2, bank -13, gear 1.0 flap 1.0 brake 0.0
+
+3. ARRIVAL AND POSITIONS
+  C2A: fastest 330 kt
+     crosses the ship t=1170: 147 kt, alt 243, rz 124, heading off the ship 1, bank -0
+     downwind abeam: 1117 m, 112 kt, alt 177, alpha 3.3
+  S3B: fastest 331 kt
+     crosses the ship t=1333: 231 kt, alt 914, rz -12, heading off the ship -3, bank 4
+     crosses the ship t=1520: 245 kt, alt 243, rz 107, heading off the ship 2, bank -0
+     downwind abeam: 1274 m, 89 kt, alt 176, alpha 8.7
+  D: fastest 332 kt
+     crosses the ship t=958: 299 kt, alt 247, rz -1075, heading off the ship -24, bank 0
+     downwind abeam: 4361 m, 104 kt, alt 183, alpha 4.6
+
+4. WHERE THE 4.36 km CAME FROM (D)
+  beside the ship rz -1075; at roll-in rz -3086, rx 3951; after the turn rz -4361 (turn 1275 m wide); flaps up at rx -2562
+  flap moves after t=1000: [(1117.01, 1.0, 0.79, -2562.4), (1118.01, 0.79, 0.54, -2629.4), (1119.01, 0.54, 0.29, -2696.4)] ... [(1121.01, 0.04, 0.0, -2832.9)]
+
+5. RADIUS A BANK LIMIT ALLOWS: speed at which a level turn is 1.27 km wide
+  30 deg: 115 kt; turn width at 245 kt 5.7 km, at 294 kt 8.3 km; load 1.15 g
+  35 deg: 127 kt; turn width at 245 kt 4.7 km, at 294 kt 6.8 km; load 1.22 g
+  40 deg: 139 kt; turn width at 245 kt 3.9 km, at 294 kt 5.7 km; load 1.31 g
+  45 deg: 152 kt; turn width at 245 kt 3.3 km, at 294 kt 4.8 km; load 1.41 g
+
+6. BREAK SIMULATION, 12,260 kg, level 180 deg turn, idle thrust 1.7 kN; flaps start with the roll, gear when below 200 kt
+  D as flown (30)        from 147 kt: 1.19 km wide, ends 104 kt, 33 s, alpha max 8 | from 245 kt: 2.22 km wide, ends 104 kt, 44 s, alpha max 7 | from 294 kt: 2.68 km wide, ends 105 kt, 49 s, alpha max 7
+  45 deg                 from 147 kt: 0.77 km wide, ends 104 kt, 20 s, alpha max 12 | from 245 kt: 1.76 km wide, ends 130 kt, 30 s, alpha max 3 | from 294 kt: 2.21 km wide, ends 141 kt, 34 s, alpha max 1
+  45 deg + brake 0.05    from 147 kt: 0.71 km wide, ends 104 kt, 19 s, alpha max 12 | from 245 kt: 1.37 km wide, ends 106 kt, 26 s, alpha max 11 | from 294 kt: 1.65 km wide, ends 113 kt, 29 s, alpha max 8
+  30 deg + brake 0.05    from 147 kt: 1.12 km wide, ends 104 kt, 32 s, alpha max 8 | from 245 kt: 1.68 km wide, ends 104 kt, 40 s, alpha max 7 | from 294 kt: 1.92 km wide, ends 104 kt, 42 s, alpha max 7
+  model check, S-3B from 245 kt with brake: 1.31 km wide (flown: 1.4), ends 100 kt
+
+7. MARGINS at 45 deg of bank (1.41 g), R5 numbers
+  12500 kg: clean stall in the turn 130 kt, gear+flaps 102 kt; runway slow clean speed about 149 kt; downwind 104 kt
+  14000 kg: clean stall in the turn 138 kt, gear+flaps 108 kt; runway slow clean speed about 157 kt; downwind 110 kt
+  15800 kg: clean stall in the turn 146 kt, gear+flaps 114 kt; runway slow clean speed about 167 kt; downwind 117 kt
+
+8. LANDING RATIOS, final / full-flap stall (R4/R5/LA numbers)
+  LA run 8, t/o flap 0.5   1.448, touchdown 1.261, td/final 0.871; alpha to carry the weight at touchdown 3.9
+  LA run 10, 0.5           1.425, touchdown 1.239, td/final 0.869; alpha to carry the weight at touchdown 4.4
+  C run 11, 1.0            1.428, touchdown 1.243, td/final 0.871; alpha to carry the weight at touchdown 4.3
+  C heavy run 11, 1.0      1.429, touchdown 1.245, td/final 0.871; alpha to carry the weight at touchdown 4.3
+  CH run 11, 0.5           1.520, touchdown 1.322, td/final 0.870; alpha to carry the weight at touchdown 2.4

@@ -1,0 +1,115 @@
+[
+ {
+  "name": "mq25_fl_red",
+  "pos": [
+   -1.1993,
+   11.5,
+   1.0723
+  ],
+  "color": "red",
+  "yaw": 55,
+  "size": 0.55,
+  "luminance": 133,
+  "cone": [
+   45,
+   62
+  ]
+ },
+ {
+  "name": "mq25_fl_green",
+  "pos": [
+   -1.1993,
+   -11.5,
+   1.0723
+  ],
+  "color": "green",
+  "yaw": -55,
+  "size": 0.55,
+  "luminance": 133,
+  "cone": [
+   45,
+   62
+  ]
+ },
+ {
+  "name": "mq25_fl_rear_l",
+  "pos": [
+   -1.2693,
+   11.5,
+   1.0723
+  ],
+  "color": "white",
+  "size": 0.68,
+  "luminance": 133,
+  "yaw": 180,
+  "cone": [
+   55,
+   72
+  ]
+ },
+ {
+  "name": "mq25_fl_rear_r",
+  "pos": [
+   -1.2693,
+   -11.5,
+   1.0723
+  ],
+  "color": "white",
+  "size": 0.68,
+  "luminance": 133,
+  "yaw": 180,
+  "cone": [
+   55,
+   72
+  ]
+ },
+ {
+  "name": "mq25_fl_white",
+  "pos": [
+   -7.5413,
+   0.0,
+   0.7374
+  ],
+  "color": "white",
+  "size": 0.68,
+  "luminance": 133,
+  "yaw": 180,
+  "cone": [
+   55,
+   72
+  ]
+ },
+ {
+  "name": "mq25_fl_strobe_tail",
+  "pos": [
+   -7.3607,
+   0.0,
+   0.8198
+  ],
+  "color": "white",
+  "size": 1.26,
+  "luminance": 167
+ },
+ {
+  "name": "mq25_fl_strobe_belly",
+  "pos": [
+   -0.5,
+   0.0,
+   -0.5157
+  ],
+  "color": "white",
+  "size": 1.26,
+  "luminance": 167
+ },
+ {
+  "name": "mq25_fl_beacon_top",
+  "pos": [
+   -2.0,
+   0.0,
+   1.4862
+  ],
+  "color": "red",
+  "size": 1.12,
+  "luminance": 167
+ }
+]

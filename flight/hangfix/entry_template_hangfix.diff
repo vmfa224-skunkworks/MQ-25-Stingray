@@ -1,0 +1,62 @@
+--- a/mod/V224_Drones/entry.lua	2026-12-23 13:32:23.032933828 -0600
++++ b/mod/V224_Drones/entry.lua	2026-12-23 13:32:23.036933980 -0600
+@@ -57,7 +57,18 @@
+ 	}
+ end
+ 
++-- Client hang fix (2026-12-23, flight/CLIENT-HANG.md): DCS froze on a client's PC with our aircraft near the ground. Zero nozzle size, fire points at the
++-- origin, no crew entry, no wreck fire and no radio were in this template for EVERY type; which one does it is not known, so all get real values.
++-- Defaults scale with the airframe (estimates); a type may give its own nozzle_dia, exhaust_len, fires, crew, wing_tip, wreck_fire.
++local function fire_points(d)   -- 11 different points, none at the origin: fuselage, wings (inner, middle, outer), engine
++	local L, S, n = d.length, d.span / 2, d.nozzle
++	local y, e1, e2, w = 0.02 * L, n[1] + 0.07 * L, n[1] + 0.04 * L, 0.03 * L
++	return { {-0.03 * L, y, 0}, {-0.06 * L, y, 0.26 * S}, {-0.06 * L, y, -0.26 * S}, {-0.06 * L, y, 0.35 * S}, {-0.06 * L, y, -0.35 * S},
++		{-0.08 * L, y, 0.7 * S}, {-0.08 * L, y, -0.7 * S}, {e1, n[2] + y, w}, {e1, n[2] + y, -w}, {e2, n[2] + y, w}, {e2, n[2] + y, -w} }
++end
++
+ local function drone(d)
++	local nozzle_dia = d.nozzle_dia or 0.06 * d.length   -- m; 0.93 for the MQ-25's length, 0.21 for a Shahed's
+ 	local t = {
+ 		Name             = d.name,
+ 		DisplayName      = _(d.display),
+@@ -66,7 +77,8 @@
+ 		Shape            = d.shape,
+ 		shape_table_data = {{
+ 			file = d.shape; life = d.life;   -- 0.7: back to d.life (0.6 life=1 run: no gun fired at anything)
+-			 vis = 3; desrt = 'Fighter-1-crush';   -- 0.22: ED's generic crash wreck (S-3B); 'self' made DCS look for a missing destroyed shape fire = { 30, 1 };
++			 vis = 3; desrt = 'Fighter-1-crush';   -- 0.22: ED's generic crash wreck (S-3B); 'self' made DCS look for a missing destroyed shape
++			fire = d.wreck_fire or {30, 1};   -- seconds, size m. Was inside the comment above since 0.22, so DCS never saw it
+ 			username = d.name; index = WSTYPE_PLACEHOLDER; classname = "lLandPlane";
+ 			positioning = "BYNORMAL"; drawonmap = true;
+ 		}},
+@@ -93,12 +105,12 @@
+ 		thrust_sum_max = d.thrust_kg, thrust_sum_ab = d.thrust_kg,
+ 		length = d.length, height = d.height, flaps_maneuver = 0, range = d.range,
+ 		RCS = d.rcs, IR_emission_coeff = d.ir, IR_emission_coeff_ab = 0,
+-		wing_tip_pos = {-1.0, 0, d.span / 2}, brakeshute_name = 0, engines_count = 1,
+-		engines_nozzles = {[1] = { pos = d.nozzle, elevation = 0, diameter = 0,
+-			exhaust_length_ab = 0, exhaust_length_ab_K = 0, engine_number = 1 }},
+-		crew_members = {},
+-		fires_pos = { [1] = {0,0,0}, [2] = {0,0,0.6}, [3] = {0,0,-0.6}, [4] = {0.5,0,0}, [5] = {-1,0,0},
+-			[6] = {-1,0,0}, [7] = {-1,0,0}, [8] = {0,0,0}, [9] = {0,0,0}, [10] = {-1.5,0,0}, [11] = {-1.5,0,0} },
++		wing_tip_pos = d.wing_tip or {-1.0, 0, d.span / 2}, brakeshute_name = 0, engines_count = 1,
++		engines_nozzles = {[1] = { pos = d.nozzle, elevation = 0, diameter = nozzle_dia,
++			exhaust_length_ab = d.exhaust_len or 8 * nozzle_dia, exhaust_length_ab_K = 0.76, smokiness_level = 0.02, engine_number = 1 }},   -- S-3B: length = 8 x diameter, 0.76, 0.02
++		crew_members = { d.crew or {ejection_seat_name = 0, drop_canopy_name = 0, pos = {0.37 * d.length, 0.02 * d.length, 0}, ejection_order = 1} },
++		HumanRadio = {frequency = 127.5, editable = true, minFrequency = 100.0, maxFrequency = 156.0, modulation = MODULATION_AM},
++		fires_pos = d.fires or fire_points(d),
+ 
+ 		detection_range_max = 0, radar_can_see_ground = false,
+ 		CanopyGeometry = makeAirplaneCanopyGeometry(LOOK_BAD, LOOK_BAD, LOOK_BAD),
+@@ -241,6 +253,11 @@
+ -- REFUEL point position = the model's REFUEL_DROGUE connector, DCS axes {fwd, up, right}.
+ drone{ name = 'V224_MQ25', display = '[V224] MQ-25 Stingray (tanker)', shape = 'mq25', life = 20, crit = 6, rate = 30,
+ 	m_empty = 9000, m_nominal = 14000, m_max = 20000, fuel = 6800, fuel_rate = 0.12, h_max = 12000,
++	-- hang fix values flown as V224_MQ25F (2026-12-23), on the remodeled airframe
++	nozzle_dia = 0.9, exhaust_len = 8.629, wing_tip = {-1.2, 1.07, 11.5}, wreck_fire = {300, 2},
++	crew = {ejection_seat_name = 0, drop_canopy_name = 0, pos = {5.8, 0.26, 0}, ejection_order = 1},
++	fires = { {-0.5, 0.4, 0}, {-1.0, 0.45, 3.0}, {-1.0, 0.45, -3.0}, {-1.0, 0.5, 4.0}, {-1.0, 0.5, -4.0}, {-1.2, 0.8, 8.0}, {-1.2, 0.8, -8.0},
++		{-6.5, 0.4, 0.5}, {-6.5, 0.4, -0.5}, {-7.0, 0.4, 0.5}, {-7.0, 0.4, -0.5} },
+ 	-- 0.22 (owner 12-16 "we need to give it a bigger engine 190 ias is way too slow"): AE 3007N = 10,000 lbf (44.5 kN,
+ 	-- Rolls-Royce via Wikipedia); turbofan Mach lapse instead of the generic linear-to-zero table; drag flat to M0.7.
+ 	-- No published MQ-25 top speed: v_max/mach_max are our estimate (~300 KIAS at 6 km is reachable on these numbers).

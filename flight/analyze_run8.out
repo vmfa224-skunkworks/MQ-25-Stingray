@@ -1,0 +1,130 @@
+1. FUEL AND SPEED ON THE LB HOLDING LEG: speed falls exactly as sqrt(mass), i.e. constant lift coefficient while dumping fuel
+  t=1350 mass 12576 ias 116.62 CL 0.3290 alpha log 1.65 dV/dt -0.0878
+  t=1450 mass 12055 ias 114.18 CL 0.3290 alpha log 1.65 dV/dt -0.0262
+  t=1550 mass 11535 ias 111.69 CL 0.3290 alpha log 1.64 dV/dt -0.0268
+  t=1650 mass 11016 ias 109.15 CL 0.3290 alpha log 1.63 dV/dt -0.0274
+  t=1750 mass 10498 ias 106.55 CL 0.3290 alpha log 1.63 dV/dt -0.0280
+  dump rate 5.18 kg/s; ends at 10388 kg = 20.4% fuel
+  RUN 5 slowing leg re-read: TAS 124.8->113.1 at constant CL means mass 12750 -> 10471 kg over 443 s = 5.1 kg/s: the same fuel dump. Run 5 masses after t=1140 in analyze_log.out are therefore about 2.2 t too high.
+
+2. APPROACH SPEEDS, all with logged mass
+  C2A  clean 82.4 m/s (160 kt) CL 0.689; final 73.6 m/s (143 kt) CL 0.860; td 64.1 m/s (125 kt) CL 1.133; final path -3.0, pitch -4.1, alpha log -1.1 file -1.2
+  S3B  clean 71.6 m/s (139 kt) CL 0.886; final 58.9 m/s (114 kt) CL 1.309; td 52.0 m/s (101 kt) CL 1.673; final path -3.0, pitch -5.5, alpha log -2.5 file -2.5
+  LA   clean 75.1 m/s (146 kt) CL 0.808; final 64.3 m/s (125 kt) CL 1.097; td 56.0 m/s (109 kt) CL 1.447; final path -3.0, pitch -3.1, alpha log -0.1 file -0.0
+  LB   clean 121.5 m/s (236 kt) CL 0.250; final 121.2 m/s (236 kt) CL 0.251; final path -3.0, pitch -2.4, alpha log 0.6 file 0.6
+  k = speed / reference speed
+  clean
+    clean stall                landed 3:   5.0%  with LB:   74.2%  C2A 1.320 S3B 1.257 LA 1.316 LB 2.190
+    full-flap stall            landed 3:   9.1%  with LB:   29.8%  C2A 1.787 S3B 1.840 LA 1.687 LB 2.190
+    V_land*sqrt(m/M_nominal)   landed 3:  12.6%  with LB:   34.4%  C2A 1.688 S3B 1.500 LA 1.510 LB 2.015
+    AOA_take_off + full flap   landed 3:  12.8%  with LB:   27.7%  C2A 1.677 S3B 1.693 LA 1.501 LB 1.326
+    AOA_take_off clean         landed 3:  13.4%  with LB:   28.8%  C2A 1.167 S3B 1.029 LA 1.067 LB 1.326
+    V_land                     landed 3:  14.6%  with LB:   27.9%  C2A 1.554 S3B 1.357 LA 1.445 LB 1.735
+    flap+Cy0 lift only         landed 3:  15.2%  with LB:   50.3%  C2A 1.205 S3B 1.344 LA 1.167 LB 0.894
+  final
+    flap+Cy0 lift only         landed 3:  10.4%  with LB:   23.8%  C2A 1.079 S3B 1.106 LA 1.001 LB 0.893
+    full-flap stall            landed 3:  10.5%  with LB:   51.0%  C2A 1.600 S3B 1.514 LA 1.448 LB 2.187
+    clean stall                landed 3:  14.2%  with LB:  111.5%  C2A 1.182 S3B 1.034 LA 1.130 LB 2.187
+    AOA_take_off + full flap   landed 3:  16.6%  with LB:   16.6%  C2A 1.502 S3B 1.392 LA 1.288 LB 1.324
+    V_land*sqrt(m/M_nominal)   landed 3:  22.5%  with LB:   63.1%  C2A 1.511 S3B 1.234 LA 1.296 LB 2.013
+    AOA_take_off clean         landed 3:  23.4%  with LB:   56.4%  C2A 1.045 S3B 0.847 LA 0.916 LB 1.324
+    V_land                     landed 3:  24.6%  with LB:   55.3%  C2A 1.389 S3B 1.115 LA 1.237 LB 1.732
+  td
+    full-flap stall            landed 3:  10.5%  with LB:   10.5%  C2A 1.394 S3B 1.339 LA 1.261
+    flap+Cy0 lift only         landed 3:  12.2%  with LB:   12.2%  C2A 0.940 S3B 0.978 LA 0.872
+    clean stall                landed 3:  12.5%  with LB:   12.5%  C2A 1.029 S3B 0.915 LA 0.984
+    AOA_take_off + full flap   landed 3:  16.6%  with LB:   16.6%  C2A 1.308 S3B 1.232 LA 1.121
+    V_land*sqrt(m/M_nominal)   landed 3:  20.6%  with LB:   20.6%  C2A 1.317 S3B 1.091 LA 1.128
+    AOA_take_off clean         landed 3:  21.5%  with LB:   21.5%  C2A 0.910 S3B 0.749 LA 0.797
+    V_land                     landed 3:  22.7%  with LB:   22.7%  C2A 1.210 S3B 0.986 LA 1.077
+  touchdown/final: C2A 0.871 S3B 0.884 LA 0.870
+
+3. DECELERATION, energy form, vs file drag at zero thrust
+  C2A clean level: measured -0.59, model -0.59 m/s2, implied residual thrust -0.0 kN
+  LA clean level: measured -0.45, model -0.58 m/s2, implied residual thrust 1.7 kN
+  LA gear+flaps level: measured -1.54, model -1.45 m/s2, implied residual thrust -1.2 kN
+
+4. ROLL-OUT. L/W = file lift at the logged alpha and flap / weight
+  C2A: touchdown 64.5 TAS; to 50/40/30/22 m/s: 825 m 14 s, 909 m 16 s, 973 m 18 s, 1020 m 20 s
+     + 1.0s tas  64.5 pitch  1.46 strut1 0.00 L/W 1.01
+     + 2.0s tas  63.7 pitch  1.39 strut1 0.00 L/W 0.98
+     + 3.0s tas  62.9 pitch  1.53 strut1 0.00 L/W 0.97
+     + 4.0s tas  62.0 pitch  1.76 strut1 0.00 L/W 0.96
+     + 5.0s tas  61.2 pitch  2.03 strut1 0.00 L/W 0.96
+     + 6.0s tas  60.3 pitch  2.31 strut1 0.00 L/W 0.96
+     + 7.0s tas  59.5 pitch  2.61 strut1 0.00 L/W 0.96
+     + 8.0s tas  58.7 pitch  2.91 strut1 0.00 L/W 0.96
+     + 9.0s tas  57.9 pitch  3.30 strut1 0.00 L/W 0.96
+     +10.0s tas  57.1 pitch  3.58 strut1 0.00 L/W 0.96
+     +11.0s tas  56.0 pitch  0.89 strut1 0.00 L/W 0.72
+     +12.0s tas  54.4 pitch -0.30 strut1 0.07 L/W 0.59
+     +13.0s tas  52.4 pitch -0.64 strut1 0.43 L/W 0.53
+     +14.0s tas  48.0 pitch -0.73 strut1 0.58 L/W 0.44
+     +15.0s tas  42.1 pitch -0.75 strut1 0.63 L/W 0.34
+     +16.0s tas  36.7 pitch -0.74 strut1 0.66 L/W 0.26
+     +17.0s tas  31.8 pitch -0.73 strut1 0.66 L/W 0.19
+     +18.0s tas  27.3 pitch -0.73 strut1 0.67 L/W 0.14
+     +19.0s tas  23.1 pitch -0.72 strut1 0.67 L/W 0.10
+     +20.0s tas  20.4 pitch -0.70 strut1 0.65 L/W 0.07
+     decel wheels-light -0.83, braking -4.95 m/s2
+  S3B: touchdown 52.9 TAS; to 50/40/30/22 m/s: 207 m 4 s, 384 m 8 s, 446 m 10 s, 492 m 12 s
+     + 0.0s tas  52.9 pitch  4.71 strut1 0.00 L/W 1.28
+     + 1.0s tas  52.3 pitch  2.69 strut1 0.00 L/W 1.12
+     + 2.0s tas  51.3 pitch  2.49 strut1 0.00 L/W 1.07
+     + 3.0s tas  50.3 pitch  3.06 strut1 0.04 L/W 1.06
+     + 4.0s tas  49.1 pitch  2.96 strut1 0.27 L/W 1.00
+     + 5.0s tas  47.6 pitch  2.60 strut1 0.63 L/W 0.92
+     + 6.0s tas  45.9 pitch  2.47 strut1 0.68 L/W 0.85
+     + 7.0s tas  41.0 pitch  2.42 strut1 0.71 L/W 0.68
+     + 8.0s tas  35.7 pitch  2.40 strut1 0.73 L/W 0.51
+     + 9.0s tas  30.9 pitch  2.40 strut1 0.73 L/W 0.38
+     +10.0s tas  26.4 pitch  2.39 strut1 0.73 L/W 0.28
+     +11.0s tas  22.3 pitch  2.39 strut1 0.73 L/W 0.20
+     +12.0s tas  21.0 pitch  2.27 strut1 0.76 L/W 0.16
+     +13.0s tas  21.0 pitch  2.21 strut1 0.77 L/W 0.12
+     +14.0s tas  21.0 pitch  1.90 strut1 0.82 L/W 0.08
+     +15.0s tas  21.0 pitch  2.15 strut1 0.78 L/W 0.05
+     +16.0s tas  21.0 pitch  2.39 strut1 0.75 L/W 0.02
+     +17.0s tas  21.0 pitch  2.25 strut1 0.79 L/W 0.02
+     +18.0s tas  21.0 pitch  2.16 strut1 0.81 L/W 0.02
+     +19.0s tas  21.0 pitch  2.14 strut1 0.80 L/W 0.02
+     decel wheels-light -0.96, braking -4.87 m/s2
+  LA: touchdown 56.8 TAS; to 50/40/30/22 m/s: 661 m 12 s, 842 m 16 s, 905 m 18 s, 951 m 20 s
+     + 0.2s tas  56.8 pitch  5.26 strut1 0.00 L/W 1.08
+     + 1.2s tas  56.4 pitch  7.06 strut1 0.00 L/W 1.18
+     + 2.2s tas  56.2 pitch  8.34 strut1 0.00 L/W 1.25
+     + 3.2s tas  56.0 pitch  8.68 strut1 0.00 L/W 1.26
+     + 4.2s tas  55.8 pitch  6.19 strut1 0.00 L/W 1.10
+     + 5.2s tas  55.4 pitch  7.70 strut1 0.00 L/W 1.17
+     + 6.2s tas  55.0 pitch  6.43 strut1 0.00 L/W 1.09
+     + 7.2s tas  54.5 pitch  5.37 strut1 0.00 L/W 1.00
+     + 8.2s tas  53.7 pitch  5.40 strut1 0.00 L/W 0.98
+     + 9.2s tas  52.9 pitch  5.93 strut1 0.00 L/W 0.97
+     +10.2s tas  52.0 pitch  6.69 strut1 0.00 L/W 0.98
+     +11.2s tas  51.1 pitch  7.64 strut1 0.00 L/W 1.00
+     +12.2s tas  49.9 pitch  3.83 strut1 0.00 L/W 0.77
+     +13.2s tas  48.2 pitch  2.05 strut1 0.00 L/W 0.64
+     +14.2s tas  46.2 pitch  1.42 strut1 0.00 L/W 0.56
+     +15.2s tas  43.1 pitch  1.35 strut1 0.00 L/W 0.48
+     +16.2s tas  37.0 pitch  1.36 strut1 0.00 L/W 0.36
+     +17.2s tas  31.4 pitch  1.38 strut1 0.00 L/W 0.26
+     +18.2s tas  26.5 pitch  1.41 strut1 0.00 L/W 0.18
+     +19.2s tas  22.1 pitch  1.43 strut1 0.00 L/W 0.13
+     decel wheels-light -0.49, braking -4.94 m/s2
+
+5. LB LOW PASSES
+  lowest 12 m at t=1920, ias 121.8, mass 10359; slope vy -6.50, path -3.0 deg, alpha 0.61, CL 0.251; max climb after 54 m/s
+  lowest 12 m at t=2207, ias 121.7, mass 10279; slope vy -6.49, path -3.0 deg, alpha 0.57, CL 0.250; max climb after 53 m/s
+  lowest 13 m at t=2494, ias 121.1, mass 10199; slope vy -6.48, path -3.0 deg, alpha 0.56, CL 0.249; max climb after 48 m/s
+  zero-thrust level deceleration there 0.96 m/s2, but on the 3 deg slope only 0.45
+
+6. MARGINS, LA numbers, refit band: final 1.45-1.60 x full-flap stall (LA itself 1.45), touchdown 1.26-1.39 (LA 1.26)
+  10500: stall 78 | expected final 113 (band 114-125) | touchdown 99 (band 99-109) | fixed-speed case: final 125 kt = 1.60, touchdown 109 kt = 1.39 x stall | thrust on final 8.7 kN
+  12500: stall 85 | expected final 124 (band 124-137) | touchdown 108 (band 108-119) | fixed-speed case: final 125 kt = 1.46, touchdown 109 kt = 1.27 x stall | thrust on final 10.4 kN
+  14000: stall 90 | expected final 131 (band 131-145) | touchdown 114 (band 114-126) | fixed-speed case: final 125 kt = 1.38, touchdown 109 kt = 1.20 x stall | thrust on final 11.6 kN
+  15800: stall 96 | expected final 139 (band 139-154) | touchdown 121 (band 121-134) | fixed-speed case: final 125 kt = 1.30, touchdown 109 kt = 1.13 x stall | thrust on final 13.1 kN
+
+7. NOSE-UP APPROACH VARIANT (LC), if final follows AOA_take_off + flap lift with LA ratio
+  AOA_take_off 8, cy_flap 0.9: angle rule: final 124 kt, alpha -0.0, pitch -3.0, 1.45 x stall, touchdown 108 kt 1.26 x | stall rule: final 124 kt, alpha -0.0, pitch -3.0
+  AOA_take_off 12, cy_flap 0.5: angle rule: final 125 kt, alpha 4.1, pitch 1.1, 1.33 x stall, touchdown 109 kt 1.16 x | stall rule: final 136 kt, alpha 2.3, pitch -0.7
+  AOA_take_off 12, cy_flap 0.55: angle rule: final 123 kt, alpha 3.9, pitch 0.9, 1.33 x stall, touchdown 108 kt 1.16 x | stall rule: final 134 kt, alpha 2.0, pitch -1.0

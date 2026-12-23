@@ -1,0 +1,117 @@
+AMENDED by out_r5/contract_amend_used.json (CONTRACT.md A1-A10, as far as the file lists them)
+NEW out_r5/mq25.edm
+OLD model/out/mq25_v37/mq25.edm
+
+C60 PASS  ground checks (C32, C42-C45) at the parked struts {1: 0.6667, 4: 0.6667, 6: 0.6667} (A13); strokes, tire diameters, bar value of this build = layout.py now (entry_r4.numbers(), from layout.GEAR_STROKES)
+C01 PASS  file name mq25.edm (Lua shape = 'mq25')
+C02 PASS  left/right symmetric extent about z = 0: z -11.482 .. 11.482
+C04 PASS  length on the skin, probes left out (A3) 15.500 m, Lua 15.5 +/- 0.15, built 15.500; 300 probe vertices reach x 8.050 (limit 8.06); overall 15.800
+C05 PASS  span 22.964 m, Lua 22.9 +/- 0.15 (old 23.004)
+C06 PASS  height (gear down) 3.084 m, Lua 3.0 +/- 0.1 (old 3.030)
+C07 INFO  bounds gear down new (-7.750, -1.460, -11.482)..(8.050, 1.624, 11.482) | old (-7.700, -1.460, -11.502)..(7.750, 1.570, 11.502)
+C08 PASS  BANO_1 at rest (-1.199, 1.072, -11.470); over 14 poses dpos 0.06 mm, daxes 0.0000 deg, dscale 0.00000, parent chain on the fold pivot ar_mq25_wing_tail_fold_L as amended (A7) | amended (A1): expected (-1.199, 1.072, -11.470), was (-0.530, 0.090, -11.450)
+C09 PASS  BANO_2 at rest (-1.199, 1.072, 11.470); over 14 poses dpos 0.06 mm, daxes 0.0000 deg, dscale 0.00000, parent chain on the fold pivot ar_mq25_wing_tail_fold_R as amended (A7) | amended (A1): expected (-1.199, 1.072, 11.470), was (-0.530, 0.090, 11.450)
+C10 PASS  BANO_3 at rest (-7.529, 0.710, 0.000); over 14 poses dpos 0.04 mm, daxes 0.0000 deg, dscale 0.00000, parent chain same | amended (A1): expected (-7.529, 0.710, -0.000), was (-7.620, 0.360, 0.000)
+C11 PASS  BANO_4 at rest (-0.500, -0.486, 0.000); over 14 poses dpos 0.00 mm, daxes 0.0000 deg, dscale 0.00000, parent chain same | amended (A1): expected (-0.500, -0.486, -0.000), was (-0.500, -0.660, 0.000)
+C12 PASS  BANO_5 at rest (-2.000, 1.456, 0.000); over 14 poses dpos 0.02 mm, daxes 0.0000 deg, dscale 0.00000, parent chain same | amended (A1): expected (-2.000, 1.456, -0.000), was (-2.000, 0.670, 0.000)
+C13 PASS  Engine_1 at rest (-7.620, 0.120, 0.000); over 14 poses dpos 0.00 mm, daxes 0.0000 deg, dscale 0.00000, parent chain same
+C14 PASS  REFUEL_DROGUE at rest (-1.800, -0.840, -3.500); over 14 poses dpos 0.00 mm, daxes 0.0000 deg, dscale 0.00000, parent chain same
+C15 PASS  Pylon1 at rest (0.200, -0.540, -3.500); over 14 poses dpos 0.00 mm, daxes 0.0000 deg, dscale 0.00000, parent chain same
+C16 PASS  Drogue1 at rest (-1.450, -0.840, -3.500); over 14 poses dpos 0.00 mm, daxes 0.0000 deg, dscale 0.00000, parent chain same
+C17 PASS  connector set: 13 (old 9 + 4 of the carrier round (A12)), missing none, extra none
+C17 PASS  hook_joint: parents move with arguments [] (want []); of the carrier arguments it follows []
+C17 PASS  hook_point: parents move with arguments [25] (want [25]); of the carrier arguments it follows [25]
+C17 PASS  launch_bar_point: parents move with arguments [0, 1, 2, 85] (want [0, 1, 2, 85]); of the carrier arguments it follows [1, 2, 85]
+C17 PASS  holdback_bar_point: parents move with arguments [0, 1, 2] (want [0, 1, 2]); of the carrier arguments it follows [1, 2]
+C17 PASS  the 9 old connectors do not move with any of [1, 2, 4, 6, 25, 85, 101, 102, 103]: worst 0.0e+00 (REFUEL_DROGUE, argument 103)
+C18 PASS  Drogue1 at 42=1 (-16.000, -1.750, -3.500) vs Lua refueling_points [-16.0, -1.75, -3.5]: 0.00 mm (limit 5 mm)
+C19 PASS  Engine_1 (-7.620, 0.120, 0.000) vs Lua nozzle [-7.62, 0.12, 0.0]: 0.00 mm
+C20 PASS  argument list: 71 args (old 56 + amended (A6, A7, A9, A10, A11) [1, 2, 4, 6, 8, 25, 41, 85, 101, 102, 103, 448, 950, 951, 952]), missing none, extra none
+C20 PASS  arg 1 (A11 carrier): 3 moving nodes
+C20 PASS  arg 2 (A11 carrier): 1 moving nodes; turns to -74.99 / 0.00 / 74.99 deg at -1 / 0 / 1
+C20 PASS  arg 4 (A11 carrier): 3 moving nodes
+C20 PASS  arg 6 (A11 carrier): 3 moving nodes
+C20 PASS  arg 8 (A7 wing fold): ar_mq25_wing_tail_fold_L 158.6 deg, ar_mq25_wing_tail_fold_R 158.6 deg; 0 = spread 22.96 m wide, 1 = folded 9.40 m wide, top y 3.09
+C20 PASS  arg 25 (A11 carrier): 5 moving nodes; hook_pivot 0.0@0.1 -76.0@1; hook_doorpivot_FL 0.0@0.03 -108.0@0.15 -108.0@1; hook_doorpivot_FR 0.0@0 108.0@0.12 108.0@1; hook_doorpivot_L 0.0@0.03 -108.0@0.15 -108.0@1; hook_doorpivot_R 0.0@0 108.0@0.12 108.0@1
+C20 PASS  arg 41 (A10) turns ar_mq25_store_turbine_spin_pivot by 4320.0 deg over 0..1 in 48 steps of at most 90 deg (want 4320, every step < 180); keys 0.00..1.00
+C20 PASS  arg 85 (A11 carrier): 1 moving nodes; turns to 0.00 / 0.00 / 69.26 deg at -1 / 0 / 1
+C20 PASS  arg 101 (A11 carrier): 1 moving nodes
+C20 PASS  arg 101 (A11) turns ar_mq25_gearwheel_N by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 102 (A11 carrier): 1 moving nodes
+C20 PASS  arg 102 (A11) turns ar_mq25_gearwheel_R by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 103 (A11 carrier): 1 moving nodes
+C20 PASS  arg 103 (A11) turns ar_mq25_gearwheel_L by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 448 (A6) turns ar_mq25_store_turbine_pivot by 360.0 deg over 0..1 in 4 steps of at most 90 deg (want 360, every step < 180); keys -1.00..1.00
+C20 PASS  arg 950 (slinky, baked): 20 animated nodes (want 20: 19 joints + payout), missing none, extra none, nodes without all 81 table keys 0
+C20 PASS  arg 951 (droop, baked): 21 animated nodes (want 21: 20 joints + payout), missing none, extra none, nodes without all 9 table keys 0
+C20 PASS  arg 952 (whip, baked): 20 animated nodes (want 20: 19 joints + payout), missing none, extra none, nodes without all 41 table keys 0
+C21 PASS  arg 0 = nose gear, 1 = down, 0 = up; 10 animated node(s); arg 0 minus arg 1 centroid (fwd -0.58, up +0.67, right -0.02) m
+C22 PASS  arg 3 = right main gear, 1 = down, 0 = up; 8 animated node(s); arg 0 minus arg 1 centroid (fwd -0.47, up +0.62, right -0.40) m
+C23 PASS  arg 5 = left main gear, 1 = down, 0 = up; 8 animated node(s); arg 0 minus arg 1 centroid (fwd -0.47, up +0.62, right +0.39) m
+C24 PASS  args 42/43/44 (hose trail, pitch, yaw): 30 animated nodes (old 30), missing 0, extra 0, keys/base transform different 0
+C25 PASS  arg 72 (store lamps): 2 animated nodes (old 2), missing 0, extra 0, keys/base transform different 0
+C26 PASS  args 900-947 (24 hose joints): 48 animated nodes (old 48), missing 0, extra 0, keys/base transform different 0
+C27 PASS  arg 948 (payout): 6 animated nodes (old 6), missing 0, extra 0, keys/base transform different 0
+C28 PASS  hose/basket/lamp geometry (material Drogue) over 14 poses: worst vertex mismatch 0.09 mm (capped at 20 mm) (14480 vertices)
+C29 PASS  store-exit pivot (ar_mq25_swing43) (-1.800, -0.840, -3.500) vs (-1.800, -0.840, -3.500)
+C30 PASS  collision shells (15): ['WING_L', 'WING_R', 'LAUNCH_BAR', 'WHEEL_F', 'FRONT_GEAR_BOX', 'WHEEL_L', 'LEFT_GEAR_BOX', 'WHEEL_R', 'RIGHT_GEAR_BOX', 'HOOK', 'CREW_1', 'FUSELAGE_TOP', 'ENGINE', 'WING_L', 'WING_R']; missing none, extra none; carrier cells (A17) ['HOOK', 'LAUNCH_BAR', 'WHEEL_F', 'WHEEL_L', 'WHEEL_R']; amended (A7): ['WING_L', 'WING_R'] twice
+C31 PASS  shell parents: five airframe cells static, gear cells on args 0 (FRONT) / 3 (RIGHT) / 5 (LEFT); ['WING_L', 'WING_R']: inner half static, outer half on arg 8 (A7)
+C32 PASS  no collision shell reaches the ground: lowest WHEEL_R y -1.380, wheel bottom -1.460 (need >= 0.05 m above)
+C33 INFO  HOOK            box (parked, new in R4) (-7.241, -0.471, -0.070)..(-5.136, 0.219, 0.070)
+C33 INFO  LAUNCH_BAR      box (parked, new in R4) (4.839, -0.814, -0.105)..(5.459, -0.572, 0.105)
+C33 INFO  WHEEL_F         box (parked, new in R4) (4.434, -1.380, -0.285)..(4.866, -0.944, 0.285)
+C33 INFO  WHEEL_L         box (parked, new in R4) (-1.228, -1.380, -1.600)..(-0.652, -0.772, -1.360)
+C33 INFO  WHEEL_R         box (parked, new in R4) (-1.228, -1.380, 1.360)..(-0.652, -0.772, 1.600)
+C33 INFO  CREW_1          box (gear down) new (3.875, -0.465, -1.446)..(7.730, 0.996, 1.446) | old (3.875, -0.620, -0.600)..(7.750, 1.570, 0.600)
+C33 INFO  FUSELAGE_TOP    box (gear down) new (-4.650, -0.534, -2.087)..(3.875, 1.392, 2.087) | old (-4.650, -0.620, -0.600)..(3.875, 1.570, 0.600)
+C33 INFO  ENGINE          box (gear down) new (-7.580, -0.534, -1.812)..(-4.650, 1.392, 1.812) | old (-7.750, -0.620, -0.600)..(-4.650, 1.570, 0.600)
+C33 INFO  WING_L          box (gear down) new (-1.935, 0.463, -11.430)..(-0.257, 1.108, -4.420) | old (-7.750, -0.060, -11.450)..(6.200, 0.060, -0.600)
+C33 INFO  WING_L          second box, spread (-1.939, 0.256, -4.420)..(0.040, 0.618, -2.000)
+C33 INFO  WING_R          box (gear down) new (-1.935, 0.463, 4.420)..(-0.257, 1.108, 11.430) | old (-7.750, -0.060, 0.600)..(6.200, 0.060, 11.450)
+C33 INFO  WING_R          second box, spread (-1.939, 0.256, 2.000)..(0.040, 0.618, 4.420)
+C33 INFO  FRONT_GEAR_BOX  box (gear down) new (4.450, -1.250, -0.180)..(4.850, -0.060, 0.180) | old (4.400, -1.360, -0.150)..(4.900, -0.290, 0.150)
+C33 INFO  LEFT_GEAR_BOX   box (gear down) new (-1.187, -1.172, -1.394)..(-0.700, 0.040, -1.021) | old (-1.300, -1.367, -1.696)..(-0.620, -0.120, -0.527)
+C33 INFO  RIGHT_GEAR_BOX  box (gear down) new (-1.187, -1.172, 1.021)..(-0.700, 0.040, 1.394) | old (-1.300, -1.367, 0.527)..(-0.620, -0.120, 1.696)
+C34 PASS  material Airframe (def_material), slot 0 = mq25_navy_tps (liveries swap it): [[(0, 'mq25_navy_tps'), (1, 'mq25_nm'), (13, 'mq25_roughmet')]]; old [[(0, 'mq25_navy_tps')]] (more slots = normal/RoughMet = allowed)
+C35 PASS  material Drogue: textures [[(0, 'mq25_drogue')]] (old [[(0, 'mq25_drogue')]]), self-illumination [None]
+C36 PASS  material DrogueGlow: textures [[(0, 'mq25_drogue'), (8, 'mq25_drogue')]] (old [[(0, 'mq25_drogue'), (8, 'mq25_drogue')]]), self-illumination [6.699999809265137]
+C37 PASS  fake-light materials (sprite texture v224_fakelight, size/distance/cone/luminance): 3 (old 3), identical
+C38 PASS  no further materials (liveries and the package copy only the listed textures): extra none; amended (A8): {'TurbineBlur': 48} triangles
+C38 PASS  material TurbineBlur: BLENDING [1] (want [1] = alpha)
+C39 PASS  fake lights: 8 (old 8), kind/color/size set identical
+C40 PASS  fake lights at the amended places (A1): worst 0.00 mm (limit 1 mm), 0 unexpected, directions same
+C40 INFO  moved fake lights: mq25_fl_red (-0.530, 0.090, -11.500)->(-1.199, 1.072, -11.500), mq25_fl_green (-0.530, 0.090, 11.500)->(-1.199, 1.072, 11.500), mq25_fl_rear_l (-0.600, 0.090, -11.500)->(-1.269, 1.072, -11.500), mq25_fl_rear_r (-0.600, 0.090, 11.500)->(-1.269, 1.072, 11.500), mq25_fl_white (-7.660, 0.360, 0.000)->(-7.541, 0.737, 0.000), mq25_fl_strobe_tail (-7.440, 0.400, 0.000)->(-7.361, 0.820, 0.000), mq25_fl_strobe_belly (-0.500, -0.680, 0.000)->(-0.500, -0.516, 0.000), mq25_fl_beacon_top (-2.000, 0.690, 0.000)->(-2.000, 1.486, 0.000)
+C41 PASS  glowing lens/slime geometry (material DrogueGlow) exists and is always on (no argument, tip lenses and strips ride on the fold (A7)): 1210 vertices (old 1944)
+C42 PASS  nose wheel contact (x 4.650, y -1.460, z -0.000) vs unchanged contact point (x 4.650, y -1.460, z +0.000); amended (A2): tire 0.60 m: tread on the circle from -68 to +68 deg / tread on the circle from -68 to +68 deg (want 55 both ways) about an axle at y -1.160, 0 mm above the Lua number
+C43 PASS  right main wheel contact (x -0.940, y -1.460, z +1.480) vs unchanged contact point (x -0.940, y -1.460, z +1.480); amended (A2): tire 0.80 m: tread on the circle from -70 to +70 deg (want 55 both ways) about an axle at y -1.060, 0 mm above the Lua number
+C44 PASS  left main wheel contact (x -0.940, y -1.460, z -1.480) vs unchanged contact point (x -0.940, y -1.460, z -1.480); amended (A2): tire 0.80 m: tread on the circle from -70 to +70 deg (want 55 both ways) about an axle at y -1.060, 0 mm above the Lua number
+C45 PASS  lowest visible point gear down -1.460 = wheel bottom -1.460 +/- 0.01 (nothing hangs below the tyres)
+C54 PASS  strut 1 (nose): wheel bottom y -1.660 at 0, -1.460 parked (0.667), -1.360 at 1 (want -1.660 / -1.460 / -1.360); worst of 6 values 0.0 mm; Lua point (extended) -1.660; sideways 0.0 mm
+C54 PASS  strut 4 (right main): wheel bottom y -1.700 at 0, -1.460 parked (0.667), -1.340 at 1 (want -1.700 / -1.460 / -1.340); worst of 6 values 0.0 mm; Lua point (extended) -1.700; sideways 34.7 mm
+C54 PASS  strut 6 (left main): wheel bottom y -1.700 at 0, -1.460 parked (0.667), -1.340 at 1 (want -1.700 / -1.460 / -1.340); worst of 6 values 0.0 mm; Lua point (extended) -1.700; sideways 34.7 mm
+C55 PASS  hook_point at argument 25 = 0: (-7.125, 0.099, 0.000), layout (-7.125, 0.099, -0.000): 0.05 mm
+C55 PASS  hook_point at argument 25 = 1: (-6.127, -2.207, 0.000), layout (-6.127, -2.208, -0.000): 0.18 mm
+C55 PASS  hook_joint (-5.150, -0.416, 0.000): 0.01 mm from layout; hook_point keeps 2.041 m from it over the swing (within 0.00 mm)
+C56 PASS  launch_bar_point at 85 = 0, strut parked: (5.431, -0.607, 0.000), 0.853 m over the ground, layout (5.431, -0.607, 0.000): 0.00 mm
+C56 PASS  launch_bar_point at 85 = 0.8, strut parked: (5.317, -1.210, 0.000), 0.250 m over the ground, layout (5.317, -1.210, 0.000): 0.00 mm
+C56 PASS  holdback_bar_point, strut parked: (4.410, -1.170, 0.000), layout (4.410, -1.170, -0.000): 0.00 mm
+C56 PASS  launch bar fully down: lowest metal 0.108 m over the ground (need 0.05)
+C57 PASS  steering -1 / +1 points the nose wheel -75.0 / 75.0 deg (positive = LEFT, want 75.0)
+C58 PASS  argument 101 rising: the top of the wheel goes forward (+0.59 r at 0.1, +1.00 r at 0.25)
+C58 PASS  argument 102 rising: the top of the wheel goes forward (+0.59 r at 0.1, +1.00 r at 0.25)
+C58 PASS  argument 103 rising: the top of the wheel goes forward (+0.59 r at 0.1, +1.00 r at 0.25)
+C59 PASS  shells over the ground, parked, highest ground of the three wheels: WHEEL_R 0.080, WHEEL_L 0.080, WHEEL_F 0.080, LAUNCH_BAR (85 = 1) 0.104 m (need 0.05)
+C59 PASS  shells over the ground, full compression, highest ground of the three wheels: WHEEL_F 0.060, WHEEL_R 0.080, WHEEL_L 0.080, LAUNCH_BAR (85 = 1) 0.084 m (need 0.05)
+C59 PASS  HOOK shell swings down with 25: lowest y -0.471 -> -2.326
+C46 PASS  store aft lip: x -1.800 (want -1.800 +/- 0.005), outer radius 0.270 (0.25..0.275) about axis y -0.84, z -3.5
+C47 PASS  store aft cup: bottom 0.23..0.30 m inside the lip present, smallest radius in the mouth 0.225 m (>= 0.20: hose, stowed basket)
+C48 INFO  store body x -1.800 .. 3.110 (old store -1.800 .. 1.800)
+C49 PASS  airframe clear of the straight hose line aft of the store: closest vertex 1.288 m (>= 0.40)
+C49 INFO  closest hose vertex to an airframe vertex at full 43/44 swing: 0.867 m (vertex to vertex, coarse)
+C50 PASS  materials named by the three liveries ['Airframe'] exist in the model
+C51 PASS  base textures ['mq25_drogue', 'mq25_navy_tps', 'v224_fakelight'] referenced and present in mod/Textures
+C51 INFO  NEW texture names ['mq25_nm', 'mq25_roughmet', 'mq25_turbine_blur']: must be added to release/build_mq25_ozp.py (it copies files by name)
+C52 INFO  triangles 83639 (old 13496); render nodes 31 (old 28); transform nodes 212 (old 98); LOD nodes 0; file 4973756 B (old 919346)
+C52 INFO  triangles by material new {'Drogue': 8192, 'Airframe': 73999, 'DrogueGlow': 1400, 'TurbineBlur': 48, 'fake_omni_lights2': 0, 'fake_spot_lights2_wdir': 0} | old {'DrogueGlow': 912, 'Drogue': 8192, 'Airframe': 4392, 'fake_omni_lights2': 0, 'fake_spot_lights2_wdir': 0}
+
+PASS: 0 contract line(s) failed 

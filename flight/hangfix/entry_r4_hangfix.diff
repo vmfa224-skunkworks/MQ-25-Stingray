@@ -1,0 +1,81 @@
+--- a/model/remodel/build_mq25_r_ozp.py	2026-12-23 13:32:23.072935344 -0600
++++ b/model/remodel/build_mq25_r_ozp.py	2026-12-23 13:32:23.072935344 -0600
+@@ -16,7 +16,8 @@
+ R4_FIELDS = {'V_take_off', 'V_land', 'CAS_min', 'AOA_take_off', 'flaps_maneuver', 'SFM_Data', 'nose_gear_pos', 'main_gear_pos', 'nose_gear_wheel_diameter', 'main_gear_wheel_diameter', 'tand_gear_max', 'Damage',
+              'nose_gear_amortizer_direct_stroke', 'nose_gear_amortizer_reversal_stroke', 'nose_gear_amortizer_normal_weight_stroke',
+              'main_gear_amortizer_direct_stroke', 'main_gear_amortizer_reversal_stroke', 'main_gear_amortizer_normal_weight_stroke',
+-             'LandRWCategories', 'TakeOffRWCategories', 'launch_bar_connected_arg_value', 'wing_type', 'mechanimations'}
++             'LandRWCategories', 'TakeOffRWCategories', 'launch_bar_connected_arg_value', 'wing_type', 'mechanimations',
++             'engines_nozzles', 'fires_pos', 'crew_members', 'wing_tip_pos', 'HumanRadio', 'shape_table_data'}
+ LIVERIES = ('navy_tps', 'navy_gray', 'navy_test_orange')
+ 
+ 
+--- a/model/remodel/entry_r4.py	2026-12-23 13:32:23.048934435 -0600
++++ b/model/remodel/entry_r4.py	2026-12-23 13:32:23.052934587 -0600
+@@ -32,6 +32,15 @@
+ }
+ STROKES_DEFAULT = {'direct': 0.0, 'reversal': 0.25, 'normal': 0.10}      # meters, positive here; used while layout.GEAR_STROKES does not exist
+ WHEEL_DEFAULT = {'nose': 0.42, 'main': 0.60}                              # today's Lua; used while layout.WHEEL_DIAMETER does not exist
++# Client hang fix (flight/CLIENT-HANG.md; V224_MQ25F ran clean on his PC 2026-12-23). Lua source text of the finished DCS fields. Which one cures it is not known: keep all.
++HANGFIX = {
++    'engines_nozzles': '{ {pos = {-7.62, 0.12, 0}, elevation = 0, diameter = 0.9, exhaust_length_ab = 8.629, exhaust_length_ab_K = 0.76, smokiness_level = 0.02, engine_number = 1} }',
++    'fires_pos': '{ {-0.5, 0.4, 0}, {-1.0, 0.45, 3.0}, {-1.0, 0.45, -3.0}, {-1.0, 0.5, 4.0}, {-1.0, 0.5, -4.0}, {-1.2, 0.8, 8.0}, {-1.2, 0.8, -8.0}, {-6.5, 0.4, 0.5}, {-6.5, 0.4, -0.5}, {-7.0, 0.4, 0.5}, {-7.0, 0.4, -0.5} }',
++    'crew_members': '{ {ejection_seat_name = 0, drop_canopy_name = 0, pos = {5.8, 0.26, 0}, ejection_order = 1} }',
++    'wing_tip_pos': '{-1.2, 1.07, 11.5}',
++    'HumanRadio': '{frequency = 127.5, editable = true, minFrequency = 100.0, maxFrequency = 156.0, modulation = MODULATION_AM}',
++}
++WRECK_FIRE = '{300, 2}'                                                  # shape_table_data[1].fire: seconds, size m (MQ-9, S-3B)
+ LAND_CATEGORIES = ('AircraftCarrier With Arresting Gear', 'AircraftCarrier')
+ TAKEOFF_CATEGORIES = ('AircraftCarrier With Catapult',)
+ BAR_TIMES = {'extend': 3.0, 'stage': 2.5, 'retract': 3.0, 'settle': 1.0, 'lift': 0.2}         # seconds
+@@ -124,6 +133,7 @@
+ TEMPLATE = [
+     ('d.fuel_rate, CAS_min = 600,', 'd.fuel_rate, CAS_min = d.cas_min or 600,'),
+     ('V_take_off = d.v_to or 30, V_land = d.v_to or 30,', 'V_take_off = d.v_to or 30, V_land = d.v_land or d.v_to or 30,'),
++    ('positioning = "BYNORMAL"; drawonmap = true;', 'positioning = "BYNORMAL"; drawonmap = true; fire = d.wreck_fire;'),   # nil = absent, as today, for every other type
+     ('AOA_take_off = 3 / 57.3,', 'AOA_take_off = d.aoa_to or 3 / 57.3,'),
+     ('flaps_maneuver = 0, range', 'flaps_maneuver = d.flaps_maneuver or 0, range'),
+     ('cx_gear = 0, cx_flap = 0, cy_flap = 0, cx_brk = 0,', 'cx_gear = d.cx_gear or 0, cx_flap = d.cx_flap or 0, cy_flap = d.cy_flap or 0, cx_brk = d.cx_brk or 0,'),
+@@ -211,7 +221,8 @@
+     cats = lambda names: '{ ' + ', '.join(f'{{Name = "{n}"}}' for n in names) + ' }'
+     fold = FOLD_LUA.split('\t\tmechanimations = {\n')[1]                     # the R3 FoldableWings block and the closing line of mechanimations
+     assert fold.endswith('\t\t},\n')
+-    return f'''\t\t-- remodel R4: carrier fields. Where they come from: model/remodel/NOTES-lua.md. The hook needs no Lua (draw argument 25, no stock file declares it).
++    fix = '\t\t-- client hang fix (flight/CLIENT-HANG.md): real values where the template has zeros, a point at the origin or nothing\n' + ''.join(f'\t\t{k} = {v},\n' for k, v in HANGFIX.items())
++    return fix + f'''\t\t-- remodel R4: carrier fields. Where they come from: model/remodel/NOTES-lua.md. The hook needs no Lua (draw argument 25, no stock file declares it).
+ \t\tLandRWCategories = {cats(LAND_CATEGORIES)},
+ \t\tTakeOffRWCategories = {cats(TAKEOFF_CATEGORIES)},
+ \t\tlaunch_bar_connected_arg_value = {c},   -- draw argument 85 in the catapult shuttle; 0 = bar stowed, 1 = fully down
+@@ -255,6 +266,7 @@
+ \t-- R4: wheel BOTTOMS with the struts fully extended (was: wheel axles) = 1.46 + normal-weight stroke; DCS parks the aircraft that stroke lower, so the origin stands 1.46 m up. Strokes in m, negative = up.
+ \tnose_gear = {pos(N['nose'])}, main_gear = {pos(N['main'])}, tand_gear_max = {num(N['tand'])},
+ \tstrokes = {{ nose = {g(N['strokes']['nose'])}, main = {g(N['strokes']['main'])} }},{' carrier_cells = true,' if shells else ''}
++	wreck_fire = {WRECK_FIRE},
+ """ + B[m.end():]
+     e = add_to_extra(e[:i] + B + e[j:], carrier_lua(N))
+     return add_static(e) if static else e
+--- a/model/remodel/eval_entry.py	2026-12-23 13:32:23.056934738 -0600
++++ b/model/remodel/eval_entry.py	2026-12-23 13:32:23.064935041 -0600
+@@ -96,6 +96,13 @@
+     want['tand_gear_max'] = N['tand']; want['launch_bar_connected_arg_value'] = N['bar']; want['wing_type'] = '"FOLDED_WING"'
+     for fld, names in (('LandRWCategories', R.LAND_CATEGORIES), ('TakeOffRWCategories', R.TAKEOFF_CATEGORIES)):
+         want.update({f'{fld}.{i}.Name': f'"{n}"' for i, n in enumerate(names, 1)})
++    # client hang fix, typed here on purpose and not read from entry_r4.HANGFIX
++    flat = lambda p, v: {p: v} if not isinstance(v, (list, dict)) else {k: x for q, w in (v.items() if isinstance(v, dict) else enumerate(v, 1)) for k, x in flat(f'{p}.{q}', w).items()}
++    want.update(flat('engines_nozzles', [dict(diameter=0.9, exhaust_length_ab=8.629, exhaust_length_ab_K=0.76, smokiness_level=0.02)]))
++    want.update(flat('fires_pos', [[-.5, .4, 0], [-1, .45, 3], [-1, .45, -3], [-1, .5, 4], [-1, .5, -4], [-1.2, .8, 8], [-1.2, .8, -8], [-6.5, .4, .5], [-6.5, .4, -.5], [-7, .4, .5], [-7, .4, -.5]]))
++    want.update(flat('crew_members', [dict(ejection_seat_name=0, drop_canopy_name=0, pos=[5.8, .26, 0], ejection_order=1)])); want['crew_members'] = None      # was {}, printed as one value
++    want.update(flat('wing_tip_pos', [-1.2, 1.07, 11.5])); want.update(flat('shape_table_data.1.fire', [300, 2]))
++    want.update(flat('HumanRadio', dict(frequency=127.5, editable='true', minFrequency=100, maxFrequency=156, modulation='"MODULATION_AM"')))
+     old = M['types']['V224_MQ25']
+     want = {k: v if isinstance(v, str) or v is None else f(v) for k, v in want.items()}
+     want = {k: v for k, v in want.items() if v is None or old.get(k) != v}           # a value equal to today's is no change
+@@ -135,7 +142,7 @@
+ 
+     u = load(R.apply_r4(src), undefined=('FOLDED_WING',))['types']['V224_MQ25']
+     check(u['wing_type'] == '2', 'wing_type is 2 when the game does not define FOLDED_WING')
+-    extra = sorted(set(results[False, False]['globals']) - set(M['globals'])); check(extra == ['FOLDED_WING'], f'game names used by the R4 text and not by the mod file: {extra}')
++    extra = sorted(set(results[False, False]['globals']) - set(M['globals'])); check(extra == ['FOLDED_WING', 'MODULATION_AM'], f'game names used by the R4 text and not by the mod file: {extra}')
+ 
+     # ---- (p) parked attitude: the rule against three logged aircraft, then ours from the DECLARED fields
+     print()

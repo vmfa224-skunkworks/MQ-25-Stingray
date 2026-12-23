@@ -1,0 +1,28 @@
+1. strike, hook stowed, doors closed
+ main struts 4 = 6   axle y what                     strike deg       X   y EDM   clearance at 9.9 deg
+        0 extended   -1.300 belly blades, small parts      13.57   -6.60  -0.351          301 mm
+        0 extended   -1.300 hook bay doors, seals         14.71   -6.19  -0.340          422 mm
+        0 extended   -1.300 body skin and bay             14.72   -6.19  -0.339          422 mm
+        0 extended   -1.300 hook arm and shoe             15.89   -7.16   0.050          494 mm
+        0 extended   -1.300 HOOK shell                    15.90   -7.24   0.073          493 mm
+        0 extended   -1.300 fins, wings                   16.54   -7.74   0.296          762 mm
+      0.667 parked   -1.060 belly blades, small parts      10.99   -4.21  -0.832           62 mm
+      0.667 parked   -1.060 hook bay doors, seals         12.04   -5.83  -0.426          182 mm
+      0.667 parked   -1.060 body skin and bay             12.05   -5.83  -0.425          183 mm
+      0.667 parked   -1.060 HOOK shell                    13.31   -5.17  -0.471          253 mm
+      0.667 parked   -1.060 hook arm and shoe             13.32   -5.16  -0.471          254 mm
+      0.667 parked   -1.060 fins, wings                   14.57   -7.24   0.164          523 mm
+      1 compressed   -0.940 belly blades, small parts       8.88   -4.21  -0.832          -58 mm
+      1 compressed   -0.940 hook bay doors, seals         10.65   -5.83  -0.426           62 mm
+      1 compressed   -0.940 body skin and bay             10.66   -5.83  -0.425           63 mm
+      1 compressed   -0.940 HOOK shell                    11.70   -5.17  -0.471          134 mm
+      1 compressed   -0.940 hook arm and shoe             11.71   -5.16  -0.471          134 mm
+      1 compressed   -0.940 fins, wings                   13.51   -7.24   0.164          403 mm
+2. bay doors and their seals, lowest point, m over the ground at pitch
+ main struts 4 = 6                argument 25      +0      +3      +6      +8
+        0 extended     swinging, 0.03 .. 0.14   0.973   0.755   0.530   0.352
+        0 extended          open, 0.15 and up   0.973   0.755   0.528   0.349
+      0.667 parked     swinging, 0.03 .. 0.14   0.733   0.515   0.289   0.112
+      0.667 parked          open, 0.15 and up   0.733   0.515   0.287   0.109
+      1 compressed     swinging, 0.03 .. 0.14   0.613   0.394   0.169  -0.008
+      1 compressed          open, 0.15 and up   0.613   0.394   0.167  -0.011

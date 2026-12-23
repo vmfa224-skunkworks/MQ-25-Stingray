@@ -1,0 +1,93 @@
+
+===== present =====  {'n': 'present', 'cy0': 0.2, 'cya': 0.08, 'cym': 1.2, 'b': 0.04, 'gear': 0, 'flap': 0, 'cyf': 0, 'brk': 0, 'aoa': 3, 'fm': 0, 'vland': 70}
+stall (sea level): mass  clean  half  full flaps [kt] | V_land/Vs full
+   10500    108    108    108   1.25  (if flaps do NOT raise the limit: 1.25)
+   12500    118    118    118   1.15  (if flaps do NOT raise the limit: 1.15)
+   14000    125    125    125   1.09  (if flaps do NOT raise the limit: 1.09)
+   15800    133    133    133   1.02  (if flaps do NOT raise the limit: 1.02)
+   20000    150    150    150   0.91  (if flaps do NOT raise the limit: 0.91)
+approach, gear+full flaps, 3 deg glide, sea level: mass V[kt] CL alpha  D[kN] thrust needed[kN] L/D
+   10500   136 0.76   7.0   6.1   0.7 16.8
+   12500   136 0.91   8.8   7.4   1.0 16.5
+   14000   136 1.02  10.2   8.6   1.4 16.0
+deceleration level, idle thrust 0, 600 m, 12,500 kg, gear+flaps down: from 245 kt TAS (126 m/s)
+  gear 0 flaps 0: first 0.84 m/s2; 100 m/s 36 s, 80 m/s 69 s, 70 m/s 86 s, 65 m/s 94 s; 62 m/s after 99 s, 4.9 nm  (below clean stall: not flyable)
+  gear 1 flaps 1: first 0.84 m/s2; 100 m/s 36 s, 80 m/s 69 s, 70 m/s 86 s, 65 m/s 94 s; 62 m/s after 99 s, 4.9 nm  (below clean stall: not flyable)
+steepest steady descent at idle, 12,500 kg: clean 245 kt 5.1 deg, gear+flaps 245 kt 5.1 deg, gear+flaps 136 kt 3.5 deg
+take-off, runway, field 170 m, flaps = 0
+   13000 kg: lift=weight at alpha 3: CL 0.44, 103.4 m/s = 201 kt, roll 2034 m, 37 s; margin over stall 1.65
+   15800 kg: lift=weight at alpha 3: CL 0.44, 114.0 m/s = 222 kt, roll 3158 m, 52 s; margin over stall 1.65
+   20000 kg: lift=weight at alpha 3: CL 0.44, 128.2 m/s = 249 kt, roll 5466 m, 79 s; margin over stall 1.65
+OLD v1 hypotheses, both rejected by run 7, 12,500 kg at 600 m ASL: 2.015*Vs(clean Cymax) = 245 kt TAS;  1.22*V(alpha=AOA_take_off, clean) = 245 kt TAS
+cruise at 6 km: KIAS(EAS) mass alpha  D[kN] Tmax[kN] | level top speed, climb
+  190 14000   4.0   8.7  21.1  M0.42
+  250 14000   1.3  11.8  19.5  M0.55
+  300 14000   0.1  16.2  18.5  M0.66
+  14000 kg, 0 m: top level 230 m/s = 447 KEAS M0.68 (Lua cap v_max 250, mach_max 0.78); best climb 24 m/s at 135 m/s (Vy_max caps the AI at 15)
+  14000 kg, 6000 m: top level 222 m/s = 317 KEAS M0.70 (Lua cap v_max 250, mach_max 0.78); best climb 12 m/s at 136 m/s (Vy_max caps the AI at 15)
+  190 18000   5.9  10.5  21.1  M0.42
+  250 18000   2.3  12.9  19.5  M0.55
+  300 18000   0.9  16.9  18.5  M0.66
+  18000 kg, 0 m: top level 229 m/s = 445 KEAS M0.67 (Lua cap v_max 250, mach_max 0.78); best climb 18 m/s at 136 m/s (Vy_max caps the AI at 15)
+  18000 kg, 6000 m: top level 220 m/s = 313 KEAS M0.69 (Lua cap v_max 250, mach_max 0.78); best climb 8 m/s at 140 m/s (Vy_max caps the AI at 15)
+go-around, gear+full flaps, V_land, 12,500 kg: climb 18.7 m/s
+catapult end speed needed (1.1 Vs, take-off flaps), 15,800 / 20,000 kg: 146 kt / 165 kt
+
+===== revised =====  {'n': 'revised', 'cy0': 0.2, 'cya': 0.09, 'cym': 1.4, 'b': 0.04, 'gear': 0.02, 'flap': 0.06, 'cyf': 0.9, 'brk': 0, 'aoa': 8, 'fm': 0.5, 'vland': 52}
+stall (sea level): mass  clean  half  full flaps [kt] | V_land/Vs full
+   10500    100     87     78   1.29  (if flaps do NOT raise the limit: 1.01)
+   12500    110     95     85   1.18  (if flaps do NOT raise the limit: 0.92)
+   14000    116    101     90   1.12  (if flaps do NOT raise the limit: 0.87)
+   15800    123    107     96   1.05  (if flaps do NOT raise the limit: 0.82)
+   20000    139    121    108   0.93  (if flaps do NOT raise the limit: 0.73)
+approach, gear+full flaps, 3 deg glide, sea level: mass V[kt] CL alpha  D[kN] thrust needed[kN] L/D
+   10500   101 1.38   3.1  13.3   7.9 7.7
+   12500   101 1.64   6.0  15.7   9.3 7.8
+   14000   101 1.84   8.2  17.8  10.6 7.7
+deceleration level, idle thrust 0, 600 m, 12,500 kg, gear+flaps down: from 245 kt TAS (126 m/s)
+  gear 0 flaps 0: first 0.84 m/s2; 100 m/s 36 s, 80 m/s 69 s, 70 m/s 86 s, 65 m/s 94 s; 62 m/s after 99 s, 4.9 nm
+  gear 1 flaps 1: first 3.49 m/s2; 100 m/s 9 s, 80 m/s 20 s, 70 m/s 26 s, 65 m/s 30 s; 62 m/s after 32 s, 1.5 nm
+steepest steady descent at idle, 12,500 kg: clean 245 kt 5.1 deg, gear+flaps 245 kt 22.0 deg, gear+flaps 101 kt 7.4 deg
+take-off, runway, field 170 m, flaps = 0.5
+   13000 kg: lift=weight at alpha 8: CL 1.37, 58.6 m/s = 114 kt, roll 632 m, 21 s; margin over stall 1.16
+   15800 kg: lift=weight at alpha 8: CL 1.37, 64.6 m/s = 126 kt, roll 979 m, 29 s; margin over stall 1.16
+   20000 kg: lift=weight at alpha 8: CL 1.37, 72.7 m/s = 141 kt, roll 1693 m, 43 s; margin over stall 1.16
+OLD v1 hypotheses, both rejected by run 7, 12,500 kg at 600 m ASL: 2.015*Vs(clean Cymax) = 227 kt TAS;  1.22*V(alpha=AOA_take_off, clean) = 170 kt TAS
+cruise at 6 km: KIAS(EAS) mass alpha  D[kN] Tmax[kN] | level top speed, climb
+  190 14000   3.6   8.7  21.1  M0.42
+  250 14000   1.1  11.8  19.5  M0.55
+  300 14000   0.1  16.2  18.5  M0.66
+  14000 kg, 0 m: top level 230 m/s = 447 KEAS M0.68 (Lua cap v_max 250, mach_max 0.78); best climb 24 m/s at 135 m/s (Vy_max caps the AI at 15)
+  14000 kg, 6000 m: top level 222 m/s = 317 KEAS M0.70 (Lua cap v_max 250, mach_max 0.78); best climb 12 m/s at 136 m/s (Vy_max caps the AI at 15)
+  190 18000   5.2  10.5  21.1  M0.42
+  250 18000   2.1  12.9  19.5  M0.55
+  300 18000   0.8  16.9  18.5  M0.66
+  18000 kg, 0 m: top level 229 m/s = 445 KEAS M0.67 (Lua cap v_max 250, mach_max 0.78); best climb 18 m/s at 136 m/s (Vy_max caps the AI at 15)
+  18000 kg, 6000 m: top level 220 m/s = 313 KEAS M0.69 (Lua cap v_max 250, mach_max 0.78); best climb 8 m/s at 140 m/s (Vy_max caps the AI at 15)
+go-around, gear+full flaps, V_land, 12,500 kg: climb 10.9 m/s
+catapult end speed needed (1.1 Vs, take-off flaps), 15,800 / 20,000 kg: 118 kt / 133 kt
+
+===== final approach: can it slow down on the 3 deg slope? idle thrust 0, start 126.7 m/s TAS, 415 m above the field, 12,500 kg, gear+flaps down =====
+  present: after 65 s, height 15 m, speed 110 m/s = 213 kt (V_land 136 kt)
+  revised: after 58 s, height 172 m, speed 52 m/s = 101 kt (V_land 101 kt)
+  height at which present numbers would have to start slowing on the slope to reach 70 m/s at 15 m: 2845 m = 29.3 nm
+
+===== what the AI would fly (run 7 ratios, C-2A and S-3B): final 1.51-1.60 x full-flap stall, touchdown 1.34-1.39 x; V_land reading: final 1.115-1.39 x V_land, touchdown 0.985-1.21 x =====
+  present V_land band: final 152-189 kt, touchdown 134-165 kt
+   10500 kg: stall  108 | final  164- 174 kt, alpha   3.7, pitch   0.7, thrust   1.2 kN | touchdown  145- 151 kt | worst case touchdown 0.985 V_land = 1.24 x stall
+   11500 kg: stall  114 | final  171- 182 kt, alpha   3.7, pitch   0.7, thrust   1.3 kN | touchdown  152- 158 kt | worst case touchdown 0.985 V_land = 1.18 x stall
+   12500 kg: stall  118 | final  179- 189 kt, alpha   3.7, pitch   0.7, thrust   1.4 kN | touchdown  159- 164 kt | worst case touchdown 0.985 V_land = 1.13 x stall
+   14000 kg: stall  125 | final  189- 200 kt, alpha   3.7, pitch   0.7, thrust   1.6 kN | touchdown  168- 174 kt | worst case touchdown 0.985 V_land = 1.07 x stall
+   15800 kg: stall  133 | final  201- 213 kt, alpha   3.7, pitch   0.7, thrust   1.8 kN | touchdown  178- 185 kt | worst case touchdown 0.985 V_land = 1.01 x stall
+   from 126.7 m/s at the slope start (443 m), idle: 70 s later 109 m/s at 15 m (target final 95 m/s)
+   take-off 13000 kg: nose up near 183 kt, climbing 213-239 kt (run 5/7 ratios)
+   take-off 15800 kg: nose up near 202 kt, climbing 235-264 kt (run 5/7 ratios)
+  revised V_land band: final 113-141 kt, touchdown 100-122 kt
+   10500 kg: stall   78 | final  118- 125 kt, alpha  -1.7, pitch  -4.7, thrust   9.6 kN | touchdown  105- 109 kt | worst case touchdown 0.985 V_land = 1.27 x stall
+   11500 kg: stall   82 | final  124- 131 kt, alpha  -1.7, pitch  -4.7, thrust  10.5 kN | touchdown  110- 114 kt | worst case touchdown 0.985 V_land = 1.21 x stall
+   12500 kg: stall   85 | final  129- 137 kt, alpha  -1.7, pitch  -4.7, thrust  11.4 kN | touchdown  115- 119 kt | worst case touchdown 0.985 V_land = 1.16 x stall
+   14000 kg: stall   90 | final  137- 145 kt, alpha  -1.7, pitch  -4.7, thrust  12.8 kN | touchdown  121- 126 kt | worst case touchdown 0.985 V_land = 1.10 x stall
+   15800 kg: stall   96 | final  145- 154 kt, alpha  -1.7, pitch  -4.7, thrust  14.4 kN | touchdown  129- 134 kt | worst case touchdown 0.985 V_land = 1.04 x stall
+   from 126.7 m/s at the slope start (443 m), idle: 37 s later 68 m/s at 266 m (target final 68 m/s)
+   take-off 13000 kg: nose up near 104 kt, climbing 121-136 kt (run 5/7 ratios)
+   take-off 15800 kg: nose up near 115 kt, climbing 133-149 kt (run 5/7 ratios)

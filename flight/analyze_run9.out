@@ -1,0 +1,123 @@
+1. FLAP LIFT AGAINST SPEED: (weight x load factor)/(qS) - Cy0 - Cya*alpha, flaps full, gear pattern
+  C2A n=117 ias 53.8-83.9, alpha up to 6.6
+     ias  53.9: flap lift 1.018 (n 4); cy_flap x min(1,(V/V_land)^2) = 1.000; with CAS_min instead 1.000
+     ias  55.1: flap lift 1.011 (n 88); cy_flap x min(1,(V/V_land)^2) = 1.000; with CAS_min instead 1.000
+     ias  59.2: flap lift 1.008 (n 10); cy_flap x min(1,(V/V_land)^2) = 1.000; with CAS_min instead 1.000
+     ias  71.0: flap lift 0.996 (n 15); cy_flap x min(1,(V/V_land)^2) = 1.000; with CAS_min instead 1.000
+  S3B n=143 ias 44.0-88.3, alpha up to 12.6
+     ias  44.2: flap lift 1.114 (n 11); cy_flap x min(1,(V/V_land)^2) = 1.122; with CAS_min instead 1.073
+     ias  44.9: flap lift 1.144 (n 65); cy_flap x min(1,(V/V_land)^2) = 1.155; with CAS_min instead 1.104
+     ias  45.3: flap lift 1.157 (n 37); cy_flap x min(1,(V/V_land)^2) = 1.176; with CAS_min instead 1.124
+     ias  46.9: flap lift 1.245 (n 3); cy_flap x min(1,(V/V_land)^2) = 1.262; with CAS_min instead 1.206
+     ias  49.4: flap lift 1.377 (n 5); cy_flap x min(1,(V/V_land)^2) = 1.399; with CAS_min instead 1.337
+     ias  52.6: flap lift 1.546 (n 4); cy_flap x min(1,(V/V_land)^2) = 1.589; with CAS_min instead 1.519
+     ias  54.9: flap lift 1.610 (n 2); cy_flap x min(1,(V/V_land)^2) = 1.600; with CAS_min instead 1.600
+     ias  60.1: flap lift 1.583 (n 1); cy_flap x min(1,(V/V_land)^2) = 1.600; with CAS_min instead 1.600
+     ias  75.1: flap lift 1.576 (n 15); cy_flap x min(1,(V/V_land)^2) = 1.600; with CAS_min instead 1.600
+  S3B below 51 m/s: free fit exponent 1.9, V0 53.6 (rms 0.012); exponent fixed 2: V0 53.10 (rms 0.012); V_land 52.8, CAS_min 54, V_take_off 60
+
+2. GROOVE, 20 to 3 s before the end (5 Hz lines) and level downwind
+  C2A m 18815: ias 54.6 (106 kt) aoa 4.64 pitch 1.76 sink 2.78 | k naive full-flap stall 1.190, k stall with the flap law 1.140 (93 kt), k AOA_take_off+flap 1.117, k V_land 1.030; air path -2.88
+  S3B m 15583: ias 45.1 (88 kt) aoa 9.06 pitch 6.53 sink 2.01 | k naive full-flap stall 1.164, k stall with the flap law 1.053 (83 kt), k AOA_take_off+flap 1.071, k V_land 0.853; air path -2.53
+
+3. CATAPULT
+  C2A: acceleration 10.53 m/s2, last deck speed 46.4, stroke distance 102 m
+    after the bow: t, ias, alpha, file L/W, height change, vy
+      0.2  60.6 -1.09  0.68  +0.00 +0.00
+      0.4  61.5  1.48  0.94  -0.01 -0.27
+      0.6  62.4  2.54  1.07  -0.05 -0.27
+      0.8  63.2  3.22  1.16  -0.07 -0.05
+      1.0  63.9  3.54  1.22  -0.03 +0.33
+      1.2  64.6  3.56  1.25  +0.09 +0.80
+      1.4  65.2  3.34  1.25  +0.30 +1.31
+      1.6  65.8  2.96  1.23  +0.61 +1.80
+      1.8  66.3  2.50  1.20  +1.02 +2.25
+      2.0  66.7  2.01  1.16  +1.51 +2.63
+      2.2  67.2  1.57  1.13  +2.07 +2.94
+      2.4  67.5  1.24  1.10  +2.68 +3.18
+      2.6  67.9  1.03  1.09  +3.33 +3.35
+      2.8  68.3  0.91  1.09  +4.02 +3.48
+      3.0  68.6  0.79  1.09  +4.72 +3.58
+      3.2  69.0  0.65  1.08  +5.44 +3.65
+      3.4  69.3  0.52  1.08  +6.18 +3.69
+      4.4  71.1  0.47  1.13  +9.90 +3.78
+      5.4  72.8  0.33  1.16 +13.78 +3.98
+      6.4  74.5  0.10  1.18 +17.91 +4.29
+      7.4  76.0 -1.24  1.04 +22.36 +4.52
+  S3B: acceleration 10.51 m/s2, last deck speed 46.8, stroke distance 103 m
+    after the bow: t, ias, alpha, file L/W, height change, vy
+      0.2  60.5  0.72  0.89  +0.00 -0.11
+      0.4  61.1  1.93  1.03  -0.02 -0.18
+      0.6  61.8  2.77  1.13  -0.03 -0.02
+      0.8  62.5  3.23  1.20  +0.01 +0.31
+      1.0  63.1  3.36  1.24  +0.12 +0.76
+      1.2  63.7  3.23  1.25  +0.32 +1.26
+      1.4  64.3  2.91  1.24  +0.62 +1.77
+      1.6  64.9  2.46  1.22  +1.02 +2.24
+      1.8  65.4  1.97  1.18  +1.51 +2.66
+      2.0  66.0  1.49  1.15  +2.08 +3.01
+      2.2  66.5  1.11  1.13  +2.71 +3.29
+      2.4  67.0  0.84  1.11  +3.39 +3.52
+      2.6  67.6  0.66  1.11  +4.11 +3.70
+      2.8  68.1  0.48  1.11  +4.87 +3.84
+      3.0  68.6  0.28  1.10  +5.64 +3.95
+      3.2  69.1  0.09  1.09  +6.44 +4.03
+      3.4  69.6 -0.03  1.09  +7.25 +4.08
+      4.4  72.0 -0.23  1.14 +11.44 +4.33
+      5.4  74.3 -0.48  1.18 +15.94 +4.68
+      6.4  76.5 -0.89  1.19 +20.85 +5.14
+      7.4  78.6 -2.27  1.04 +26.07 +5.24
+
+4. LAUNCH MODEL: alpha ramps from the deck value to alpha_max in 1.4 s, thrust table, flap law; then alpha held unless the climb exceeds 3 deg
+  flaps_maneuver 0.5: heaviest launch, kg. no-sink = lift equals weight at the bow speed; "2 m" = model, loses at most 2 m of the 20 m deck height
+    0 kt over deck, bow 93 kt IAS | alpha 3.6: no-sink   5830, 2 m   8000 | alpha 5.0: no-sink   6642, 2 m   8000 | alpha 8.0: no-sink   8380, 2 m   8150
+   15 kt over deck, bow 108 kt IAS | alpha 3.6: no-sink   8432, 2 m   8900 | alpha 5.0: no-sink   9523, 2 m   9500 | alpha 8.0: no-sink  11860, 2 m  10750
+   25 kt over deck, bow 118 kt IAS | alpha 3.6: no-sink  10049, 2 m  10300 | alpha 5.0: no-sink  11349, 2 m  11050 | alpha 8.0: no-sink  14135, 2 m  12500
+   30 kt over deck, bow 123 kt IAS | alpha 3.6: no-sink  10911, 2 m  11100 | alpha 5.0: no-sink  12322, 2 m  11850 | alpha 8.0: no-sink  15346, 2 m  13450
+   12500 kg: 0 kt: alpha for lift=weight 15.1, loses 23.9 m at alpha 8; 15 kt: alpha for lift=weight 8.8, loses 5.3 m at alpha 8; 25 kt: alpha for lift=weight 6.2, loses 2.0 m at alpha 8; 30 kt: alpha for lift=weight 5.2, loses 1.2 m at alpha 8; bow at 25 kt = 1.22 x stall
+   14000 kg: 0 kt: alpha for lift=weight 17.7, loses 45.1 m at alpha 8; 15 kt: alpha for lift=weight 10.7, loses 12.3 m at alpha 8; 25 kt: alpha for lift=weight 7.9, loses 4.3 m at alpha 8; 30 kt: alpha for lift=weight 6.7, loses 2.6 m at alpha 8; bow at 25 kt = 1.17 x stall
+   15800 kg: 0 kt: alpha for lift=weight 20.8, loses 80.1 m at alpha 8; 15 kt: alpha for lift=weight 13.1, loses 30.5 m at alpha 8; 25 kt: alpha for lift=weight 9.8, loses 11.1 m at alpha 8; 30 kt: alpha for lift=weight 8.4, loses 6.3 m at alpha 8; bow at 25 kt = 1.10 x stall
+   20000 kg: 0 kt: alpha for lift=weight 28.0, loses 180.3 m at alpha 8; 15 kt: alpha for lift=weight 18.4, loses 114.4 m at alpha 8; 25 kt: alpha for lift=weight 14.3, loses 68.8 m at alpha 8; 30 kt: alpha for lift=weight 12.6, loses 48.1 m at alpha 8; bow at 25 kt = 0.98 x stall
+  flaps_maneuver 1.0: heaviest launch, kg. no-sink = lift equals weight at the bow speed; "2 m" = model, loses at most 2 m of the 20 m deck height
+    0 kt over deck, bow 93 kt IAS | alpha 3.6: no-sink   8286, 2 m   9700 | alpha 5.0: no-sink   9097, 2 m  10150 | alpha 8.0: no-sink  10836, 2 m  11050
+   15 kt over deck, bow 108 kt IAS | alpha 3.6: no-sink  12328, 2 m  13000 | alpha 5.0: no-sink  13419, 2 m  13700 | alpha 8.0: no-sink  15756, 2 m  15050
+   25 kt over deck, bow 118 kt IAS | alpha 3.6: no-sink  14692, 2 m  15150 | alpha 5.0: no-sink  15992, 2 m  16000 | alpha 8.0: no-sink  18777, 2 m  17600
+   30 kt over deck, bow 123 kt IAS | alpha 3.6: no-sink  15951, 2 m  16300 | alpha 5.0: no-sink  17363, 2 m  17200 | alpha 8.0: no-sink  20387, 2 m  18950
+   12500 kg: 0 kt: alpha for lift=weight 10.9, loses 4.7 m at alpha 8; 15 kt: alpha for lift=weight 3.8, loses 0.3 m at alpha 8; 25 kt: alpha for lift=weight 1.2, loses 0.0 m at alpha 8; 30 kt: alpha for lift=weight 0.2, loses 0.0 m at alpha 8; bow at 25 kt = 1.32 x stall
+   14000 kg: 0 kt: alpha for lift=weight 13.5, loses 11.0 m at alpha 8; 15 kt: alpha for lift=weight 5.7, loses 1.1 m at alpha 8; 25 kt: alpha for lift=weight 2.9, loses 0.1 m at alpha 8; 30 kt: alpha for lift=weight 1.7, loses 0.0 m at alpha 8; bow at 25 kt = 1.26 x stall
+   15800 kg: 0 kt: alpha for lift=weight 16.6, loses 26.8 m at alpha 8; 15 kt: alpha for lift=weight 8.1, loses 3.2 m at alpha 8; 25 kt: alpha for lift=weight 4.8, loses 0.7 m at alpha 8; 30 kt: alpha for lift=weight 3.4, loses 0.3 m at alpha 8; bow at 25 kt = 1.21 x stall
+   20000 kg: 0 kt: alpha for lift=weight 23.8, loses 95.0 m at alpha 8; 15 kt: alpha for lift=weight 13.4, loses 33.6 m at alpha 8; 25 kt: alpha for lift=weight 9.3, loses 8.1 m at alpha 8; 30 kt: alpha for lift=weight 7.6, loses 3.5 m at alpha 8; bow at 25 kt = 1.09 x stall
+
+  runway cost of flaps_maneuver 1.0 (field 170 m)
+   flaps 0.5 13000 kg: lift=weight 113 kt, climbing about 122 kt (1.25 x stall), roll 749 m, climb available 12.3 m/s
+   flaps 0.5 15800 kg: lift=weight 125 kt, climbing about 134 kt (1.26 x stall), roll 1168 m, climb available 9.8 m/s
+   flaps 1.0 13000 kg: lift=weight 98 kt, climbing about 106 kt (1.17 x stall), roll 572 m, climb available 9.6 m/s
+   flaps 1.0 15800 kg: lift=weight 108 kt, climbing about 117 kt (1.20 x stall), roll 905 m, climb available 7.3 m/s
+
+5. TRAP, R4 numbers, 25 kt over the deck. ship rule: 1.155 to 1.20 x naive full-flap stall; air path 2.9 deg
+  10500 k=1.155: 90 kt (46.5) alpha 8.9 pitch +6.0; 1.08 x true stall, lift in hand 1.23 g; thrust 8 kN; over deck 34.2 m/s; bolter climb 12.9 m/s | hook below main wheels 1.26 m, hook over ramp 2.49, wheels over ramp 3.75 | flare +4.5 deg: hook 1.67 below
+  10500 k=1.2: 94 kt (48.4) alpha 6.9 pitch +4.0; 1.12 x true stall, lift in hand 1.37 g; thrust 8 kN; over deck 36.0 m/s; bolter climb 13.3 m/s | hook below main wheels 1.07 m, hook over ramp 2.71, wheels over ramp 3.78 | flare +4.5 deg: hook 1.48 below
+  12500 k=1.155: 99 kt (50.8) alpha 7.4 pitch +4.5; 1.11 x true stall, lift in hand 1.31 g; thrust 9 kN; over deck 38.5 m/s; bolter climb 10.6 m/s | hook below main wheels 1.12 m, hook over ramp 2.65, wheels over ramp 3.77 | flare +4.5 deg: hook 1.53 below
+  12500 k=1.2: 103 kt (52.8) alpha 5.5 pitch +2.6; 1.15 x true stall, lift in hand 1.44 g; thrust 9 kN; over deck 40.5 m/s; bolter climb 11.0 m/s | hook below main wheels 0.95 m, hook over ramp 2.85, wheels over ramp 3.80 | flare +4.5 deg: hook 1.36 below
+  14000 k=1.155: 104 kt (53.8) alpha 6.9 pitch +4.0; 1.12 x true stall, lift in hand 1.34 g; thrust 11 kN; over deck 41.5 m/s; bolter climb 9.2 m/s | hook below main wheels 1.08 m, hook over ramp 2.70, wheels over ramp 3.78 | flare +4.5 deg: hook 1.49 below
+  14000 k=1.2: 109 kt (55.8) alpha 5.5 pitch +2.6; 1.16 x true stall, lift in hand 1.44 g; thrust 11 kN; over deck 43.6 m/s; bolter climb 9.6 m/s | hook below main wheels 0.95 m, hook over ramp 2.85, wheels over ramp 3.80 | flare +4.5 deg: hook 1.36 below
+  15800 k=1.155: 111 kt (57.1) alpha 6.9 pitch +4.0; 1.14 x true stall, lift in hand 1.34 g; thrust 12 kN; over deck 44.9 m/s; bolter climb 7.8 m/s | hook below main wheels 1.08 m, hook over ramp 2.70, wheels over ramp 3.78 | flare +4.5 deg: hook 1.49 below
+  15800 k=1.2: 115 kt (59.3) alpha 5.5 pitch +2.6; 1.18 x true stall, lift in hand 1.44 g; thrust 12 kN; over deck 47.1 m/s; bolter climb 8.1 m/s | hook below main wheels 0.95 m, hook over ramp 2.85, wheels over ramp 3.80 | flare +4.5 deg: hook 1.36 below
+  V_land lowered to 46 (flap law moves): 10,500 kg k=1.155 alpha 6.9
+
+6. RUN 8 CHECK of the flap law: LA rolling with the nose up below V_land (52)
+  t=1266.00 ias 54.2 L/W plain 1.086, with flap law 1.086
+  t=1267.00 ias 53.6 L/W plain 1.002, with flap law 1.002
+  t=1268.00 ias 52.8 L/W plain 0.976, with flap law 0.976
+  t=1269.00 ias 52.0 L/W plain 0.975, with flap law 0.975
+  t=1270.00 ias 51.2 L/W plain 0.982, with flap law 0.966
+  t=1271.00 ias 50.3 L/W plain 0.996, with flap law 0.964
+
+7. LAUNCH MODEL CHECK on the controls (alpha_max = what they used)
+  S3B model loses 0.12 m, logged 0.04; C2A model loses 1.44 m, logged 0.10
+
+8. FULL-FLAP STALL WITH THE FLAP LAW, R4 numbers
+  10500: naive 78 kt, with flap law 84 kt; runway touchdown 1.26 x naive = 1.18 x
+  12500: naive 85 kt, with flap law 89 kt; runway touchdown 1.26 x naive = 1.21 x
+  14000: naive 90 kt, with flap law 93 kt; runway touchdown 1.26 x naive = 1.22 x
+  15800: naive 96 kt, with flap law 97 kt; runway touchdown 1.26 x naive = 1.24 x

@@ -1,0 +1,119 @@
+reference 224_MQ25ServerTest_r5deck_v0.1.miz  sha256 fa61679fe3b6a9262b117f0eea34004a7f381ca187f7e650a559ee493d0c98e0  aircraft V224_MQ25D
+224_DeckWatch_T_mq25f.miz  4962 B  sha256 5c3193bac57b382909fbfc52aef7f4fba16ea52c1a1e492311810b01a63f3c50
+  ok   zip sound, MarianaIslands, 11:00
+  ok   no scripts, no triggers
+  ok   one ship, one MQ-25, one player: ['CVN-71', 'MQ-25', 'PLAYER']
+  ok   no wind; the whole weather table equals the server mission
+  ok   ship type, position, track and speed: equal to the server mission
+  ok   air start 8.0 km astern, 0 m off the axis, 243 m, 128.6 m/s true, heading 238.6
+  ok   one leg: the landing point on the ship equals the server mission's; same task, skill, start at 0 s
+  ok   V224_MQ25F, livery navy_tps, 9,000 + 3200 kg
+  ok   no other V224 name in the mission; the mod folder declares V224_MQ25F with that livery
+  ok   V224_MQ25F has the catapult and arresting-gear categories and the launch bar
+  ok   player: FA-18C_hornet, cold at Andersen spot 65, 240 km from the ship
+  ok   only one player seat
+  ok   briefing:
+         DECK WATCH, TRAP ONLY: one AI MQ-25 (V224_MQ25F, lights off) starts in the air 8 km behind CVN-71 and lands on it. About 7 minutes. Start your video before you fly, then press F2 at once. Stay in your parked Hornet.
+         From our server, the pass that caught the wire: hook down early - break over the ship, gear and flaps down 1:20 - downwind abeam the ship 2:45 - turns in 2:55 - lined up 4:15 - WIRE 4:50 - wings fold 4:55 to 5:20 - parks at the back of the deck 6:20 - engine off 6:50. If it comes in fast and wide it goes around and tries again by itself: add about 6 minutes per try.
+224_DeckWatch_L_mq25f.miz  5043 B  sha256 4896f9febc14e67f7d8b137952a6673e9f5c1309bd7305ad734043d6f1f8b78a
+  ok   zip sound, MarianaIslands, 11:00
+  ok   no scripts, no triggers
+  ok   one ship, one MQ-25, one player: ['CVN-71', 'MQ-25', 'PLAYER']
+  ok   no wind; the whole weather table equals the server mission
+  ok   ship type, track and speed, deck start,  fuel, tasks, livery: equal to the server mission, all moved by (32.7, -279.2) km (0.1 m)
+  ok   last two points and the landing at Andersen: equal to the server runway mission; no landing on the ship
+  ok   legs [12.0, 41.6, 9.0] km, 9 min at 400 km/h
+  ok   deck start TakeOffParking on CVN_71; 238.6 deg, 25.0 kt
+  ok   V224_MQ25F, livery navy_tps, 9,000 + 3500 kg
+  ok   no other V224 name in the mission; the mod folder declares V224_MQ25F with that livery
+  ok   V224_MQ25F has the catapult and arresting-gear categories and the launch bar
+  ok   player: FA-18C_hornet, cold at Andersen spot 65, 50 km from the ship
+  ok   only one player seat
+  ok   briefing:
+         DECK WATCH, LAUNCH ONLY: one AI MQ-25 (V224_MQ25F, lights off) launches from CVN-71 and then lands on the runway at Andersen, not on the ship. About 26 minutes. Stay in your parked Hornet, press F2 until you see the MQ-25 on the deck. Record video.
+         Deck times from our server today: engine start 0:23 - taxi 0:55 - wings unfold 2:18 - flaps, then launch bar down 2:32 - onto the catapult 2:48 - SHOT 3:28 - gear up 3:35. Then roughly: lands at Andersen about 17:30, folds its wings while it taxis in about 18:30, engine off about 25:00.
+224_DeckWatch_L_mq25g.miz  5041 B  sha256 9edaa51ca0fe8614fdb6ffeb141de0eddea8bb6a7d103e27a124a70a87b7f52d
+  ok   zip sound, MarianaIslands, 11:00
+  ok   no scripts, no triggers
+  ok   one ship, one MQ-25, one player: ['CVN-71', 'MQ-25', 'PLAYER']
+  ok   no wind; the whole weather table equals the server mission
+  ok   ship type, track and speed, deck start,  fuel, tasks, livery: equal to the server mission, all moved by (32.7, -279.2) km (0.1 m)
+  ok   last two points and the landing at Andersen: equal to the server runway mission; no landing on the ship
+  ok   legs [12.0, 41.6, 9.0] km, 9 min at 400 km/h
+  ok   deck start TakeOffParking on CVN_71; 238.6 deg, 25.0 kt
+  ok   V224_MQ25G, livery navy_tps, 9,000 + 3500 kg
+  ok   no other V224 name in the mission; the mod folder declares V224_MQ25G with that livery
+  ok   V224_MQ25G has the catapult and arresting-gear categories and the launch bar
+  ok   player: FA-18C_hornet, cold at Andersen spot 65, 50 km from the ship
+  ok   only one player seat
+  ok   briefing:
+         DECK WATCH, LAUNCH ONLY: one AI MQ-25 (V224_MQ25G, lights on) launches from CVN-71 and then lands on the runway at Andersen, not on the ship. About 26 minutes. Stay in your parked Hornet, press F2 until you see the MQ-25 on the deck. Record video.
+         Deck times from our server today: engine start 0:23 - taxi 0:55 - wings unfold 2:18 - flaps, then launch bar down 2:32 - onto the catapult 2:48 - SHOT 3:28 - gear up 3:35. Then roughly: lands at Andersen about 17:30, folds its wings while it taxis in about 18:30, engine off about 25:00.
+224_DeckWatch_F_mq25f.miz  5052 B  sha256 79185d8de609d1108e545001fc927431f8b08fc002c43adab6a2dd3f1bf9d9f9
+  ok   zip sound, MarianaIslands, 11:00
+  ok   no scripts, no triggers
+  ok   one ship, one MQ-25, one player: ['CVN-71', 'MQ-25', 'PLAYER']
+  ok   no wind; the whole weather table equals the server mission
+  ok   ship: equal to the server mission
+  ok   route: equal to the server mission
+  ok   air: equal to the server mission
+  ok   deck start TakeOffParking and landing both on CVN_71; 238.6 deg, 25.0 kt
+  ok   V224_MQ25F, livery navy_tps, 9,000 + 3500 kg
+  ok   no other V224 name in the mission; the mod folder declares V224_MQ25F with that livery
+  ok   V224_MQ25F has the catapult and arresting-gear categories and the launch bar
+  ok   player: FA-18C_hornet, cold at Andersen spot 65, 240 km from the ship
+  ok   only one player seat
+  ok   briefing:
+         DECK WATCH F: one AI MQ-25 (V224_MQ25F, lights off) launches from CVN-71 and comes back to land on it. Allow 25 to 35 minutes. Stay in your parked Hornet, press F2 until you see the MQ-25 on the deck. Record video.
+         Seen on our server today: engine start 0:23 - taxi 0:55 - wings unfold 2:20 - launch bar down 2:30 - catapult shot 3:30 - gear up 3:35 - long pattern - hook down 15:20 - gear down 16:15. The landing is not proven: there it broke off its first approach at about 20:45 and went around. If it lands: wire, wings fold, parks, engine off.
+224_DeckWatch_G_mq25g.miz  5052 B  sha256 d37226c89300a99e92b779d96f429c1f76ce0c8f8434e79f09edfb75d45a3c0c
+  ok   zip sound, MarianaIslands, 11:00
+  ok   no scripts, no triggers
+  ok   one ship, one MQ-25, one player: ['CVN-71', 'MQ-25', 'PLAYER']
+  ok   no wind; the whole weather table equals the server mission
+  ok   ship: equal to the server mission
+  ok   route: equal to the server mission
+  ok   air: equal to the server mission
+  ok   deck start TakeOffParking and landing both on CVN_71; 238.6 deg, 25.0 kt
+  ok   V224_MQ25G, livery navy_tps, 9,000 + 3500 kg
+  ok   no other V224 name in the mission; the mod folder declares V224_MQ25G with that livery
+  ok   V224_MQ25G has the catapult and arresting-gear categories and the launch bar
+  ok   player: FA-18C_hornet, cold at Andersen spot 65, 240 km from the ship
+  ok   only one player seat
+  ok   briefing:
+         DECK WATCH G: one AI MQ-25 (V224_MQ25G, lights on) launches from CVN-71 and comes back to land on it. Allow 25 to 35 minutes. Stay in your parked Hornet, press F2 until you see the MQ-25 on the deck. Record video.
+         Seen on our server today: engine start 0:23 - taxi 0:55 - wings unfold 2:20 - launch bar down 2:30 - catapult shot 3:30 - gear up 3:35 - long pattern - hook down 15:20 - gear down 16:15. The landing is not proven: there it broke off its first approach at about 20:45 and went around. If it lands: wire, wings fold, parks, engine off.
+224_DeckWatch_H_mq25h.miz  5058 B  sha256 fd1db7c1373d8902f91db8753cba4f44577b3eb965eaa3f7523672e300d8d7ca
+  ok   zip sound, MarianaIslands, 11:00
+  ok   no scripts, no triggers
+  ok   one ship, one MQ-25, one player: ['CVN-71', 'MQ-25', 'PLAYER']
+  ok   no wind; the whole weather table equals the server mission
+  ok   ship type, track and speed, deck start, whole route, fuel, tasks, livery: equal to the server mission, all moved by (32.7, -279.2) km (0.1 m)
+  ok   every pattern point is 31 km or more from the airfields on Guam
+  ok   deck start TakeOffParking and landing both on CVN_71; 238.6 deg, 25.0 kt
+  ok   V224_MQ25H, livery navy_tps, 9,000 + 3500 kg
+  ok   no other V224 name in the mission; the mod folder declares V224_MQ25H with that livery
+  ok   V224_MQ25H has the catapult and arresting-gear categories and the launch bar
+  ok   player: FA-18C_hornet, cold at Andersen spot 65, 50 km from the ship
+  ok   only one player seat
+  ok   briefing:
+         NOT TO FLY YET. DECK WATCH, FULL CYCLE: one AI MQ-25 (V224_MQ25H, banks up to 45 degrees) launches from CVN-71 and comes back to land on it. Fly it only after our server has shown a landing on the ship. Stay in your parked Hornet, press F2 until you see the MQ-25 on the deck. Record video.
+         Deck times from our server: engine start 0:23 - taxi 0:55 - wings unfold 2:18 - launch bar down 2:32 - SHOT 3:28 - gear up 3:35. Then about 12 minutes of pattern, hook down about 15:20. If it does not land after two tries, quit.
+224_DeckWatch_J_mq25j.miz  5074 B  sha256 970185aba77aff821d3a42e5e1871371ab29bacb1629bf4f42e03d9ed0a51e15
+  ok   zip sound, MarianaIslands, 11:00
+  ok   no scripts, no triggers
+  ok   one ship, one MQ-25, one player: ['CVN-71', 'MQ-25', 'PLAYER']
+  ok   no wind; the whole weather table equals the server mission
+  ok   ship type, track and speed, deck start, whole route, fuel, tasks, livery: equal to the server mission, all moved by (32.7, -279.2) km (0.1 m)
+  ok   every pattern point is 31 km or more from the airfields on Guam
+  ok   deck start TakeOffParking and landing both on CVN_71; 238.6 deg, 25.0 kt
+  ok   V224_MQ25J, livery navy_tps, 9,000 + 3500 kg
+  ok   no other V224 name in the mission; the mod folder declares V224_MQ25J with that livery
+  ok   V224_MQ25J has the catapult and arresting-gear categories and the launch bar
+  ok   player: FA-18C_hornet, cold at Andersen spot 65, 50 km from the ship
+  ok   only one player seat
+  ok   briefing:
+         NOT TO FLY YET. DECK WATCH, FULL CYCLE: one AI MQ-25 (V224_MQ25J, banks up to 45 degrees, with a speed brake) launches from CVN-71 and comes back to land on it. Fly it only after our server has shown a landing on the ship. Stay in your parked Hornet, press F2 until you see the MQ-25 on the deck. Record video.
+         Deck times from our server: engine start 0:23 - taxi 0:55 - wings unfold 2:18 - launch bar down 2:32 - SHOT 3:28 - gear up 3:35. Then about 12 minutes of pattern, hook down about 15:20. If it does not land after two tries, quit.
+  ok   each pair of missions: the same mission but for the type
+RESULT PASS

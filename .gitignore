@@ -1,0 +1,27 @@
+# build outputs and downloads: never commit
+__pycache__/
+*.pyc
+*.edm
+*.dds
+*.blend
+*.blend1
+*.ozp
+*.zip
+*.miz
+*.npy
+*.log
+*.png
+*.jpg
+*.webp
+*.ttf
+*.otf
+!docs/img/*.png
+model/out/
+model/decals/fonts/
+model/decals/navy_tps/
+model/decals/ref/
+model/remodel/out_*/
+model/remodel/page_img/
+release/out/
+flight/ext/
+flight/community_mods_from_pc/

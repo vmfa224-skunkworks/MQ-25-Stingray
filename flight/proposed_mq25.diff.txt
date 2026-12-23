@@ -1,0 +1,39 @@
+--- a/mod/V224_Drones/entry.lua
++++ b/mod/V224_Drones/entry.lua
+@@ -77,6 +77,6 @@
+ 		M_empty = d.m_empty, M_nominal = d.m_nominal, M_max = d.m_max, M_fuel_max = d.fuel,
+-		H_max = d.h_max, average_fuel_consumption = d.fuel_rate, CAS_min = 600,
+-		V_opt = d.v_opt, V_take_off = d.v_to or 30, V_land = d.v_to or 30,
++		H_max = d.h_max, average_fuel_consumption = d.fuel_rate, CAS_min = d.cas_min or 600,
++		V_opt = d.v_opt, V_take_off = d.v_to or 30, V_land = d.v_land or d.v_to or 30,
+ 		V_max_sea_level = d.v_max, V_max_h = d.v_max, Vy_max = d.vy or 10, Mach_max = d.mach_max,
+-		Ny_min = -1, Ny_max = d.ny or 2.5, Ny_max_e = 2, AOA_take_off = 3 / 57.3, bank_angle_max = d.bank or 30,
++		Ny_min = -1, Ny_max = d.ny or 2.5, Ny_max_e = 2, AOA_take_off = d.aoa_to or 3 / 57.3, bank_angle_max = d.bank or 30,
+ 
+@@ -93,3 +93,3 @@
+ 		thrust_sum_max = d.thrust_kg, thrust_sum_ab = d.thrust_kg,
+-		length = d.length, height = d.height, flaps_maneuver = 0, range = d.range,
++		length = d.length, height = d.height, flaps_maneuver = d.flaps_maneuver or 0, range = d.range,
+ 		RCS = d.rcs, IR_emission_coeff = d.ir, IR_emission_coeff_ab = 0,
+@@ -113,6 +113,6 @@
+ 				Cy0 = d.cy0 or 0.2, Mzalfa = 6.6, Mzalfadt = 1, kjx = 2.85, kjz = 0.00125, Czbe = -0.012,
+-				cx_gear = 0, cx_flap = 0, cy_flap = 0, cx_brk = 0,
++				cx_gear = d.cx_gear or 0, cx_flap = d.cx_flap or 0, cy_flap = d.cy_flap or 0, cx_brk = d.cx_brk or 0,
+ 				table_data = d.drag_rise and (function()   -- MQ-25 0.22: clean jet, Cx0 flat to ~M0.7 (default doubles by M0.6)
+ 					local t = {}
+-					for _, r in ipairs(d.drag_rise) do t[#t + 1] = {r[1], d.cx0 * r[2], 0.08, d.b, 0.0001, 1, 20, 1.2} end
++					for _, r in ipairs(d.drag_rise) do t[#t + 1] = {r[1], d.cx0 * r[2], d.cya or 0.08, d.b, 0.0001, 1, 20, d.cymax or 1.2} end
+ 					return t
+@@ -127,3 +127,3 @@
+ 			engine = prop_engine(d) or {
+-				Nmg = 40, MinRUD = 0, MaxRUD = 1, MaksRUD = 1, ForsRUD = 1,
++				Nmg = d.nmg or 40, MinRUD = 0, MaxRUD = 1, MaksRUD = 1, ForsRUD = 1,
+ 				type = "TurboJet", hMaxEng = d.h_max / 1000 + 1, dcx_eng = 0.005,
+@@ -246,3 +246,6 @@
+ 	-- No published MQ-25 top speed: v_max/mach_max are our estimate (~300 KIAS at 6 km is reachable on these numbers).
+-	v_opt = 175, v_max = 900 / 3.6, mach_max = 0.78, vy = 15, bank = 30, v_to = 70,
++	v_opt = 175, v_max = 900 / 3.6, mach_max = 0.78, vy = 15, bank = 30, v_to = 60,
++	-- landing and carrier numbers (flight/FLIGHT-MODEL.md): speeds m/s, coefficients on the 45 m2 reference area
++	v_land = 52, cas_min = 45, aoa_to = math.rad(8), flaps_maneuver = 0.5,
++	cx_gear = 0.020, cx_flap = 0.060, cy_flap = 0.90, cya = 0.09, cymax = 1.40, nmg = 60,
+ 	wing_area = 45.0, span = 22.9, length = 15.5, height = 3.0, range = 1500, rcs = 3.0, ir = 0.4,

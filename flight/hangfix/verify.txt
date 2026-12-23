@@ -1,0 +1,100 @@
+224_HangTest_A_control.miz  4859 B  sha256 bac3b4f08d5e08b219c16146227a17624470692e8e33a1ddda075e0acfde718b
+  ok   zip sound, theatre MarianaIslands
+  ok   no scripts, no triggers
+  ok   three single USA aircraft: ['FINAL', 'PLAYER', 'TAKEOFF']
+  ok   no wind
+  ok   starts 11:00
+  ok   FINAL: AI S-3B Tanker, livery none named
+  ok   FINAL: starts at 0 s, 4,000 kg fuel, tasks ['WrappedAction']
+  ok   TAKEOFF: AI S-3B Tanker, livery none named
+  ok   TAKEOFF: starts at 90 s, 4,000 kg fuel, tasks ['WrappedAction', 'Orbit']
+  ok   FINAL: air start 12.0 km before touchdown, 0 m off the centerline, 610 m above sea level, heading 66.4, 75 m/s
+  ok   FINAL: one point 9.5 km before touchdown, 0 m off the centerline, 610 m
+  ok   FINAL: then Land at airdrome 6 (Andersen)
+  ok   TAKEOFF: TakeOff / From Runway, then 12 and 40 km straight out, [1000, 1500] m
+  ok   PLAYER: FA-18C_hornet, the only player seat
+  ok   PLAYER: cold at parking spot 65, 754 m beside the runway line
+  ok   briefing: HANG TEST A (control): two stock S-3B Tankers, one landing and one taking off at Andersen. No aircraft of ours is in this mission. | Do nothing in your jet: press F2, watch the S-3B on final until it stops, then the one that took off. Record video.
+  ok   V224 names anywhere in the mission: none
+224_HangTest_B_mq25f.miz  4873 B  sha256 c721a24e0d1b14c42e7861887feedf410bd3526a27c0fe3f6410d802814d24e8
+  ok   zip sound, theatre MarianaIslands
+  ok   no scripts, no triggers
+  ok   three single USA aircraft: ['FINAL', 'PLAYER', 'TAKEOFF']
+  ok   no wind
+  ok   starts 11:00
+  ok   FINAL: AI V224_MQ25F, livery navy_tps
+  ok   FINAL: starts at 0 s, 4,000 kg fuel, tasks ['WrappedAction']
+  ok   TAKEOFF: AI V224_MQ25F, livery navy_tps
+  ok   TAKEOFF: starts at 90 s, 4,000 kg fuel, tasks ['WrappedAction', 'Orbit']
+  ok   FINAL: air start 12.0 km before touchdown, 0 m off the centerline, 610 m above sea level, heading 66.4, 75 m/s
+  ok   FINAL: one point 9.5 km before touchdown, 0 m off the centerline, 610 m
+  ok   FINAL: then Land at airdrome 6 (Andersen)
+  ok   TAKEOFF: TakeOff / From Runway, then 12 and 40 km straight out, [1000, 1500] m
+  ok   PLAYER: FA-18C_hornet, the only player seat
+  ok   PLAYER: cold at parking spot 65, 754 m beside the runway line
+  ok   briefing: HANG TEST B: the same two flights with our MQ-25 test version V224_MQ25F, one landing and one taking off at Andersen. | Do nothing in your jet: press F2, watch the MQ-25 on final until it stops, then the one that took off. Record video.
+  ok   V224 names anywhere in the mission: ['V224_MQ25F']
+  ok   mod folder declares V224_MQ25F and has its livery navy_tps
+224_HangTest_C_mq25g.miz  4988 B  sha256 b0a2c427d1b1e6968c86ff211c6ef4c1dfcccdb158dfa8e8eb9366baac5af93d
+  ok   zip sound, theatre MarianaIslands
+  ok   no scripts, no triggers
+  ok   three single USA aircraft: ['FINAL', 'PLAYER', 'TAKEOFF']
+  ok   no wind
+  ok   starts 11:00
+  ok   FINAL: AI V224_MQ25G, livery navy_tps
+  ok   FINAL: starts at 0 s, 4,000 kg fuel, tasks ['WrappedAction']
+  ok   TAKEOFF: AI V224_MQ25G, livery navy_tps
+  ok   TAKEOFF: starts at 440 s, 4,000 kg fuel, tasks ['WrappedAction', 'Orbit']
+  ok   FINAL: air start 12.0 km before touchdown, 0 m off the centerline, 610 m above sea level, heading 66.4, 75 m/s
+  ok   FINAL: one point 9.5 km before touchdown, 0 m off the centerline, 610 m
+  ok   FINAL: then Land at airdrome 6 (Andersen)
+  ok   TAKEOFF: TakeOffParking / From Parking Area spot 01, then 12 and 40 km straight out, [1000, 1500] m
+  ok   PLAYER: FA-18C_hornet, the only player seat
+  ok   PLAYER: cold at parking spot 65, 754 m beside the runway line
+  ok   briefing: HANG TEST C: our MQ-25 with all the fixes and its lights back on (V224_MQ25G). Two MQ-25s at Andersen, about 14 minutes. The first lands, rolls out, taxis in with its wings folding, parks and shuts down; then the second one, parked at the start, taxis out, unfolds its wings and takes off (about 12 minutes in). | Do nothing in your jet: press F2 and stay with the first MQ-25 until it shuts down, then F2 to the second one. Record video.
+  ok   V224 names anywhere in the mission: ['V224_MQ25G']
+  ok   mod folder declares V224_MQ25G and has its livery navy_tps
+224_HangTest_B2_mq25f.miz  4983 B  sha256 2bfec0f7e2fa3d4a51a6d2045f1ac55e6622992f01154bddbafb8bf5ce522917
+  ok   zip sound, theatre MarianaIslands
+  ok   no scripts, no triggers
+  ok   three single USA aircraft: ['FINAL', 'PLAYER', 'TAKEOFF']
+  ok   no wind
+  ok   starts 11:00
+  ok   FINAL: AI V224_MQ25F, livery navy_tps
+  ok   FINAL: starts at 0 s, 4,000 kg fuel, tasks ['WrappedAction']
+  ok   TAKEOFF: AI V224_MQ25F, livery navy_tps
+  ok   TAKEOFF: starts at 440 s, 4,000 kg fuel, tasks ['WrappedAction', 'Orbit']
+  ok   FINAL: air start 12.0 km before touchdown, 0 m off the centerline, 610 m above sea level, heading 66.4, 75 m/s
+  ok   FINAL: one point 9.5 km before touchdown, 0 m off the centerline, 610 m
+  ok   FINAL: then Land at airdrome 6 (Andersen)
+  ok   TAKEOFF: TakeOffParking / From Parking Area spot 01, then 12 and 40 km straight out, [1000, 1500] m
+  ok   PLAYER: FA-18C_hornet, the only player seat
+  ok   PLAYER: cold at parking spot 65, 754 m beside the runway line
+  ok   briefing: HANG TEST B2: our MQ-25 with all the fixes and no lights (V224_MQ25F). Two MQ-25s at Andersen, about 14 minutes. The first lands, rolls out, taxis in with its wings folding, parks and shuts down; then the second one, parked at the start, taxis out, unfolds its wings and takes off (about 12 minutes in). | Do nothing in your jet: press F2 and stay with the first MQ-25 until it shuts down, then F2 to the second one. Record video.
+  ok   V224 names anywhere in the mission: ['V224_MQ25F']
+  ok   mod folder declares V224_MQ25F and has its livery navy_tps
+224_HangTest_C2_mq25g.miz  7092 B  sha256 b9655e4044f7964262b8b376ffc0db5415c03ff764aa6e194cca92cc73d5d489
+  ok   zip sound, theatre MarianaIslands
+  ok   one script, byte-identical to hangtest_log.lua
+  ok   one mission-start trigger, one action: it runs that script
+  ok   the script names both aircraft and this mission as they are here
+  ok   three single USA aircraft: ['FINAL', 'PLAYER', 'TAKEOFF']
+  ok   no wind
+  ok   starts 11:00
+  ok   FINAL: AI V224_MQ25G, livery navy_tps
+  ok   FINAL: starts at 0 s, 4,000 kg fuel, tasks ['WrappedAction']
+  ok   TAKEOFF: AI V224_MQ25G, livery navy_tps
+  ok   TAKEOFF: starts at 440 s, 4,000 kg fuel, tasks ['WrappedAction', 'Orbit']
+  ok   FINAL: air start 12.0 km before touchdown, 0 m off the centerline, 610 m above sea level, heading 66.4, 75 m/s
+  ok   FINAL: one point 9.5 km before touchdown, 0 m off the centerline, 610 m
+  ok   FINAL: then Land at airdrome 6 (Andersen)
+  ok   TAKEOFF: TakeOffParking / From Parking Area spot 01, then 12 and 40 km straight out, [1000, 1500] m
+  ok   PLAYER: FA-18C_hornet, the only player seat
+  ok   PLAYER: cold at parking spot 65, 754 m beside the runway line
+  ok   briefing: HANG TEST C2: our MQ-25 with all the fixes and its lights back on (V224_MQ25G). Two MQ-25s at Andersen, about 14 minutes. The first lands, rolls out, taxis in with its wings folding, parks and shuts down; then the second one, parked at the start, taxis out, unfolds its wings and takes off (about 12 minutes in). | No video needed: the mission writes a log. Press F2 once, so that the camera is on the first MQ-25, then leave DCS running in its window. Do NOT minimize it. A message on the screen says when it is done.
+  ok   V224 names anywhere in the mission: ['V224_MQ25G']
+  ok   mod folder declares V224_MQ25G and has its livery navy_tps
+  ok   A and B: same routes, times, positions, speeds and player; only the aircraft type and livery differ
+  ok   C and B2: same in everything but the type
+  ok   C2 = C: the whole mission table is equal but for the trigger (and its id counter), briefing, title and the random tail numbers
+RESULT PASS

@@ -1,0 +1,56 @@
+A. BENCH G0 (gs in kt, fuel = fraction of 6800 kg, M_empty 9000)
+ A1 lift law, wings level (|roll|<1), airborne, vy settled: CL needed vs Cy0+Cya*(pitch-gamma)
+   t=237.5 V=121.0 gamma=1.54 alpha=1.59 CLneed=0.320 model=0.327
+   t=240.5 V=126.6 gamma=1.86 alpha=1.25 CLneed=0.293 model=0.300
+   t=243.5 V=131.7 gamma=2.14 alpha=0.95 CLneed=0.271 model=0.276
+   t=246.5 V=136.5 gamma=2.37 alpha=0.70 CLneed=0.252 model=0.256
+   t=249.5 V=140.9 gamma=2.56 alpha=0.50 CLneed=0.237 model=0.240
+   t=252.5 V=145.1 gamma=2.72 alpha=0.33 CLneed=0.224 model=0.226
+   t=255.5 V=149.1 gamma=2.86 alpha=0.18 CLneed=0.213 model=0.215
+   t=258.5 V=152.7 gamma=2.98 alpha=0.06 CLneed=0.203 model=0.205
+   fit over 48 samples: CL = 0.198 + 0.0763*alpha   (file: 0.2 + 0.08*alpha)
+ A2 full-power energy check, climb: (T-D)/m from dV/dt+g*vy/V vs model at MAX thrust
+   t 206-222: V 65 m/s measured 2.74 m/s2, model 2.88
+   t 238-248: V 131 m/s measured 2.03 m/s2, model 1.94
+   t 252-260: V 150 m/s measured 1.74 m/s2, model 1.65
+ A3 fuel: 143 kg in 166 s = 0.86 kg/s; if at max thrust all the time -> 2.51e-05 kg/N/s = 0.89 kg/kgf/h (upper leg may be throttled: lower bound)
+
+B. RUN 5 (height over the sea = agl; elsewhere marked). Mass integrated from A3 fuel rate (inference, +-150 kg)
+ B1 steady legs
+   t      V    ASL   mass    CL   alpha   D(kN)  Tmax(kN)
+     560  111.1  1700   12889 0.439  2.99    8.6   33.4  route 400 km/h
+    1110  121.4  1192   12767 0.346  1.83    9.7   34.3  tanker of leg 2
+    1200  123.5  1201   12744 0.334  1.68    9.9   34.2  slowing leg start
+    1560  113.8  1203   12659 0.391  2.39    8.9   34.6  slowing leg end
+    1598  130.5  1182   12650 0.297  1.21   10.7   34.0  landing logic takes over
+    1700  126.9   603   12623 0.296  1.20   10.7   35.7  pattern clean
+    1780  126.8   603   12601 0.296  1.19   10.7   35.7  flaps
+    1850  126.7   603   12582 0.296  1.20   10.6   35.7  flaps+gear
+    1950  126.5   603   12556 0.296  1.20   10.6   35.7  flaps+gear
+    2170  126.2   603   12497 0.296  1.20   10.6   35.7  2nd try flaps+gear
+ B2 slowing leg 1140-1583 s, constant height: is it a power-off (or fixed-throttle) deceleration?
+   1140-1250: dV/dt = -0.0258 m/s2
+   1250-1360: dV/dt = -0.0266 m/s2
+   1360-1470: dV/dt = -0.0272 m/s2
+   1470-1580: dV/dt = -0.0288 m/s2
+   idle thrust 0 would give -0.78 m/s2; fixed throttle: time constant m/(dD/dV) = 120 s -> decay would halve every 83 s; measured rate does not decay
+ B3 best deceleration really seen: total (dV/dt + g*sin gamma) = -(D-T)/m
+   493-501: dV/dt -1.87 vy +16.6 -> (T-D)/m = -0.47 m/s2; idle T=0 model -0.71   level-off at 1,500 m, over land/coast, height from agl
+   1602-1617: dV/dt -0.03 vy -5.2 -> (T-D)/m = -0.43 m/s2; idle T=0 model -0.84   start of descent over sea
+   1631-1642: dV/dt -0.07 vy -16.0 -> (T-D)/m = -1.29 m/s2; idle T=0 model -0.85   descent, agl over land
+   1657-1665: dV/dt -0.05 vy -11.7 -> (T-D)/m = -0.95 m/s2; idle T=0 model -0.85   
+ B4 approach speed law: E = V*sqrt(rho/1.225) and K = E^2/m  (constant K = constant lift coefficient)
+   t=1595 V=130.5 h=1191 EAS=123.15 m/s (239.4 kt) mass=12651 CL=0.2968
+   t=1600 V=130.4 h=1175 EAS=123.16 m/s (239.4 kt) mass=12650 CL=0.2967
+   t=1605 V=130.3 h=1154 EAS=123.19 m/s (239.5 kt) mass=12648 CL=0.2965
+   t=1610 V=130.1 h=1128 EAS=123.16 m/s (239.4 kt) mass=12647 CL=0.2967
+   t=1617 V=129.9 h=1088 EAS=123.21 m/s (239.5 kt) mass=12645 CL=0.2964
+   t=1700 V=126.9 h=603 EAS=123.26 m/s (239.6 kt) mass=12623 CL=0.2956
+   t=1800 V=126.7 h=603 EAS=123.06 m/s (239.2 kt) mass=12596 CL=0.2959
+   t=1950 V=126.5 h=603 EAS=122.87 m/s (238.8 kt) mass=12556 CL=0.2959
+   t=2060 V=126.4 h=603 EAS=122.77 m/s (238.6 kt) mass=12526 CL=0.2957
+   t=2170 V=126.2 h=603 EAS=122.58 m/s (238.3 kt) mass=12497 CL=0.2959
+   hypotheses for the chosen speed at t=1700: V/Vs(Cymax 1.2) = 2.015; V/V(alpha = AOA_take_off 3 deg) = 1.220; V/V_land = 1.813
+ B5 take-off: V where lift = weight at alpha 3 deg
+   103.2 m/s predicted; bench rotation starts near 189 kt = 97.2, weight off wheels 213-215 kt = 110; run5 112.2 m/s; V_take_off = 70
+   run5 roll: 3.07 m/s2 early; distance 401-437 s = 2328 m

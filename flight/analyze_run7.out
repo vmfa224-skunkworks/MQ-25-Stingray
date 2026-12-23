@@ -1,0 +1,113 @@
+1. STEADY LEGS (n = load factor from bank is not removed). CL = weight/(qS); alpha_file = from the file lift curve; alpha_log = logged
+ type  t          leg                      ias    ias drift  mass    CL   a_file  a_log   path deg  gear flap
+ C2A  800-960   route 400 km/h               102.50  +0.00    19032  0.446   3.81   3.94    0.00   0.0  0.0
+ C2A  1050-1078  slow, clean, descending       82.37  -0.04    18991  0.689   5.89   5.73   -7.35   0.5  0.0
+ C2A  1034-1048  same, in the turn             82.41  -0.03    18998  0.689   5.89   7.71   -7.41   0.0  0.0
+ C2A  1096-1108  600 m level, gear+flaps       82.19  -0.23    18973  0.691  -2.64   0.26    0.00   1.0  1.0
+ C2A  1130-1233  final                         73.64  +0.05    18935  0.858  -1.21  -1.14   -3.00   1.0  1.0
+ S3B  1080-1240  route 400 km/h               102.50  -0.17    15865  0.435   3.72   3.73    0.01   0.0  0.0
+ S3B  1368-1396  level 1,290 m, clean          66.24  -0.01    15806  1.038   8.88   8.74    0.00   0.0  0.0
+ S3B  1466-1482  descending, clean, unsteady   71.63  +1.41    15771  0.886   7.57   7.74   -9.23   0.0  0.0
+ S3B  1516-1526  600 m level, gear+flaps       58.28  +0.47    15766  1.338  -2.24  -1.91    1.33   1.0  1.0
+ S3B  1535-1665  final                         58.87  +0.07    15743  1.307  -2.50  -2.50   -2.99   1.0  1.0
+
+2. FLAPS: actual CL (weight x load factor) against the file, with flaps, near lift-off
+  C2A t=459: CL 1.64 at alpha 5.52, flap 1.00; file line gives 1.65; clean Cymax 1.2
+  C2A t=460: CL 1.38 at alpha 2.96, flap 1.00; file line gives 1.35; clean Cymax 1.2
+  C2A t=461: CL 1.17 at alpha 1.11, flap 1.00; file line gives 1.13; clean Cymax 1.2
+  C2A t=462: CL 1.07 at alpha 0.40, flap 1.00; file line gives 1.05; clean Cymax 1.2
+  S3B t=822: CL 1.89 at alpha 7.32, flap 0.66; file line gives 1.90; clean Cymax 1.4
+  S3B t=823: CL 1.70 at alpha 5.38, flap 0.66; file line gives 1.68; clean Cymax 1.4
+  S3B t=824: CL 1.48 at alpha 3.35, flap 0.66; file line gives 1.44; clean Cymax 1.4
+  S3B t=825: CL 1.30 at alpha 1.82, flap 0.66; file line gives 1.26; clean Cymax 1.4
+
+3. TAKE-OFF
+  C2A: predicted lift=weight at AOA_take_off with flaps 1.0: 49.5 IAS; nose starts up about 45 (0.90 x), climbing at 59.1 (1.20 x), alpha there 7.0, max pitch 10.4; AOA_take_off 8.0; V_take_off 53.0
+  S3B: predicted lift=weight at AOA_take_off with flaps 0.655: 48.3 IAS; nose starts up about 45 (0.93 x), climbing at 55.2 (1.14 x), alpha there 7.3, max pitch 10.1; AOA_take_off 8.0; V_take_off 60.0
+  MQ25 (run 5 / bench): predicted 103.2 TAS; nose up 97 (0.94 x), off 110-112 (1.07 x); V_take_off 70
+
+4. DECELERATION, energy form (dV/dt + g vy/V), measured vs file drag at zero thrust
+  C2A 1000-1024 clean, level               : dV/dt -0.56, energy -0.59, idle model -0.59 m/s2
+  S3B 1440-1460 clean, near level, turning : dV/dt -1.68, energy -1.86, idle model -0.70 m/s2
+  C2A 1112-1117 gear+flaps, level          : dV/dt -1.64, energy -1.33, idle model -1.38 m/s2
+  S3B 1509-1516 gear+flaps, turning        : dV/dt -1.61, energy -1.46, idle model -1.42 m/s2
+  C2A 1235-1241 flare                      : dV/dt -1.34, energy -1.64, idle model -1.25 m/s2
+  S3B 1667-1675 flare                      : dV/dt -0.77, energy -1.07, idle model -1.40 m/s2
+  MQ25 run 5, level slowing leg: -0.027 against idle model -0.78
+
+5. FINAL: start and touchdown
+  C2A: slope starts t=1126 at 443 m above the runway, 8.2 km from the airport point; touchdown 64.1 IAS
+  S3B: slope starts t=1530 at 445 m above the runway, 8.3 km from the airport point; touchdown 52.0 IAS
+  MQ25: levelled at the same 603 m above sea level, gear and flaps down, never left it on final
+
+6. RULE SEARCH. k = flown IAS / reference speed. A rule must give the same k for every aircraft.
+ slow clean (before/at first descent): C2A 82.4 m/s at 18993 kg (CL 0.689), S3B 71.6 m/s at 15771 kg (CL 0.886), MQ25 123.2 m/s at 12650 kg (CL 0.297)
+   spread   12.5%  stall full flap                      C2A 1.787  S3B 1.840  MQ25 2.011
+   spread   18.3%  AOA_take_off clean                   C2A 1.167  S3B 1.029  MQ25 1.218
+   spread   21.0%  stall take-off flap                  C2A 1.787  S3B 1.662  MQ25 2.011
+   spread   23.4%  V_land*sqrt(m/M_nominal)             C2A 1.688  S3B 1.500  MQ25 1.851
+   spread   24.9%  V_land*sqrt(m/M_empty)               C2A 1.395  S3B 1.188  MQ25 1.484
+   spread   28.0%  min-drag dirty                       C2A 1.466  S3B 1.235  MQ25 1.581
+   spread   29.7%  V_land                               C2A 1.554  S3B 1.357  MQ25 1.759
+   spread   32.7%  V_land*sqrt(m/M_max)                 C2A 1.861  S3B 1.668  MQ25 2.212
+   spread   37.8%  AOA_take_off t/o flap                C2A 1.677  S3B 1.497  MQ25 1.218
+   spread   39.0%  AOA_take_off full flap               C2A 1.677  S3B 1.693  MQ25 1.218
+   spread   40.2%  V_take_off*sqrt(m/M_nominal)         C2A 1.688  S3B 1.320  MQ25 1.851
+   spread   42.0%  V_take_off*sqrt(m/M_empty)           C2A 1.395  S3B 1.045  MQ25 1.484
+   spread   47.4%  V_take_off                           C2A 1.554  S3B 1.194  MQ25 1.759
+   spread   50.7%  V_take_off*sqrt(m/M_max)             C2A 1.861  S3B 1.467  MQ25 2.212
+   spread   60.0%  stall clean                          C2A 1.320  S3B 1.257  MQ25 2.011
+   spread   72.8%  fixed alpha/CL (wing loading only)   C2A 1.205  S3B 1.062  MQ25 1.836
+   spread   76.8%  V_opt                                C2A 0.618  S3B 0.398  MQ25 0.704
+   spread   81.0%  min-drag clean                       C2A 1.039  S3B 0.874  MQ25 1.581
+   spread  788.6%  CAS_min*sqrt(m/M_max)                C2A 2.293  S3B 1.630  MQ25 0.258
+   spread  833.4%  CAS_min                              C2A 1.916  S3B 1.326  MQ25 0.205
+   spread  863.7%  CAS_min*sqrt(m/M_nominal)            C2A 2.081  S3B 1.466  MQ25 0.216
+   spread  893.4%  CAS_min*sqrt(m/M_empty)              C2A 1.720  S3B 1.161  MQ25 0.173
+ final: C2A 73.6 m/s at 18945 kg (CL 0.860), S3B 58.9 m/s at 15747 kg (CL 1.310)
+   spread    5.7%  stall full flap                      C2A 1.599  S3B 1.514
+   spread    7.8%  AOA_take_off full flap               C2A 1.501  S3B 1.392
+   spread   14.2%  stall clean                          C2A 1.181  S3B 1.034
+   spread   17.0%  stall take-off flap                  C2A 1.599  S3B 1.367
+   spread   21.4%  V_land*sqrt(m/M_max)                 C2A 1.665  S3B 1.372
+   spread   21.9%  AOA_take_off t/o flap                C2A 1.501  S3B 1.232
+   spread   22.5%  V_land*sqrt(m/M_nominal)             C2A 1.511  S3B 1.234
+   spread   23.4%  AOA_take_off clean                   C2A 1.044  S3B 0.847
+   spread   23.4%  fixed alpha/CL (wing loading only)   C2A 1.078  S3B 0.874
+   spread   24.6%  V_land                               C2A 1.389  S3B 1.115
+   spread   27.8%  V_land*sqrt(m/M_empty)               C2A 1.249  S3B 0.977
+   spread   29.1%  min-drag dirty                       C2A 1.312  S3B 1.016
+   spread   29.5%  min-drag clean                       C2A 0.930  S3B 0.719
+   spread   38.0%  V_take_off*sqrt(m/M_max)             C2A 1.665  S3B 1.207
+   spread   39.2%  V_take_off*sqrt(m/M_nominal)         C2A 1.511  S3B 1.086
+   spread   41.6%  V_take_off                           C2A 1.389  S3B 0.981
+   spread   45.3%  V_take_off*sqrt(m/M_empty)           C2A 1.249  S3B 0.860
+   spread   53.0%  CAS_min*sqrt(m/M_max)                C2A 2.052  S3B 1.341
+   spread   54.4%  CAS_min*sqrt(m/M_nominal)            C2A 1.862  S3B 1.206
+   spread   57.1%  CAS_min                              C2A 1.712  S3B 1.090
+   spread   61.1%  CAS_min*sqrt(m/M_empty)              C2A 1.539  S3B 0.955
+   spread   68.9%  V_opt                                C2A 0.552  S3B 0.327
+ touchdown: C2A 64.1 m/s at 18910 kg (CL 1.132), S3B 52.0 m/s at 15725 kg (CL 1.674)
+   spread    4.1%  stall full flap                      C2A 1.394  S3B 1.339
+   spread    6.3%  AOA_take_off full flap               C2A 1.308  S3B 1.231
+   spread   12.6%  stall clean                          C2A 1.029  S3B 0.914
+   spread   15.3%  stall take-off flap                  C2A 1.394  S3B 1.209
+   spread   19.6%  V_land*sqrt(m/M_max)                 C2A 1.451  S3B 1.213
+   spread   20.1%  AOA_take_off t/o flap                C2A 1.308  S3B 1.089
+   spread   20.7%  V_land*sqrt(m/M_nominal)             C2A 1.317  S3B 1.091
+   spread   21.6%  AOA_take_off clean                   C2A 0.910  S3B 0.749
+   spread   21.6%  fixed alpha/CL (wing loading only)   C2A 0.940  S3B 0.773
+   spread   22.8%  V_land                               C2A 1.210  S3B 0.985
+   spread   26.0%  V_land*sqrt(m/M_empty)               C2A 1.088  S3B 0.864
+   spread   27.2%  min-drag dirty                       C2A 1.143  S3B 0.899
+   spread   27.6%  min-drag clean                       C2A 0.811  S3B 0.635
+   spread   36.0%  V_take_off*sqrt(m/M_max)             C2A 1.451  S3B 1.068
+   spread   37.2%  V_take_off*sqrt(m/M_nominal)         C2A 1.317  S3B 0.960
+   spread   39.5%  V_take_off                           C2A 1.210  S3B 0.867
+   spread   43.2%  V_take_off*sqrt(m/M_empty)           C2A 1.088  S3B 0.760
+   spread   50.8%  CAS_min*sqrt(m/M_max)                C2A 1.789  S3B 1.186
+   spread   52.1%  CAS_min*sqrt(m/M_nominal)            C2A 1.623  S3B 1.067
+   spread   54.8%  CAS_min                              C2A 1.491  S3B 0.964
+   spread   58.8%  CAS_min*sqrt(m/M_empty)              C2A 1.342  S3B 0.845
+   spread   66.4%  V_opt                                C2A 0.481  S3B 0.289
+  touchdown/final: C2A 0.871, S3B 0.884

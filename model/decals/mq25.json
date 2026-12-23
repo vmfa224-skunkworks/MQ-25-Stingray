@@ -1,0 +1,252 @@
+[
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_modex_light.png",
+  "side": 1,
+  "cx": 5.0,
+  "cz": 0.15,
+  "w": 0.5,
+  "h": 0.42,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_modex_light.png",
+  "side": -1,
+  "cx": 5.0,
+  "cz": 0.15,
+  "w": 0.5,
+  "h": 0.42,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_navy_light.png",
+  "side": 1,
+  "cx": 1.9,
+  "cz": 0.33,
+  "w": 0.709,
+  "h": 0.36,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_navy_light.png",
+  "side": -1,
+  "cx": 1.9,
+  "cz": 0.33,
+  "w": 0.709,
+  "h": 0.36,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/us_insignia_outline_light.png",
+  "side": 1,
+  "cx": -3.6,
+  "cz": 0.08,
+  "w": 1.511,
+  "h": 0.8,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/us_insignia_outline_light.png",
+  "side": -1,
+  "cx": -3.6,
+  "cz": 0.08,
+  "w": 1.511,
+  "h": 0.8,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_buno_light.png",
+  "side": 1,
+  "cx": -5.9,
+  "cz": 0.22,
+  "w": 0.345,
+  "h": 0.07,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_buno_light.png",
+  "side": -1,
+  "cx": -5.9,
+  "cz": 0.22,
+  "w": 0.345,
+  "h": 0.07,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_exhaust_light.png",
+  "side": 1,
+  "cx": -6.75,
+  "cz": 0.4,
+  "w": 0.538,
+  "h": 0.06,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_exhaust_light.png",
+  "side": -1,
+  "cx": -6.75,
+  "cz": 0.4,
+  "w": 0.538,
+  "h": 0.06,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_tailcode_light.png",
+  "side": 1,
+  "cx": -6.77,
+  "cz": 1.3,
+  "w": 0.502,
+  "h": 0.253,
+  "ymin": 0.9
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_tailcode_light.png",
+  "side": -1,
+  "cx": -6.77,
+  "cz": 1.3,
+  "w": 0.502,
+  "h": 0.253,
+  "ymin": 0.9
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/aar_buffet_girl_owner.png",
+  "side": 1,
+  "cx": -6.14,
+  "cz": 0.8,
+  "w": 2.334,
+  "h": 0.602,
+  "ymin": 0.95
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/aar_buffet_girl_owner_flip.png",
+  "side": -1,
+  "cx": -6.14,
+  "cz": 0.8,
+  "w": 2.334,
+  "h": 0.602,
+  "ymin": 0.95
+ },
+ {
+  "livery": "navy_tps",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_store_light.png",
+  "side": 1,
+  "cx": -0.1,
+  "cz": -0.84,
+  "w": 0.768,
+  "h": 0.08,
+  "ymin": 3.55
+ },
+ {
+  "livery": "navy_tps",
+  "proj": "top",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/us_insignia_outline_light.png",
+  "cx": -0.58,
+  "cy": 6.5,
+  "w": 2.607,
+  "h": 1.38,
+  "zmin": -1.0
+ },
+ {
+  "livery": "navy_tps",
+  "proj": "bottom",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/us_insignia_outline_dark.png",
+  "cx": -0.58,
+  "cy": -6.5,
+  "w": 2.607,
+  "h": 1.38,
+  "zmin": -1.0
+ },
+ {
+  "livery": "navy_tps",
+  "proj": "top",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_intake_light.png",
+  "cx": 4.55,
+  "cy": 0.0,
+  "w": 0.586,
+  "h": 0.09,
+  "zmin": -1.0
+ },
+ {
+  "livery": "navy_tps",
+  "proj": "top",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_nostep_light.png",
+  "cx": -1.3,
+  "cy": 3.0,
+  "w": 0.476,
+  "h": 0.11,
+  "zmin": -1.0
+ },
+ {
+  "livery": "navy_tps",
+  "proj": "top",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_nostep_light.png",
+  "cx": -1.3,
+  "cy": -3.0,
+  "w": 0.476,
+  "h": 0.11,
+  "zmin": -1.0
+ },
+ {
+  "livery": "navy_tps",
+  "proj": "top",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_intake_ramp.png",
+  "cx": 3.43,
+  "cy": 0.0,
+  "w": 0.95,
+  "h": 1.75,
+  "zmin": -1.0
+ },
+ {
+  "livery": "navy_gray",
+  "proj": "top",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_intake_ramp.png",
+  "cx": 3.43,
+  "cy": 0.0,
+  "w": 0.95,
+  "h": 1.75,
+  "zmin": -1.0
+ },
+ {
+  "livery": "navy_test_orange",
+  "proj": "top",
+  "img": "E:/Blender/work/mq25/decals/navy_tps/mq25_intake_ramp.png",
+  "cx": 3.43,
+  "cy": 0.0,
+  "w": 0.95,
+  "h": 1.75,
+  "zmin": -1.0
+ },
+ {
+  "livery": "navy_test_orange",
+  "img": "E:/Blender/work/mq25/decals/navy.png",
+  "side": 1,
+  "cx": 5.2,
+  "cz": 0.0,
+  "w": 2.0,
+  "h": 0.5,
+  "ymin": 0.3
+ },
+ {
+  "livery": "navy_test_orange",
+  "img": "E:/Blender/work/mq25/decals/navy.png",
+  "side": -1,
+  "cx": 5.2,
+  "cz": 0.0,
+  "w": 2.0,
+  "h": 0.5,
+  "ymin": 0.3
+ }
+]
