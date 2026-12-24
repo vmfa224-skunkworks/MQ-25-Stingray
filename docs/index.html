@@ -48,57 +48,60 @@ footer { margin-top: 60px; padding-top: 22px; padding-bottom: 48px; border-top: 
 <body>
 <header>
 <h1>MQ-25 Stingray</h1>
-<p class="lead">An AI carrier tanker for DCS World. Free and open source under GPL-3.0.</p>
+<p class="lead">An AI-controlled carrier-based tanker for DCS World. Free and open source under GPL-3.0.</p>
 <img src="img/parked_front.jpg" width="1600" height="900" alt="Gray MQ-25 with NAVY and 501 on its side, wheels down, refueling store under the left wing">
 <div class="get">
 <a class="button" href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/releases/latest">Download the latest release</a>
-<span>For Open Mod Manager, or install it by hand.</span>
+<span>Open Mod Manager package. Manual installation is also supported.</span>
 </div>
 </header>
 <main>
 
-<h2>What it does</h2>
-<p>The MQ-25 is an AI-only tanker for probe-and-drogue receivers. It launches from the carrier, refuels aircraft from the store under its left wing, then comes back and traps. It works from runways too.</p>
+<h2>Overview</h2>
+<p>The MQ-25 Stingray launches by catapult, refuels probe-equipped receivers from an aerial refueling store under the left wing, and recovers aboard the carrier with an arrested landing. It also operates from land bases. The aircraft is AI-controlled only.</p>
 <ul>
-<li>Catapult launches and arrested landings, with a working hook and launch bar</li>
+<li>Carrier operations: catapult launch and arrested landing, with a functional launch bar and tailhook</li>
+<li>Probe-and-drogue aerial refueling</li>
 <li>Folding wings</li>
-<li>Moving flaps, ailerons and tail fins, plus spoilers that double as the speed brake</li>
-<li>Navigation, strobe and formation lights, and a ram-air turbine that spins on the refueling store</li>
-<li>Three liveries: low-vis Navy, plain gray, and gray with orange test markings</li>
+<li>Animated flaps, ailerons, spoilers and all-moving tail fins; the spoilers also serve as the speed brake</li>
+<li>Navigation, strobe and formation lighting</li>
+<li>Three liveries: low-visibility Navy, plain gray, and gray with orange flight-test markings</li>
+<li>A static object with folded wings for flight decks and ramps</li>
 </ul>
 
-<h2>Pictures</h2>
+<h2>Gallery</h2>
 <div class="gallery">
-<figure><img loading="lazy" src="img/approach.jpg" width="1600" height="900" alt="MQ-25 from behind and below with gear, flaps and hook down"><figcaption>On approach, dirtied up with the hook down</figcaption></figure>
+<figure><img loading="lazy" src="img/approach.jpg" width="1600" height="900" alt="MQ-25 from behind and below with gear, flaps and hook down"><figcaption>Landing configuration with the tailhook extended</figcaption></figure>
 <figure><img loading="lazy" src="img/folded.jpg" width="1600" height="900" alt="MQ-25 with both outer wings folded over its back"><figcaption>Wings folded</figcaption></figure>
-<figure><img loading="lazy" src="img/spoilers.jpg" width="1600" height="900" alt="MQ-25 from above and behind with the spoilers raised on both wings"><figcaption>Spoilers up on the rollout</figcaption></figure>
+<figure><img loading="lazy" src="img/spoilers.jpg" width="1600" height="900" alt="MQ-25 from above and behind with the spoilers raised on both wings"><figcaption>Spoilers deployed during the landing rollout</figcaption></figure>
 <figure><img loading="lazy" src="img/fins.jpg" width="1600" height="900" alt="Close view of the tail with the fins turned"><figcaption>All-moving tail fins</figcaption></figure>
-<figure><img loading="lazy" src="img/receiver.jpg" width="1600" height="900" alt="View from below and behind with the hose and basket trailing"><figcaption>Hose and drogue out</figcaption></figure>
-<figure><img loading="lazy" src="img/launch_bar.jpg" width="1600" height="900" alt="Close view of the nose gear with twin wheels and the launch bar lowered"><figcaption>Nose gear with the launch bar down</figcaption></figure>
-<figure><img loading="lazy" src="img/livery_orange.jpg" width="1600" height="900" alt="MQ-25 in light gray with orange nose, wing tips and fin tips"><figcaption>The orange test livery</figcaption></figure>
+<figure><img loading="lazy" src="img/receiver.jpg" width="1600" height="900" alt="View from below and behind with the hose and basket trailing"><figcaption>Hose and drogue extended</figcaption></figure>
+<figure><img loading="lazy" src="img/launch_bar.jpg" width="1600" height="900" alt="Close view of the nose gear with twin wheels and the launch bar lowered"><figcaption>Nose landing gear with the launch bar lowered</figcaption></figure>
+<figure><img loading="lazy" src="img/livery_orange.jpg" width="1600" height="900" alt="MQ-25 in light gray with orange nose, wing tips and fin tips"><figcaption>Orange flight-test livery</figcaption></figure>
 </div>
-<p style="margin-top:14px">These are Blender renders of the released model, not in-game screenshots.</p>
+<p style="margin-top:14px">The images are Blender renders of the released model, not in-game screenshots.</p>
 
-<h2>Install</h2>
+<h2>Installation</h2>
 <ol>
-<li>Close DCS. If you still have one of our older TEST packages, remove it in Open Mod Manager first.</li>
-<li>Drop the <code>.ozp</code> into the library for your <code>Saved Games\DCS</code> channel in Open Mod Manager and install it.
-If you'd rather do it by hand, the <code>.ozp</code> is just a zip: copy <code>Mods/aircraft/V224_MQ25</code> from it into <code>Saved Games\DCS\Mods\aircraft</code>.</li>
+<li>Download the latest release and close DCS.</li>
+<li>If an earlier TEST package of this mod is installed, uninstall it in Open Mod Manager.</li>
+<li>Install the package. In Open Mod Manager, add the <code>.ozp</code> file to the library of your <code>Saved Games\DCS</code> channel and install it.
+For a manual installation, extract the <code>.ozp</code> file (a ZIP archive) and copy <code>Mods/aircraft/V224_MQ25</code> to <code>Saved Games\DCS\Mods\aircraft</code>.</li>
 <li>Start DCS.</li>
 </ol>
-<p class="rule">For multiplayer, <strong>the server and all clients need to be on the same version</strong>.</p>
+<p class="rule">In multiplayer, <strong>the server and all clients must run the same version</strong>.</p>
 
-<h2>For mission makers</h2>
-<p>The MQ-25 is listed under USA in the Mission Editor (type <code>V224_MQ25</code>). Set it up like any other probe-and-drogue tanker. There's also a static with the wings folded, under Static &gt; Structures.</p>
-<p>For carrier recoveries, plan to be at 14 t or below. Bring them back one at a time: after a trap the AI parks right beside the landing area, where the next one can hit it.</p>
+<h2>Mission design</h2>
+<p>The aircraft is available in the Mission Editor under USA (type name <code>V224_MQ25</code>) and is configured like any other probe-and-drogue tanker. The folded-wing static object is located under Static &gt; Structures.</p>
+<p><strong>Carrier recovery.</strong> Recover at a gross weight of 14 t or less; a weight near 12.5 t provides more margin at the ramp. Recover one aircraft at a time. After an arrested landing, the AI parks the aircraft next to the landing area, where it can obstruct the next recovery.</p>
+<p><strong>Refueling track.</strong> The tanker banks up to 45°. With a receiver in contact, DCS limits the bank angle to approximately 13°. Allow for wide turns when you plan the track.</p>
 
-<h2>Testing</h2>
-<p>On a dedicated server, the AI has flown nine carrier patterns with this flight model and trapped on all nine, at 12.2 to 13.7 t. It has also flown full runway cycles, and an AI Hornet took fuel from it at 250 knots.
-Catapult launches work up to max fuel, although the heaviest ones were flown before the speed brake was added. Players have flown alongside it by day and at night.</p>
-<p>What we have least of is player time on the drogue and long multiplayer sessions. If something looks wrong, please <a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/issues">open an issue</a>.</p>
+<h2>Test status</h2>
+<p>On a dedicated server, the AI completed arrested landings on nine of nine carrier approaches at 12.2 to 13.7 t, complete takeoff, landing, taxi and shutdown cycles from a land base, and catapult launches up to maximum fuel load. The heaviest launches were flown before the speed brake was added to the flight model. An AI-controlled F/A-18C received fuel at 250 knots.</p>
+<p>Players have flown with the aircraft by day and at night. Refueling by human pilots and extended multiplayer sessions have received the least testing. Please report problems through the <a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/issues">issue tracker</a>.</p>
 
 <h2>Source</h2>
-<p>The whole model is built by Python scripts in Blender. The scripts, flight data and test tools are <a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray">on GitHub</a>, along with a list of known issues and the parts of the build we haven't released.</p>
+<p>The complete 3D model is generated by Python scripts in Blender. The scripts, flight-model data and test tools are available <a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray">on GitHub</a>, together with the list of known issues and a description of the build stages that have not been released.</p>
 </main>
 
 <footer>
