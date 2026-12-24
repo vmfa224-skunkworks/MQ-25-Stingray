@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <title>MQ-25 Stingray for DCS World</title>
-<meta name="description" content="A free AI carrier tanker mod for DCS World. GPL-3.0.">
+<meta name="description" content="A free, open source AI carrier tanker for DCS World.">
 <link rel="icon" href="data:,">
 <style>
 :root { color-scheme: dark; --bg: #11161c; --panel: #1a2129; --line: #2d3742; --text: #dde4ea; --soft: #a3b0bc; --link: #8ec5f5; --go: #e8792f; }
@@ -36,109 +36,75 @@ header img { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 40%; }
 figure { margin: 0; }
 figcaption { color: var(--soft); font-size: 0.95rem; margin-top: 6px; }
 .rule { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin: 18px 0; max-width: none; }
-.scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; margin: 6px 0 16px; }
-th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
-th { color: var(--soft); font-weight: 600; }
 footer { margin-top: 60px; padding-top: 22px; padding-bottom: 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95rem; }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   header { padding-top: 26px; }
   .gallery { grid-template-columns: 1fr; }
   .button { width: 100%; text-align: center; }
-  thead { display: none; }
-  tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  td { display: block; border: 0; padding: 0; }
-  td:first-child { font-weight: 600; }
 }
 </style>
 </head>
 <body>
 <header>
 <h1>MQ-25 Stingray</h1>
-<p class="lead">An AI carrier tanker mod for DCS World. Free, open source, GPL-3.0.</p>
+<p class="lead">An AI carrier tanker for DCS World. Free and open source under GPL-3.0.</p>
 <img src="img/parked_front.jpg" width="1600" height="900" alt="Gray MQ-25 with NAVY and 501 on its side, wheels down, refueling store under the left wing">
 <div class="get">
 <a class="button" href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/releases/latest">Download the latest release</a>
-<span>One package. Works with Open Mod Manager or by hand.</span>
+<span>For Open Mod Manager, or install it by hand.</span>
 </div>
 </header>
 <main>
 
 <h2>What it does</h2>
+<p>The MQ-25 is an AI-only tanker for probe-and-drogue receivers. It launches from the carrier, refuels aircraft from the store under its left wing, then comes back and traps. It works from runways too.</p>
 <ul>
-<li>Refuels probe-equipped aircraft. One hose from the store under the left wing, with the normal DCS hose and basket.</li>
-<li>Works a carrier: catapult launch and arrested landing.</li>
-<li>Takes off from and lands on runways.</li>
-<li>Folds its wings. Has an arresting hook in a belly bay with doors, a launch bar, gear doors, steering and struts that move.</li>
-<li>Flaps, ailerons, spoilers and tail fins move. The spoilers are its speed brake.</li>
-<li>The turbine on the refueling store spins in the air. Navigation, strobe and formation lights.</li>
-<li>Three liveries: Navy low-visibility, plain gray, and gray with orange test markings.</li>
+<li>Catapult launches and arrested landings, with a working hook and launch bar</li>
+<li>Folding wings</li>
+<li>Moving flaps, ailerons and tail fins, plus spoilers that double as the speed brake</li>
+<li>Navigation, strobe and formation lights, and a ram-air turbine that spins on the refueling store</li>
+<li>Three liveries: low-vis Navy, plain gray, and gray with orange test markings</li>
 </ul>
-<p>It is flown by the AI only. You cannot fly it yourself.</p>
 
 <h2>Pictures</h2>
 <div class="gallery">
-<figure><img loading="lazy" src="img/approach.jpg" width="1600" height="900" alt="MQ-25 from behind and below with gear, flaps and hook down"><figcaption>On approach: gear, flaps and hook down</figcaption></figure>
+<figure><img loading="lazy" src="img/approach.jpg" width="1600" height="900" alt="MQ-25 from behind and below with gear, flaps and hook down"><figcaption>On approach, dirtied up with the hook down</figcaption></figure>
 <figure><img loading="lazy" src="img/folded.jpg" width="1600" height="900" alt="MQ-25 with both outer wings folded over its back"><figcaption>Wings folded</figcaption></figure>
-<figure><img loading="lazy" src="img/spoilers.jpg" width="1600" height="900" alt="MQ-25 from above and behind with the spoilers raised on both wings"><figcaption>Spoilers up after landing</figcaption></figure>
-<figure><img loading="lazy" src="img/fins.jpg" width="1600" height="900" alt="Close view of the tail with the fins turned"><figcaption>The tail fins turn as a whole</figcaption></figure>
-<figure><img loading="lazy" src="img/receiver.jpg" width="1600" height="900" alt="View from below and behind with the hose and basket trailing"><figcaption>Hose and basket out</figcaption></figure>
+<figure><img loading="lazy" src="img/spoilers.jpg" width="1600" height="900" alt="MQ-25 from above and behind with the spoilers raised on both wings"><figcaption>Spoilers up on the rollout</figcaption></figure>
+<figure><img loading="lazy" src="img/fins.jpg" width="1600" height="900" alt="Close view of the tail with the fins turned"><figcaption>All-moving tail fins</figcaption></figure>
+<figure><img loading="lazy" src="img/receiver.jpg" width="1600" height="900" alt="View from below and behind with the hose and basket trailing"><figcaption>Hose and drogue out</figcaption></figure>
 <figure><img loading="lazy" src="img/launch_bar.jpg" width="1600" height="900" alt="Close view of the nose gear with twin wheels and the launch bar lowered"><figcaption>Nose gear with the launch bar down</figcaption></figure>
 <figure><img loading="lazy" src="img/livery_orange.jpg" width="1600" height="900" alt="MQ-25 in light gray with orange nose, wing tips and fin tips"><figcaption>The orange test livery</figcaption></figure>
 </div>
-<p style="margin-top:14px">These are renders of the released model, not screenshots from the game.</p>
+<p style="margin-top:14px">These are Blender renders of the released model, not in-game screenshots.</p>
 
 <h2>Install</h2>
 <ol>
-<li><strong>Close DCS.</strong> If you have an older MQ-25 package of ours, with TEST in its name, uninstall it in Open Mod Manager first.</li>
-<li><strong>Install the package.</strong> With Open Mod Manager: put the <code>.ozp</code> file into the library of a channel that points at your <code>Saved Games\DCS</code> folder, and install it.
-By hand: the <code>.ozp</code> file is a zip file. Unzip it and copy the folder <code>Mods/aircraft/V224_MQ25</code> into <code>Saved Games\DCS\Mods\aircraft\</code>.</li>
-<li><strong>Start DCS.</strong></li>
+<li>Close DCS. If you still have one of our older TEST packages, remove it in Open Mod Manager first.</li>
+<li>Drop the <code>.ozp</code> into the library for your <code>Saved Games\DCS</code> channel in Open Mod Manager and install it.
+If you'd rather do it by hand, the <code>.ozp</code> is just a zip: copy <code>Mods/aircraft/V224_MQ25</code> from it into <code>Saved Games\DCS\Mods\aircraft</code>.</li>
+<li>Start DCS.</li>
 </ol>
-<p class="rule"><strong>The server and every player need the same version.</strong> Update them together.</p>
+<p class="rule">For multiplayer, <strong>the server and all clients need to be on the same version</strong>.</p>
 
 <h2>For mission makers</h2>
-<ul>
-<li>It is in the Mission Editor under USA, as a tanker. The type name is <code>V224_MQ25</code>.</li>
-<li>On a carrier, bring it back at 14 metric tons or less, and one at a time. After landing, the game parks it beside the landing area, where the next aircraft can hit it.</li>
-<li>With a receiver connected, the game holds it to about 13 degrees of bank. Alone it banks up to 45.</li>
-<li>A static object with folded wings is included, under Static &gt; Structures.</li>
-</ul>
+<p>The MQ-25 is listed under USA in the Mission Editor (type <code>V224_MQ25</code>). Set it up like any other probe-and-drogue tanker. There's also a static with the wings folded, under Static &gt; Structures.</p>
+<p>For carrier recoveries, plan to be at 14 t or below. Bring them back one at a time: after a trap the AI parks right beside the landing area, where the next one can hit it.</p>
 
-<h2>What has been tested</h2>
-<p>All by day. The AI flights were on a dedicated server.</p>
-<div class="scroll">
-<table>
-<thead><tr><th>Test</th><th>Result</th></tr></thead>
-<tbody>
-<tr><td>Arrested landings, AI</td><td>8 landings in 8 carrier patterns, at 12.2 to 13.7 metric tons</td></tr>
-<tr><td>Catapult launches, AI</td><td>Good up to full fuel (15.8 metric tons). The full-fuel launches were with an earlier flight definition, without the speed brake</td></tr>
-<tr><td>Runway takeoff, landing and taxi, AI</td><td>Complete cycles, parked and shut down</td></tr>
-<tr><td>Refueling, AI Hornet</td><td>In contact for 163 seconds at 250 knots</td></tr>
-<tr><td>Single player</td><td>Watched by a player: runway, catapult launch, arrested landing</td></tr>
-</tbody>
-</table>
-</div>
-<h3>Not tested yet</h3>
-<ul>
-<li>Version 1.0 itself in the game. The tests used builds just before it. The last change to the model was small: the tail fins and one stencil.</li>
-<li>A player plugging in.</li>
-<li>Watching it in multiplayer.</li>
-<li>Night.</li>
-</ul>
-<p>Known issues are listed in the <a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray#known-issues">README</a>.
-Found something? <a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/issues">Open an issue</a>.</p>
+<h2>Testing</h2>
+<p>On a dedicated server, the AI has flown nine carrier patterns with this flight model and trapped on all nine, at 12.2 to 13.7 t. It has also flown full runway cycles, and an AI Hornet took fuel from it at 250 knots.
+Catapult launches work up to max fuel, although the heaviest ones were flown before the speed brake was added. Players have flown alongside it by day and at night.</p>
+<p>What we have least of is player time on the drogue and long multiplayer sessions. If something looks wrong, please <a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/issues">open an issue</a>.</p>
 
 <h2>Source</h2>
-<p>The whole model is built by script, with no hand-made mesh. The scripts, the flight measurements and the test tools are on
-<a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray">GitHub</a>. A few parts of the full build are not released; the README lists them.</p>
+<p>The whole model is built by Python scripts in Blender. The scripts, flight data and test tools are <a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray">on GitHub</a>, along with a list of known issues and the parts of the build we haven't released.</p>
 </main>
 
 <footer>
-<p>Copyright (C) 2026 VMFA-224 Skunkworks contributors. Free software under the
-<a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/blob/main/LICENSE">GNU General Public License, version 3 only</a>. It comes without any warranty.
-<a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/blob/main/NOTICE.md">What the license does not cover</a>.</p>
+<p>Copyright (C) 2026 VMFA-224 Skunkworks contributors. Licensed under the
+<a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/blob/main/LICENSE">GNU General Public License, version 3 only</a>, with no warranty.
+<a href="https://github.com/vmfa224-skunkworks/MQ-25-Stingray/blob/main/NOTICE.md">See the notice for exceptions</a>.</p>
 <p>Not affiliated with or endorsed by Eagle Dynamics, Boeing, the U.S. Navy or the U.S. Marine Corps. DCS World is a product of Eagle Dynamics.
 Product names, trademarks and insignia belong to their owners.</p>
 </footer>

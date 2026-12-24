@@ -38,8 +38,9 @@ One `dcs.log` holds every mission of a DCS process: cut the run out by its `load
 | 26 | type K, no speed brake, 14.0 t | trapped after a 360, wire 1. The failure of run 19 did not repeat |
 | 27 | type M on the runway; M and S-3B tankers with AI receivers | landed; contact held 163 s (S-3B 148 s); the brake stays in while refueling |
 | 28 | type M on the deck, 12.5 t, second time | trapped on the first pass, wire 2 |
+| 29 | type KJ on the deck, 12.5 t, second time | trapped on the first pass, wire 3 |
 
-With the speed brake that is 8 landings in 8 carrier patterns (runs 17, 20 to 25, 28); without it 5 in 7 (runs 12, 13, 15, 18, 19, 26).
+With the speed brake that is 9 landings in 9 carrier patterns (runs 17, 20 to 25, 28, 29); without it 5 in 7 (runs 12, 13, 15, 18, 19, 26).
 
 Runs 5, 7 and 8 were flown earlier by the hose project; their tables are in `../flight/`. Raw logs are not included.
 
