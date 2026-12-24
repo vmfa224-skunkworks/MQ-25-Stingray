@@ -30,4 +30,4 @@ In test missions the groups are `GROUND N` (first MQ-25), `GROUND T` (second) an
 | R4, R5 | carrier parts; hook in a belly bay | 0.30 = R5 model with the client hang fix |
 | R6 | raised hook, launch bar, turbine states | 0.31, never published |
 | R7 | moving control surfaces, speed brake | 0.32 |
-| R8 | fins without roll input, whole hook stencil | **0.33** |
+| R8 | fins without roll input, whole hook stencil | 0.33; **1.0** is the same with new names |

@@ -5,22 +5,24 @@ An AI-only MQ-25 Stingray tanker for DCS World, built entirely by script: the ai
 paint and lights are Python code that runs in Blender. There is no hand-made mesh. The repository also holds the aircraft
 definition generator (Lua), the flight-model measurements behind its numbers, and the tools that tested it in the game.
 
-![Parked](docs/img/parked_front.png)
-![On approach: gear, flaps and hook down](docs/img/approach.png)
-![Wings folded](docs/img/folded.png)
-![Spoilers up on the roll-out](docs/img/spoilers.png)
+![Parked](docs/img/parked_front.jpg)
+![On approach: gear, flaps and hook down](docs/img/approach.jpg)
+![Wings folded](docs/img/folded.jpg)
+![Spoilers up on the roll-out](docs/img/spoilers.jpg)
 
-*Rendered from the exported model of version 0.33, with the livery the mod ships.*
+*Rendered from the exported model of the released version, with the livery the mod ships.*
 
 ## Download and install
 
-**Released: 0.33** (`V224_MQ-25_Stingray_TEST_v0.33`, build round R8, 2026-12-23). Get it from the
-[Releases page](https://github.com/vmfa224-skunkworks/MQ-25-Stingray/releases). The word TEST stays in the file name so that Open Mod Manager can update earlier packages.
+**Released: 1.0** (`V224_MQ-25_Stingray_v1.0`, build round R8). Get it from the
+[Releases page](https://github.com/vmfa224-skunkworks/MQ-25-Stingray/releases/latest). It is version 0.33 with new names: same model, same flight definition.
 This repository is the source; you do not need it to fly.
 
+**If you have one of our packages with TEST in its name, uninstall it in Open Mod Manager first, then install this one.** Only one may be enabled.
+
 - **Open Mod Manager:** put the `.ozp` file into the library of a channel that points at your `Saved Games\DCS` folder and install it.
-- **By hand:** an `.ozp` file is a zip file. Open it and copy the `Mods` folder inside `V224_MQ25_TEST_224` into `Saved Games\DCS`.
-- Remove older MQ-25 packages of ours first. Only one may be enabled. Restart DCS.
+- **By hand:** an `.ozp` file is a zip file. Unzip it and copy the folder `Mods/aircraft/V224_MQ25` into `Saved Games\DCS\Mods\aircraft\`.
+- Close DCS before you install, and start it again after.
 - **The server and every player need the same version.**
 
 In the Mission Editor the aircraft is under USA, type name `V224_MQ25`. It is AI only.
@@ -36,24 +38,24 @@ In the Mission Editor the aircraft is under USA, type name `V224_MQ25`. It is AI
 
 ## What has been tested
 
-All of it by day. "Definition" means the Lua flight definition; the one in 0.33 is that of 0.32, and it differs from 0.30 by the speed brake.
+All of it by day, with test builds of this model. "Speed brake" marks the flight definition that 1.0 has; it came with 0.32.
 
 | Test | Result | Flown with |
 |---|---|---|
-| Runway take-off and landing, AI, dedicated server | landings at 10.5 to 15.5 t | test builds before 0.32; at 13 t also with the speed brake |
-| Catapult launch, AI, dedicated server | good up to 15.8 t (full fuel) | builds before 0.32; at 12.5 and 14.0 t also with the 0.32 model |
-| Arrested landing, AI, dedicated server | with the speed brake: 3 of 3 on the first pass, two at about 12 t, one launched at 14.0 t (wire 1, low over the ramp) | R5 model, and the 0.32 model |
-| | without it: 4 good patterns at 12 to 14 t, 2 abandoned (one at 14 t did not recover) | builds up to 0.31. This is why 0.32 got the speed brake |
-| Refueling, AI Hornet, 6,000 m, 250 knots | contact held for 163 s | R5 model, before the speed brake |
+| Arrested landing, AI, dedicated server | with the speed brake: **8 landings in 8 carrier patterns** at 12.2 to 13.7 t (wire 1 three times, wires 2 and 4 twice each, wire 3 once) | R5, R6 and R7 models |
+| | without it: 5 landings in 7 patterns | R5 and R6 models. This is why 0.32 got the speed brake |
+| Catapult launch, AI, dedicated server | good up to 15.8 t (full fuel) | full fuel: before the speed brake; 12.5 to 14.0 t also with it |
+| Runway take-off and landing, AI, dedicated server | landings at 10.5 to 15.5 t | before the speed brake; at 13 t also with it |
+| Refueling, AI Hornet, 6,000 m, 250 knots | contact held for 163 s | with the speed brake (R7 model) and without |
 | Level flight at 250 and 300 knots, 6,000 m | speed held | early test type |
 | Watched by a player in single player | runway, catapult launch and arrested landing; no freeze | builds up to 0.32 |
 
-**Not tested yet:** 0.33 itself in the game (it differs from 0.32 only in the tail fins and one stencil), arrested landings heavier than that,
-a player refueling from this model, at night, and watched by a player in multiplayer.
+**Not tested yet:** the exact files of 1.0 in the game (the R8 model differs from the R7 model only in the tail fins and one stencil), a player plugging in, watched by a player
+in multiplayer, at night, and arrested landings above 14 t.
 
 ## Known issues
 
-- On the carrier, 14 t is the heaviest arrested landing tried, and it came in fast and low. About 12.5 t leaves more margin.
+- On the carrier, recover at 14 t or less. Several landings came in low at the ramp and took wire 1; about 12.5 t leaves more margin.
 - The open hook bay doors come close to the deck at a nose-high touchdown (about 9 cm by calculation).
 - With a receiver connected, the game itself holds the tanker to about 13 degrees of bank. Alone it banks up to 45.
 - After an arrested landing the game parks the aircraft beside the landing area. Use one aircraft per recovery.

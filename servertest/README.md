@@ -12,7 +12,7 @@ AI-only missions, a read-only logger that runs inside the mission, and scripts t
 | `mqscan_chunk.lua` | the logger, newest version; `mqscan_v1*_chunk.lua` = the versions flown |
 | `hook/zz_mq25servertest_loader.lua` | server hook that keeps such a mission unpaused and starts the logger. Acts only on missions holding the groups `HOSEGROUNDSCAN1` and `GROUND N` |
 | `tests/` | offline mocks for the hook and the logger |
-| `hgs.py`, `analyze_*.py` | log reader and analysis |
+| `hgs.py`, `analyze_*.py` | log reader and analysis; `analyze_ramp_clusters.py` compares the height over the ramp of all arrested landings |
 
 One `dcs.log` holds every mission of a DCS process: cut the run out by its `loadMission` lines first.
 
@@ -31,6 +31,15 @@ One `dcs.log` holds every mission of a DCS process: cut the run out by its `load
 | 19 | type K, no speed brake: 14.0 t cycle, 15.8 t launch | launches good. **14.0 t did not trap:** pattern too wide, second attempt went below sea level; the log ends before any crash event |
 | 20 | type M (R7, speed brake) on the deck, 12.5 t | trapped on the first pass, wire 2, pitch up to 10.9 degrees at touchdown |
 | 21 | type M on the deck, 14.0 t | trapped on the first pass, wire 1; game grade C: fast, low at the ramp |
+| 22 | type M on the deck, 14.0 t, second time | trapped, wire 1, low at the ramp; flew a 360 first |
+| 23 | type M on the deck, 13.0 t | trapped, wire 1, low at the ramp; flew a 360 first |
+| 24 | type KJ (R6 model, speed brake) on the deck, 12.5 t | trapped on the first pass, wire 4, high over the ramp |
+| 25 | type KJ on the deck, 14.0 t | trapped on the first pass, wire 4, high over the ramp |
+| 26 | type K, no speed brake, 14.0 t | trapped after a 360, wire 1. The failure of run 19 did not repeat |
+| 27 | type M on the runway; M and S-3B tankers with AI receivers | landed; contact held 163 s (S-3B 148 s); the brake stays in while refueling |
+| 28 | type M on the deck, 12.5 t, second time | trapped on the first pass, wire 2 |
+
+With the speed brake that is 8 landings in 8 carrier patterns (runs 17, 20 to 25, 28); without it 5 in 7 (runs 12, 13, 15, 18, 19, 26).
 
 Runs 5, 7 and 8 were flown earlier by the hose project; their tables are in `../flight/`. Raw logs are not included.
 

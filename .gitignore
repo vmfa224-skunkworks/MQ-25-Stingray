@@ -16,8 +16,10 @@ __pycache__/
 *.ttf
 *.otf
 !docs/img/*.png
+!docs/img/*.jpg
 !model/decals/navy.png
 !model/decals/navy_tps/us_insignia_outline_*.png
+!model/decals/navy_tps/aar_buffet_girl_owner*.png
 model/out/
 model/decals/fonts/
 model/remodel/out_*/

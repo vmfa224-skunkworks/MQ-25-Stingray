@@ -20,7 +20,7 @@ so paint built from this tree has different lettering.
 
 | File | Origin |
 |---|---|
-| `model/decals/navy_tps/aar_buffet_girl_owner.png`, `..._flip.png` | tail art, the owner's own work. It is in the released package's paint; the source pictures are NOT in this tree yet (the owner has not said whether they go under this license). The livery stage needs both files: supply your own pictures under those names, or remove the two entries from `model/remodel/decals_mq25_r.json` |
+| `model/decals/navy_tps/aar_buffet_girl_owner.png`, `..._flip.png` | tail art, the owner's own work, made with an AI image generator (the first file keeps its content credential, which says so), published here by him under GPL-3.0 (2026-12-23). How far copyright, and with it this license, covers a generated picture is an open legal question; treat it as free to use with the rest of this repository |
 | `model/decals/navy.png` | made in this project |
 | `model/decals/navy_tps/us_insignia_outline_*.png` | drawn by `make_insignia.py` from `model/decals/ref/roundel_usaf_commons.svg` |
 | `model/decals/ref/roundel_usaf_commons.svg` | "Roundel of the USAF.svg", from Wikimedia Commons, recorded in this project as a work of the U.S. Government in the public domain. Not ours, and not claimed under the GPL |
