@@ -51,7 +51,7 @@ local function drone(d)
 			username = d.name; index = WSTYPE_PLACEHOLDER; classname = "lLandPlane";
 			positioning = "BYNORMAL"; drawonmap = true;
 		}},
-		mapclasskey       = "P0091000023",
+		mapclasskey       = "P0091000064",   -- tanker map symbol
 		attribute         = {wsType_Air, wsType_Airplane, wsType_Fighter, WSTYPE_PLACEHOLDER, "UAVs"},
 		country_of_origin = "IRN",
 

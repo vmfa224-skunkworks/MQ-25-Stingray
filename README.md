@@ -27,10 +27,11 @@ The refueling images were captured in DCS World. The bottom row shows Blender re
 - Three liveries: low-visibility Navy, plain gray, and gray with orange flight-test markings
 - A [paint kit](https://github.com/vmfa224-skunkworks/MQ-25-Stingray/releases/download/v1.0.2/V224_MQ-25_paintkit_v1.0.2.zip) with layered PSD files for making your own
 - A static object with folded wings for flight decks and ramps
+- Two refueling missions for the F/A-18C on the Caucasus map, day and golden hour
 
 ## Installation
 
-1. Download the [latest release](https://github.com/vmfa224-skunkworks/MQ-25-Stingray/releases/latest) (currently 1.0.2).
+1. Download the [latest release](https://github.com/vmfa224-skunkworks/MQ-25-Stingray/releases/latest) (currently 1.0.3).
 2. Close DCS.
 3. If an earlier TEST package of this mod is installed, uninstall it in Open Mod Manager.
 4. Install the package by one of these methods:
@@ -42,7 +43,7 @@ In multiplayer, the server and all clients must run the same version.
 
 ## Mission design
 
-The aircraft is available in the Mission Editor under USA (type name `V224_MQ25`) and is configured like any other probe-and-drogue tanker. The folded-wing static object is located under Static > Structures.
+The aircraft is available in the Mission Editor under USA (type name `V224_MQ25`) and is configured like any other probe-and-drogue tanker. Since 1.0.3 it appears there with the tanker symbol. The folded-wing static object is located under Static > Structures.
 
 **Carrier recovery**
 
@@ -68,7 +69,7 @@ Players have flown with the aircraft by day and at night. Refueling by human pil
 
 ## Work in progress
 
-- The hose animation is a work in progress and is not included in the current release (1.0.2), where the hose stays straight. It is a visual effect only, not hose physics.
+- The hose animation is a work in progress and is not included in the current release (1.0.3), where the hose stays straight. It is a visual effect only, not hose physics.
 
 ## Known issues
 
