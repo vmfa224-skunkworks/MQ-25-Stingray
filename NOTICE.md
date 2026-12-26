@@ -21,6 +21,7 @@ The released mod has the USN Stencil lettering baked into its textures, so liver
 |---|---|
 | `model/decals/navy_tps/aar_buffet_girl_owner.png`, `..._flip.png` | tail art, the owner's own work, made with an AI image generator (the first file keeps its content credential, which says so), published here by him under GPL-3.0 (2026-12-23). How far copyright, and with it this license, covers a generated picture is an open legal question; treat it as free to use with the rest of this repository |
 | `model/decals/navy.png` | Made for this project |
+| `docs/video/mq25-stingray.mp4` | Recorded in DCS World and edited for this project. Its music is "Song Of The Forge" by Scott Buckley (scottbuckley.com.au), released under CC BY 4.0, shortened and faded; the GPL does not apply to the music |
 | `model/decals/navy_tps/us_insignia_outline_*.png` | Drawn by `make_insignia.py` from `model/decals/ref/roundel_usaf_commons.svg` |
 | `model/decals/ref/roundel_usaf_commons.svg` | "Roundel of the USAF.svg", from Wikimedia Commons, which we have recorded as a public-domain U.S. Government work. It isn't ours, and we don't claim it under the GPL |
 
