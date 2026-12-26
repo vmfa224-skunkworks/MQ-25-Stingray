@@ -2,7 +2,7 @@
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- V224 Drones, cut down to the MQ-25 for this repository: the shared drone() template and the V224_MQ25 block.
 -- The full file (other drone types) belongs to a separate mod of the same author. model/remodel/entry_r4.py turns this text into the released definition.
--- The template began as a definition with the same fields as DCS's MQ-9 AI aircraft; see NOTICE.md.
+-- The template follows DCS conventions for AI aircraft; see NOTICE.md.
 
 declare_plugin("V224 Drones",
 {

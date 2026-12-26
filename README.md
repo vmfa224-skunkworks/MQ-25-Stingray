@@ -78,7 +78,9 @@ Players have flown with the aircraft by day and at night. Refueling by human pil
 
 This section is for contributors. None of it is required to use the mod.
 
-The scripts in this repository produce the painted airframe and the aircraft's Lua definition. They do not produce the complete mod: the hose and drogue stage belongs to a separate project that has not been released, and the lighting stage depends on it. The tool used to read exported EDM files for verification (`edmread.py`) is also not yet public.
+The finished Blender files, textures and EDM models are in the [source pack](https://github.com/vmfa224-skunkworks/MQ-25-Stingray/releases/download/v1.0.2/V224_MQ-25_source_v1.0.2.zip). The scripts below rebuild the model from scratch.
+
+The scripts in this repository produce the painted model with hose, drogue and lights geometry, the folded static object and the aircraft's Lua definition. Writing the `.edm` files and the light sprites needs a Windows PC with the Eagle Dynamics exporter.
 
 ### The airframe
 
@@ -97,15 +99,20 @@ python3 make_intake_ramp.py decals/navy_tps/mq25_intake_ramp.png
 python3 remodel/make_hook_stencil.py && cp remodel/mq25_hook_stencil_dark.png decals/
 ```
 
-Then build, unwrap, paint and render the model. Set `OUT` to an empty folder:
+Then build, unwrap, paint, add the hose and lights, and render the model. Set `OUT` to an empty folder, given as an absolute path. `--size 2048` is a quicker trial; the release was painted at 4096:
 
 ```sh
 cd model/remodel
 export MQ25_ROUND=R8      # the released version; without it, the build uses the earlier wing with fixed surfaces
-blender -b --python-exit-code 1 -P build_mq25_r.py -- --out OUT
+cp old/mq25_drogue.png OUT/
+blender -b --python-exit-code 1 -P build_mq25_r.py -- --out OUT --baked-hose
 blender -b OUT/mq25.blend --python-exit-code 1 -P uv_r.py -- --out OUT --size 2048
 blender -b OUT/mq25.blend --python-exit-code 1 -P livery_r.py -- --out OUT --size 2048 --art ../decals
 blender -b OUT/mq25.blend --python-exit-code 1 -P detail_r.py -- --out OUT --size 2048
+blender -b OUT/mq25.blend --python-exit-code 1 -P ../add_drogue.py -- --out OUT --drogue-png OUT/mq25_drogue.png --chain --segments 24 --bake ../hose_bake.json
+blender -b OUT/mq25.blend --python-exit-code 1 -P lights_r.py -- --out OUT
+blender -b OUT/mq25.blend --python-exit-code 1 -P fold_parent_r.py -- --out OUT
+blender -b OUT/mq25.blend --python-exit-code 1 -P static_r.py -- --out OUT
 blender -b OUT/mq25.blend -P render_r.py -- --out OUT/renders --png OUT/mq25_navy_tps.png --views front34,side_left,underside
 ```
 
@@ -115,16 +122,18 @@ The Lua definition is generated separately:
 python3 model/remodel/entry_r4.py --test-type NAME --shape SHAPE --shells --round R8 --out entry.lua
 ```
 
+The result is `mq25.blend` and `mq25_folded.blend`. It lacks only the light sprites (`add_fake_lights.py`), which use material nodes of the Eagle Dynamics exporter. A rebuild has the same geometry as the release but not the same UV layout, so the released textures do not fit it; use the textures your build paints.
+
 ### The full export
 
-The complete build runs from a Linux machine that controls a Windows PC over SSH. The PC requires Blender 4.5, the Eagle Dynamics EDM exporter add-on and `texconv`. The build also requires the unreleased hose files (`add_drogue.py`, `edm_restore_keys38.py`, `check_chain38.py` and `hose_bake.json`), and `EDMREAD_DIR` set to the folder that holds `edmread.py`. From `model/remodel`:
+The complete build runs from a Linux machine that controls a Windows PC over SSH. The PC requires Blender 4.5, the Eagle Dynamics EDM exporter add-on and `texconv`. Run the airframe commands above once first (they write pictures that are copied to the PC). Then, from `model/remodel`:
 
-1. `BUILD_HOST=user@windows-pc HOSE_BAKE=/path/hose_bake.json ./pc_push_r8.sh` copies the build files to the PC.
-2. `../pc_ps.sh - < pc_build_mq25_r8.ps1` builds, paints and exports the model. Set the Blender and `texconv` paths at the top of the file first.
-3. `./post_r8.sh SCRATCH` retrieves the result, restores animation keys that the exporter removes, runs the checks and renders the model. Some checks compare against earlier builds that are not in the repository and will fail.
+1. `BUILD_HOST=user@windows-pc ./pc_push_r8.sh` copies the build files to the PC.
+2. `BUILD_HOST=user@windows-pc ../pc_ps.sh - < pc_build_mq25_r8.ps1` builds, paints and exports the model. Set the Blender and `texconv` paths at the top of the file first.
+3. `BUILD_HOST=user@windows-pc ./post_r8.sh` retrieves the result and checks it.
 4. `python3 build_mq25_r_ozp.py R8 --src out_r8` creates the package.
 
-`EXPORT-NOTES.md` documents the exporter's known behavior.
+Some check scripts need internal tools that are not included.
 
 ### Repository layout
 

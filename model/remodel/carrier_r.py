@@ -80,11 +80,11 @@ class Poser:
         bpy.context.scene.frame_set(bpy.context.scene.frame_current); bpy.context.view_layer.update()
 
 
-# ------------------------------------------------------------------ the keys of every action, for edm_check_keys.py / edm_restore_keys.py
+# ------------------------------------------------------------------ the keys of every action
 def key_table(only=None):
     """one entry per moving object: EDM node name, argument, 'rot' (deg about a local axis) or 'pos' (m along it), keys [(argument value, number)].
     A node's own axes are the same in Blender and in the EDM (the exporter puts the axis change into the base matrix). Visibility is left out: no keys to thin.
-    only = EDM node names: the hose rig, added after the build, has its own table and repair (../edm_restore_keys38.py)."""
+    only = EDM node names: the hose rig, added after the build, has its own table."""
     T = []
     for o in sorted(bpy.data.objects, key=lambda o: o.name):
         ad = o.animation_data

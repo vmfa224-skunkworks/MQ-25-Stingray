@@ -7,7 +7,7 @@ DIR/contract_amend.json (for check_contract.py --amend; --baked-hose: the 0.38 a
 SAVED STATE: frame 200 = gear DOWN, wings SPREAD at every frame: the fold actions (argument 8) are taken OFF here and put on by
 fold_parent_r.py, the stage before finish_r.py. So every stage between may pose the aircraft at frame 200. R4: the carrier actions (struts, steering, wheels,
 launch bar, hook) likewise: OFF here = parked legs, bar up, hook stowed at every frame (carrier_r.py). DIR/anim_keys.json = the keys of EVERY action, taken
-here with all of them on, for edm_check_keys.py / edm_restore_keys.py.
+here with all of them on.
 --force: save even when check_scene fails. Missing part modules are skipped with a loud warning. Chain: NOTES-assembly.md."""
 import sys, os, json, math, traceback
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

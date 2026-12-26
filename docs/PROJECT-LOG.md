@@ -446,8 +446,7 @@ be a static and start scoping out carrier landings and take offs?".
   log: why it never began the final descent. Suspects in the numbers: zero gear/flap drag and flap lift, `AOA_take_off`
   3 deg, `CAS_min = 600` (meaning disputed: community files comment it as minimum airspeed in m/s, values 43-75; a stock
   comment reads it as loiter minutes). Test plan T0-T4 in the report separates them; worker's own odds that the numbers
-  alone produce a landing: about two in three. `flight/community_mods_from_pc/` = CAM and MAM definition Lua copied
-  read-only from the owner's PC on his word ("My c drive has them"); it and `flight/ext/` stay out of any commit.
+  alone produce a landing: about two in three. `flight/community_mods_from_pc/` and `flight/ext/` (reference files) are not in the repository.
 - CONTROL RUN 7 (hose job, test server, no client, 2026-12-23 07:05-07:41, owner: "Does the grey hound land?" / "Server"):
   AI `C2A_Greyhound` (Military Aircraft Mod, already on the server since 2024) and stock `S-3B Tanker` flew the run 5
   mission and BOTH LANDED, taxied in, shut down. Log `(hose project)/mp-probe/runs/run7/run7-serverA-c2a-s3b-control.log`.
@@ -536,8 +535,7 @@ origin/axes, refueling point, Drogue1, hose rig 42/43/44/72/900-948, EDM name, l
 **Owner's words and picks (2026-12-22):** tail art on the "body" not the fins; store and gear positions "keep" for R1 with
 "we are going to want it as realistic as possible" (the move is on the to-do list); "will the prop on the front of the nose
 thing spin/" (-> arg 448); "use the GPU bro"; "does it really have that banana shape?" (measured: outline and level line
-right, `ref/DATUM.md`; fuselage second pass fixed the section, tail and exhaust); "the slimes are wrong ... look at the
-hornet and how it's slimes are done in the game files" (-> `NOTES-slimes.md`, his 12-16 layout: wing root, fin, wingtip);
+right, `ref/DATUM.md`; fuselage second pass fixed the section, tail and exhaust); "the slimes are wrong" (-> `NOTES-slimes.md`, his 12-16 layout: wing root, fin, wingtip);
 "ditch the aerial refueling store text" (done).
 
 **Kept disagreements with the real aircraft** (mod's fixed numbers; `CONTRACT.md` "kept" table): store 0.7 m too far

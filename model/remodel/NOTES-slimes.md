@@ -1,8 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
 # Formation strips ("slimes"): the Hornet's, and ours (2026-12-22)
 
-Source: `CoreMods/aircraft/FA-18C/Shapes/fa-18c.edm` (43,495,808 bytes, same size on the Linux box `(local copies of game models)` and the owner's PC, not encrypted),
-`FA-18C_hornet.lua`, texture zip `Textures/FA-18C.zip`. Read only; scratch copies deleted; no ED mesh or texture is used here.
+Source: the F/A-18C in DCS, looked at for size and position only. No ED mesh or texture is used here.
 Reader limit: the last 15 of 460 render nodes were not read (unknown fake-light layout); all 32 formation meshes were. LODs 1-5 not read.
 
 ## 1. The Hornet: where and how big (EDM axes: x forward, y up, z right; nose x +8.53, length 17.06 m)

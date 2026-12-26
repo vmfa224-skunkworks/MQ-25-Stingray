@@ -5,7 +5,7 @@
 python3 build_mq25_r_ozp.py R4 --src DIR [--edm PATH] [--variant NAME] [--thumb PNG] [--entry auto|r3|r4] [--entry-only FILE]
 python3 build_mq25_r_ozp.py v0.33 --release --src DIR --thumb PNG      the member package V224_MQ-25_Stingray_TEST_v0.33: only on the owner's word (NOTES-package.md)
 The entry.lua text comes from entry_r4.py."""
-import argparse, difflib, hashlib, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse, difflib, hashlib, re, shutil, subprocess, sys, tempfile, zipfile, struct
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -46,7 +46,12 @@ def model_names(path):
     """(connector names, collision shell names) of an EDM"""
     for p in (ROOT / 'model', Path(__import__('os').environ.get('EDMREAD_DIR', '.'))):
         if str(p) not in sys.path: sys.path.append(str(p))
-    import edmtol
+    try:
+        import edmtol
+    except ImportError:                              # no EDM reader: look for the names as the file stores them (length + text)
+        print('no edmread.py: connector and shell names found by searching the EDM')
+        d = Path(path).read_bytes(); has = lambda n: struct.pack('<I', len(n)) + n.encode() in d
+        return [n for n in ('hook_point', 'hook_joint', 'launch_bar_point', 'holdback_bar_point') if has(n)], [n for n in entry_r4.SHELL_CELLS if has(n)]
     e = edmtol.parse(str(path)); return [c.name for c in e.groups.get('CONNECTORS', [])], [m.name for m in e.groups.get('SHELL_NODES', [])]
 
 

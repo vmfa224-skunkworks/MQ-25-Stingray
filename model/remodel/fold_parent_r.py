@@ -61,6 +61,10 @@ def main():
     A = sys.argv[sys.argv.index('--')+1:]; out = os.path.abspath(A[A.index('--out')+1]); sc = bpy.context.scene
     PW.fold_actions(False); old = places(); fl = [n for n in LP.RIDERS if n.startswith('mq25_fl_')]
     want = {**{n: s for n, s in LP.RIDERS.items() if not n.startswith(('nav', 'slime'))}, **{f'mq25_lights_{n}_on': s for n, s in LP.RIDERS.items() if n.startswith(('nav', 'slime'))}}
+    if not hasattr(bpy.types.Object, 'EDMProps') and not any(n in bpy.data.objects for n in fl):   # no ED add-on: no fake lights to hang
+        print('FOLD note: no light sprites (add_fake_lights.py needs the Eagle Dynamics add-on): folding without them')
+        for n in fl: want.pop(n)
+        fl = []
     miss = [n for n in want if n not in bpy.data.objects]
     if miss: die(f'missing {miss}: run lights_r.py and add_fake_lights.py first')
     for n in fl:

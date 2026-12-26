@@ -30,12 +30,12 @@ If a client does not see 41 move, flight shows still blades behind a faint disc.
 
 | Model | Turbine node | Argument, keys | Who drives it | Other pod args |
 |---|---|---|---|---|
-| Heatblur A-6E / KA-6D, `(local copies of game models)/a6e/HB_A-6E.edm` (D-704) | `D_704_Rat_Spinner ` | **706**, 5 keys 0..1 = 360 deg | unknown (no Lua reference; not in the A-6E `net_animation`, `ground/ed/a6e.lua:540`) | 42/43/44 hose, 700, 750 vis, 701/702 drogue |
-| KC-135MPRS (ships in the AV8BNA folder), `(local copies of game models)/kc135/kc-135MPRS_lod00.edm` | `wing_pod_propL`, `wing_pod_propR` | **448**, 5 keys 0..1 = 360 deg | unknown (no Lua reference found; AI-only type, so engine-driven or never driven) | 42/43/44, 47/48, 71, 81, 215, 225 |
-| KC-130, `(local copies of game models)/kc130/kc-130_lod0.edm` | none found by name | 407-410 are large rotations (not identified as pods) | - | - |
-| IL-78M (copied from the PC) | no pod turbine found by name | 407-410 = `VANE-PLAIN-*-ENG*` engine fans | - | 42-48 hoses |
-| KC-10 (community), `(local copies of game models)/mam_kc10/` | none | 324/325 fan visibility | - | 42/43/44 |
-| ED S-3B Tanker (shape `KS-3A`, `CoreMods/tech/HeavyMetalCore/Database/Aircraft/S-3B.lua:721`) | **not inspected** | - | - | model is inside `Shapes/Aircraft.edce` (encrypted; not touched) |
+| Heatblur A-6E / KA-6D, `HB_A-6E.edm` (D-704) | `D_704_Rat_Spinner ` | **706**, 5 keys 0..1 = 360 deg | unknown (no Lua reference; not in the A-6E `net_animation`, `ground/ed/a6e.lua:540`) | 42/43/44 hose, 700, 750 vis, 701/702 drogue |
+| KC-135MPRS (ships in the AV8BNA folder), `kc-135MPRS_lod00.edm` | `wing_pod_propL`, `wing_pod_propR` | **448**, 5 keys 0..1 = 360 deg | unknown (no Lua reference found; AI-only type, so engine-driven or never driven) | 42/43/44, 47/48, 71, 81, 215, 225 |
+| KC-130, `kc-130_lod0.edm` | none found by name | 407-410 are large rotations (not identified as pods) | - | - |
+| IL-78M | no pod turbine found by name | 407-410 = `VANE-PLAIN-*-ENG*` engine fans | - | 42-48 hoses |
+| KC-10 (community) | none | 324/325 fan visibility | - | 42/43/44 |
+| ED S-3B Tanker (shape `KS-3A`, `CoreMods/tech/HeavyMetalCore/Database/Aircraft/S-3B.lua:721`) | **not inspected** | - | - | - |
 
 A web search summary quotes a DCS forum user saying the S-3 pod turbine is static in game. The page returned HTTP 403, so this is **unverified**.
 Lua search for 448 / 706 (PC `CoreMods\aircraft`, `CoreMods\tech`, `Scripts\Database`, `Select-String`): no hit that refers to a draw argument for a pod.

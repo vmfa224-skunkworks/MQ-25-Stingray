@@ -14,7 +14,11 @@ from materials.material_fake_spot import SpotFakeLightsMaterial
 import math
 from edm_materials import strap_shader_group
 U = {'red': 0, 'green': 1, 'white': 2, 'amber': 3}
-img = bpy.data.images.load(TEX); img.name = TEX.replace('\\', '/').rsplit('/', 1)[-1].rsplit('.', 1)[0]
+STEM = TEX.replace('\\', '/').rsplit('/', 1)[-1].rsplit('.', 1)[0]
+# the published source .blend has placeholder materials and the image already: drop them, or the new ones get a '.001' name
+for m in [m for m in bpy.data.materials if m.name.startswith('v224_fake')]: bpy.data.materials.remove(m)
+if STEM in bpy.data.images: bpy.data.images.remove(bpy.data.images[STEM])
+img = bpy.data.images.load(TEX); img.name = STEM
 mats = {}
 # 0.34 (owner 12-19 "the lights are still too bright for far away"): the minimum on-screen size was the culprit - a 0.55-1.26 m
 # sprite is only 1-2 px at 1 km, so from ~100 m out every light was drawn at its 11 / 20 px floor (0.16: 30 px) out to 20 km.
@@ -42,7 +46,9 @@ def material(lum, spot=None, minpx=None, maxdist=None):
     if spot: g.inputs['Inner Angle'].default_value = spot[0]; g.inputs['Outer Angle'].default_value = spot[1]
     nt.links.new(g.outputs[0], next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL').inputs['Surface'])
     mats[key] = m; return m
-for L in LIGHTS:
+for L in LIGHTS:   # run again on a .blend that already has the lights (the published source files): replace them
+    for n in ('Light_Dir_' + L['name'], L['name']):
+        if n in bpy.data.objects: bpy.data.objects.remove(bpy.data.objects[n], do_unlink=True)
     me = bpy.data.meshes.new(L['name']); bm = bmesh.new(); bm.verts.new(Vector(L['pos'])); bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new(L['name'], me); bpy.context.scene.collection.objects.link(ob)
     spot = tuple(L['cone']) if 'yaw' in L else None

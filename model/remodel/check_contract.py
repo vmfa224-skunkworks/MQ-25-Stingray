@@ -227,7 +227,7 @@ def nearest(A, B, window=0.02):
 
 def check_spin(m, a, spec):
     """A6 (448, one turn) and A10 (41, 12 turns): argument a turns exactly one node, about one axis, steadily, spec['deg'] degrees in total over 0..1.
-    A key list thinned by the exporter fails: a step of 180 deg has no direction, a larger one runs backward (edm_restore_turbine_keys.py repairs it)"""; am = spec.get('amendment', 'A6')
+    A key list thinned by the exporter fails: a step of 180 deg has no direction, a larger one runs backward"""; am = spec.get('amendment', 'A6')
     A = m.args.get(a, []); names = [n.name for n, _, _ in A]
     if len(A) != 1 or A[0][1] != 'rotData' or names[0] != spec['node']: return False, f'arg {a} ({am}): want one rotation on {spec["node"]}, got {[(n.name, k) for n, k, _ in A]}'
     keys = A[0][2]; f = [k[0] for k in keys]; q = lambda x: np.array(edmread.interp(keys, x, edmread.qslerp), float)[:4]

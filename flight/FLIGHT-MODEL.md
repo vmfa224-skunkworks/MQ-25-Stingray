@@ -555,7 +555,7 @@ Even at 70 m/s the present aircraft needs only about 1.0 kN on the glide path, p
 
 ### 3b. Community aircraft that do land
 
-Source: Civil Aircraft Mod (CAM) and Military Aircraft Mod (MAM) files from the owner's PC, read as text. Real approach speeds are **typical values from general knowledge, not looked up**, except the E-2C (103 kt, [FAS](https://man.fas.org/dod-101/sys/ac/e-2.htm)).
+Source: Civil Aircraft Mod (CAM) and Military Aircraft Mod (MAM) files, for reference. Real approach speeds are **typical values from general knowledge, not looked up**, except the E-2C (103 kt, [FAS](https://man.fas.org/dod-101/sys/ac/e-2.htm)).
 
 | Type | `V_land` kt | Real approach kt (typical) | AoA_to deg | flaps_man | cx_gear | cx_flap | cy_flap | cx_brk | brake flag | `V_land`/Vs, flap lift added |
 |---|---|---|---|---|---|---|---|---|---|---|

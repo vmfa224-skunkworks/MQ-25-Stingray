@@ -25,7 +25,7 @@ Node order (all `mq25_` empties; every one moves about / along its local Y; `<na
   gear argument 1 .. 0.40. Folded wheels lie exactly where they did in R3. Whether the real MQ-25 shrinks its struts is not known.
 - Static / folded-aircraft exports must pose 1 / 4 / 6 at `layout.GEAR_PARKED`, not 0.
 
-Conventions read from model keys on the Linux box (`(local copies of game models)`, `c2a_model`): +2 = nose wheel LEFT in all nine models that key it (F/A-18C, F/A-18A, F-14, A-6E, MQ-9, KC-135, KC-130, C-2A, KC-10);
+Conventions seen on DCS aircraft: +2 = nose wheel LEFT in all nine models that key it (F/A-18C, F/A-18A, F-14, A-6E, MQ-9, KC-135, KC-130, C-2A, KC-10);
 101-103 rising = rolling forward in every model that keys them; 102 = right, 103 = left in ED's F/A-18C and MQ-9, the other way round in A-6E, C-2A, KC-10 (third party). Not seen in the game on our type.
 
 Strokes: flight photo dvids_9641126 gives collar-to-axle about 0.53 m (nose) and 0.71 m (main); ours parked 0.33 and 0.45, so `normal` 0.20 / 0.24. Above parked only 0.10 / 0.12 is left before the

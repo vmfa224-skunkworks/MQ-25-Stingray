@@ -3,7 +3,10 @@
 """Tolerant edmread wrapper: resyncs after Fake*LightsNode (edmread's FakeSpot layout is wrong for our exporter)."""
 import sys, struct
 sys.path.insert(0, __import__('os').environ.get('EDMREAD_DIR', '.'))
-import edmread
+try:
+    import edmread
+except ImportError:
+    raise ImportError('edmread.py (our EDM reader) is not part of this repository; see NOTICE.md. Set EDMREAD_DIR if you have it.')
 orig = edmread.read_render
 def rr(r, t):
     if t not in ('model::FakeSpotLightsNode', 'model::FakeOmniLightsNode'):

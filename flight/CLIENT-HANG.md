@@ -47,7 +47,7 @@ Corrections to what we believed:
 
 ## 2. Field comparison (structural differences only)
 
-Compared with 13 stock types (data mine), 8 aircraft of the Military Aircraft Mod, and spot checks in the Civil Aircraft Mod.
+Compared with 13 stock types, 8 aircraft of the Military Aircraft Mod, and spot checks in the Civil Aircraft Mod.
 
 | Field | Ours | Working aircraft | What a client could do with it [I] | Weight |
 |---|---|---|---|---|

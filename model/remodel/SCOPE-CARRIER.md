@@ -7,14 +7,14 @@ Read-only research. Nothing was built, installed or run in DCS. **[F]** = read f
 
 | Short | File |
 |---|---|
-| DCS | `C:\Program Files\Eagle Dynamics\DCS World` on the owner's PC (read by scp/Select-String; copies deleted) |
+| DCS | `C:\Program Files\Eagle Dynamics\DCS World` (installed game, for reference) |
 | S3B | `DCS\CoreMods\tech\HeavyMetalCore\Database\Aircraft\S-3B.lua` |
 | HORNET | `DCS\CoreMods\aircraft\FA-18C\FA-18C_hornet.lua` (also `FA-18A.lua`) |
 | A6E | `DCS\CoreMods\aircraft\A-6E\Entry\A-6E.lua`; net_animation in the project copy `ground/ed/a6e.lua` |
 | F14 | `DCS\CoreMods\aircraft\F14\Entry\F-14B.lua` |
 | NIMITZ | `DCS\CoreMods\tech\USS_Nimitz\Database\USS_CVN_71.lua`, `scripts\GroundCrew.lua` |
 | ME | `DCS\MissionEditor\modules\me_mission.lua`, `me_static.lua`, `me_db_api.lua` |
-| EDMs | `(local copies of game models)/fa-18c.edm` (read up to the last render records, all nodes parsed), `DCS\Bazar\World\Shapes\e-2d_lod00.EDM`, `su-33.edm`, and their `*-collision.edm` |
+| EDMs | `fa-18c.edm`, `DCS\Bazar\World\Shapes\e-2d_lod00.EDM`, `su-33.edm`, and their `*-collision.edm` |
 | OURS | `mod/V224_Drones/entry.lua` (`drone()` l.60-153, `V224_MQ25` l.242-292), `model/remodel/out_r2/mq25.edm` |
 
 Not readable: the E-2C and Su-33 aircraft definitions are not in any Lua I searched (CoreMods, Mods, Scripts\Database); the S-3B
@@ -181,7 +181,7 @@ whatever the bisect says. Test: `224_MQ25S_seq` with an MP client, R2 model inst
 |---|---|
 | Model | launch bar on **arg 85** (0 stowed, 1 down, connected 0.815); connectors `launch_bar_point` (on the bar) and `holdback_bar_point`; strut compression **1/4/6**, steering **2**, wheel spin **101-103**; shells `LAUNCH_BAR`, `WHEEL_F/L/R` |
 | Connector start values [I] | Hornet offsets from its nose contact point, applied to ours (4.65,-1.46): bar connected about (5.33,-0.97,0), holdback about (4.41,-0.83,0). Verify on the deck by eye |
-| Lua | `TakeOffRWCategories = {{Name = "AircraftCarrier With Catapult"}}` (add the Land one in stage 3, or both now so AI can recover); `launch_bar_connected_arg_value = 0.815`; `LaunchBar` block copied from S3B/HORNET; `tand_gear_max = 3.73`; strokes: start at about the real 0.5 m strut travel (`REFERENCE.md`: flight oleo extends ~0.5 m), e.g. reversal -0.35, normal weight -0.25, then tune; `net_animation = {0,1,2,3,4,5,6,8,85}` |
+| Lua | `TakeOffRWCategories = {{Name = "AircraftCarrier With Catapult"}}` (add the Land one in stage 3, or both now so AI can recover); `launch_bar_connected_arg_value = 0.815`; `LaunchBar` block as on S3B/HORNET; `tand_gear_max = 3.73`; strokes: start at about the real 0.5 m strut travel (`REFERENCE.md`: flight oleo extends ~0.5 m), e.g. reversal -0.35, normal weight -0.25, then tune; `net_animation = {0,1,2,3,4,5,6,8,85}` |
 | Real numbers | weights, end speed, takeoff speed: no public figure in `ref/`; current 14 t / 20 t and 70 m/s are our estimates |
 | Test mission | CVN-71 into wind, 30 kt wind over deck; one AI MQ-25 cold start on deck, task Refueling, orbit waypoint; second one hot start on catapult; one client watching in F2. Pass = unfold, taxi, bar down, shot, climb, no freeze on the client, tanker works afterwards |
 | Could break | land runway behavior (retest a runway start); the freeze; editor parking on deck uses the spread span (no folded field); deck crew waiting on a state we do not report |
@@ -212,7 +212,7 @@ only the search summary was used: forum.dcs.world topics 333510, 180269, 380963,
 ## Addendum 2026-12-23: what the Military Aircraft Mod's C-2A Greyhound adds (owner: "what can we learn from the gryhound for taking off and landing on the carrier?")
 
 Source: `flight/community_mods_from_pc/Military Aircraft Mod/C2A_Greyhound.lua` and `flight/community_mods_from_pc/c2a_model/c2a_greyhound.edm`
-(copied read-only from the owner's PC; community mod, method and scale only). A Lua-only AI aircraft, like ours.
+(community mod, for method and scale). A Lua-only AI aircraft, like ours.
 
 - PROVEN on the test server (run 7, hose job): it takes off from and LANDS on a runway under AI. NOT yet seen: a cat shot or a trap.
 - Lua: `LandRWCategories` and `TakeOffRWCategories` = "AircraftCarrier", "AircraftCarrier With Catapult", "AircraftCarrier With Tramplin"

@@ -4,7 +4,7 @@
 parent (transform) nodes, highest index. One render node = one draw call at least. Exit 1 when an index is out of range."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); sys.path.insert(0, __import__('os').environ.get('EDMREAD_DIR', '.'))
-import numpy as np, edmread, edmtol
+import numpy as np, edmtol, edmread
 last = []; _r = edmread.read_idx
 def read_idx(r): last.append(r.d[r.o]); return _r(r)
 edmread.read_idx = read_idx; _rr = edmtol.orig

@@ -5,7 +5,7 @@
 # The hose stage is the hose job's: ../add_drogue.py and hose_bake.json are taken fresh from there; their md5 goes into
 # scripts\push.txt, which the build writes into pipe.log. post_r8.sh uses the bake file of the BUILD (fetched back), not the live one.
 set -e -o pipefail
-R=$(cd "$(dirname "$0")" && pwd); M=$(dirname "$R"); BAKE=${HOSE_BAKE:?set HOSE_BAKE to the path of hose_bake.json}; W='E:\Blender\work\mq25\mq25_r8'; T=${BUILD_HOST:?set BUILD_HOST to user@host of the Windows build machine}:E:/Blender/work/mq25/mq25_r8
+R=$(cd "$(dirname "$0")" && pwd); M=$(dirname "$R"); BAKE=${HOSE_BAKE:-$M/hose_bake.json}; W='E:\Blender\work\mq25\mq25_r8'; T=${BUILD_HOST:?set BUILD_HOST to user@host of the Windows build machine}:E:/Blender/work/mq25/mq25_r8
 cd "$R"; X=$(mktemp -d); trap 'rm -rf "$X"' EXIT
 F="layout.py rlib.py test_rlib.py lightpos_r.py part_fuselage.py part_store.py part_gear.py part_hook.py carrier_r.py build_mq25_r.py uv_r.py livery_r.py detail_r.py surf_r.py decals_mq25_r.json lights_r.py lights_mq25_r.json fold_parent_r.py finish_r.py static_r.py render_r.py mq25_turbine_blur.png mq25_hook_stencil_dark.png $M/add_drogue.py $M/add_fake_lights.py $M/out/v224_fakelight.png $BAKE"
 cp $F $X/; cp part_wing_tail_cs.py $X/part_wing_tail.py; cp layout_cs.py part_tail_cs.py $X/      # R8 = moving wing surfaces and fins (no roll on the fins), not the round selector of that name here
