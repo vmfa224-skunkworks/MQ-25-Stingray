@@ -66,6 +66,10 @@ Results from a dedicated server with AI-controlled aircraft:
 
 Players have flown with the aircraft by day and at night. Refueling by human pilots and extended multiplayer sessions have received the least testing. Please report problems through the [issue tracker](https://github.com/vmfa224-skunkworks/MQ-25-Stingray/issues).
 
+## Work in progress
+
+- The hose animation is a work in progress and is not included in the current release (1.0.2), where the hose stays straight. It is a visual effect only, not hose physics.
+
 ## Known issues
 
 - Several arrested landings were low at the ramp and engaged the 1 wire.
