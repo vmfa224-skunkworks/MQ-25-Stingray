@@ -138,6 +138,11 @@ The complete build runs from a Linux machine that controls a Windows PC over SSH
 
 The notes are unedited working notes, written during development, mostly by AI assistants. They refer to scripts and builds that are not in this repository. In the notes, "the owner" is the project lead and an "argument" is a DCS draw argument.
 
+## More from VMFA-224 Skunkworks
+
+- [AEGIS IADS](https://skunkworks.v224.org/projects/aegis/): an integrated air defense network for DCS World missions, in a single script ([source](https://github.com/vmfa224-skunkworks/AEGIS))
+- [All projects and documentation](https://skunkworks.v224.org/)
+
 ## License and credits
 
 Copyright (C) 2026 VMFA-224 Skunkworks contributors. Licensed under the GNU General Public License, version 3 only (`GPL-3.0-only`), with no warranty; see [LICENSE](LICENSE). It applies to every file here, including those without a header, apart from the exceptions in [NOTICE.md](NOTICE.md).
