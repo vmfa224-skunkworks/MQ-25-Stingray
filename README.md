@@ -25,6 +25,7 @@ The refueling images were captured in DCS World. The bottom row shows Blender re
 - Animated flaps, ailerons, spoilers and all-moving tail fins; the spoilers also serve as the speed brake
 - Navigation, strobe and formation lighting
 - Three liveries: low-visibility Navy, plain gray, and gray with orange flight-test markings
+- A [paint kit](https://github.com/vmfa224-skunkworks/MQ-25-Stingray/releases/download/v1.0.2/V224_MQ-25_paintkit_v1.0.2.zip) with layered PSD files for making your own
 - A static object with folded wings for flight decks and ramps
 
 ## Installation
