@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- mqscan_chunk.lua v1.3 (2026-12-23, MQ-25 server-tests session; v1 = run 9, v1.1 = runs 10 and 11, v1.2 = runs 12 and 13, kept as mqscan_v1*_chunk.lua)
 --   v1.3 (remodel session 14:0x, control-surface scoping): the 1 Hz line also carries 11 12 (ailerons) 13 14 15 16 (elevators) 17 18 (rudders). - READ-ONLY flight logger for AI test aircraft on the

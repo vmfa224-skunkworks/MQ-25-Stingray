@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel, family wing_tail: both wings (root fairing, fold knuckle, flaps, ailerons) and both V-tail panels.
 blender -b -P part_wing_tail.py -- --out DIR [--with fuselage,gear,store]   -> DIR/wing_tail.blend + check_scene

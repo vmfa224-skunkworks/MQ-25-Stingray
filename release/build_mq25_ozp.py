@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Separate OMM pack for the MQ-25 Stingray TEST (owner 2026-12-16: "Make the mq25 a separate mod pack please").
 Own plugin (V224 MQ-25 TEST), own folder Mods/aircraft/V224_MQ25 — installs alongside V224_Drones (no shared types).

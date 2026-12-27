@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Where are the overlapping texels of uv_report.json?  blender -b F.blend -P find_uv_overlap.py      (same rule as surf_r.Raster: interiors of two triangles)
 Prints one line per overlapping texel: the two objects, triangle centers with the gear up (frame 100), UV; plus the paint value there."""

@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # Writes flight/hangfix/entry_G.lua: test type V224_MQ25G = V224_MQ25F with the lights left on (see ../CLIENT-HANG.md).
 # Applies nothing: output stays in flight/hangfix/.

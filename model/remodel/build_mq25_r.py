@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel, FIRST STAGE of the build chain (replaces ../build_mq25.py and ../add_gear.py).
 blender -b -P build_mq25_r.py -- --out DIR [--write-lights] [--force]        (no input file)

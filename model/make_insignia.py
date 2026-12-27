@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """US national star-and-bar insignia, low-visibility Navy versions, from the OFFICIAL geometry (Wikimedia Commons
 'Roundel of the USAF.svg', US Government work = public domain; copy in decals/ref/). Owner 2026-12-16: "find the real

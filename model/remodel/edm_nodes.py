@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Usage: python3 edm_nodes.py A.edm [B.edm ...] [-v: small Drogue nodes too]   Render nodes as stored in the file: material, vertices, triangles, stored index type (u8/u16/u32), number of
 parent (transform) nodes, highest index. One render node = one draw call at least. Exit 1 when an index is out of range."""

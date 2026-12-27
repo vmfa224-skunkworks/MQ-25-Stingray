@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Formation strips ("slimes"): the Hornet's, and ours (2026-12-22)
 
 Source: the F/A-18C in DCS, looked at for size and position only. No ED mesh or texture is used here.

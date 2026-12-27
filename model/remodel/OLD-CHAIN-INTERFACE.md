@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # What the later build stages need from the first stage (measured from the scripts and `old/mq25.blend` = 0.37)
 
 Chain (`model/pc_build_mq25_v37.ps1`): **build_mq25** (first stage, to be replaced) -> livery_bake -> detail_bake ->

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Deck run detail tables for the remodel session (generalized from analyze_run9_detail.py, which is kept as run 9 used it).
 usage: python3 analyze_deck_detail.py LOG

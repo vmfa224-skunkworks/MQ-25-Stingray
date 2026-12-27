@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Nose-up angle at which each part meets the ground, main tires on it.  python3 strike_r4.py F.edm|F.pkl [HIGHEST_PITCH_SEEN]
 The ground is the plane tangent to the main tires (radius from layout.py) at their real place for the strut value; hook stowed. The older hook notes turned the

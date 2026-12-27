@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Scratch runner for part_tail_cs.py: the stock first build stage with the all-moving fins patched in. Nothing of the chain is changed.
 blender -b -P build_tail_test.py -- --out DIR [--part MODULE] [--check] [build_mq25_r.py options]

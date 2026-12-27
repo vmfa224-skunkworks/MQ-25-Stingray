@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """strike_r4.py for a hook that stows in a bay (R5).  python3 strike_r5.py F.edm|F.pkl [HIGHEST_PITCH_SEEN]
 1. nose-up angle at which each part meets the ground, hook stowed, bay doors closed   2. open bay doors: height of their lowest edge over the ground

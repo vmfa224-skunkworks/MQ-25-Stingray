@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel, surface stage 3: panel lines, fasteners, light wear and ambient occlusion into the liveries; normal map; RoughMet.
 blender -b DIR/mq25.blend -P detail_r.py -- --out DIR [--size 4096] [--liveries a,b,c] [--gpu] [--ao-samples 96]

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Fixed-camera review renders of the MQ-25 (old model, remodel or single parts), back faces culled like DCS.
 blender -b FILE.blend -P render_r.py -- --out DIR [--tag r1] [--views all|name,name] [--png LIVERY.png]

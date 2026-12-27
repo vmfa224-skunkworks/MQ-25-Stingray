@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """python3 sheet.py OLD_DIR NEW_DIR OUT.png [--views a,b] [--tag-old T] [--tag-new T] [--width 900] [--labels "old 0.37,new R1"]
 Pairs old | new per view (files VIEW.png or TAG_VIEW.png), labeled. A missing picture gives an empty labeled cell."""

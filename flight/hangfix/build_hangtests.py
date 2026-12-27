@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """The single-player hang-test missions (2026-12-23). Run with python build_hangtests.py [NAME ...]   (default: C2_mq25g = C + hangtest_log.lua, a logger that writes dcs.log every second;
 A and B are on his PC, a rebuild changes their hash)

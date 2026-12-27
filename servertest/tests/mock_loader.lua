@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- off-line mock for serverB/zz_mq25servertest_loader.lua: an ours-mission that loads paused, a client leaving (pause again), and a foreign mission.
 local out = {}

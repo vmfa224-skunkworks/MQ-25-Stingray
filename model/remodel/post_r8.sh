@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # post_r8.sh : after pc_build_mq25_r8.ps1. Fetch the build and check the final blends and textures. Exit 1 when a check failed.
 #   out_r8/mq25.edm, mq25_folded.edm = as the exporter wrote them

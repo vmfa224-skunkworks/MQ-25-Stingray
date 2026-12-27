@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Hose-vs-coupling joint: offset (mm) of the hose centreline from the coupling axis at the tip and at the coupling nose, and the angle."""
 import sys, itertools, numpy as np

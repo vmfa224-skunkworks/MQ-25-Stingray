@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Where the MQ-25's lights sit on the NEW skin (contract amendment A1), found by ray casts on the built airframe.
 Used by build_mq25_r.py (connectors BANO_1..5, contract_amend.json, lights_mq25_r.json) and lights_r.py (lens geometry), so

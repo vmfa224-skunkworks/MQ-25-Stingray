@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Texts of the member packages (build_mq25_r_ozp.py --release). One entry per published version; the packer refuses a version that has none.
 Lines are joined for modpack.xml and keep their paragraphs in readme.md. {n} = 0.31. American spelling, plain words, only what has been tested."""

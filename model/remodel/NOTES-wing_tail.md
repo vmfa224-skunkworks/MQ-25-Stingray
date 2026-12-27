@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # part_wing_tail.py: notes (2026-12-22)
 Build: `blender -b -P part_wing_tail.py -- --out out_wing_tail [--with fuselage,...]`. Needs `part_fuselage.skin()` (or `ctx['body_skin']`, a
 bmesh): the root fairings are a smooth union of the panel with that skin (ray casts), and the fairing's normals fade into the

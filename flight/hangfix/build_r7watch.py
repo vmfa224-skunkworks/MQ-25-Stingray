@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """R7 watch missions (V224_MQ25M: moving flaps, ailerons, spoilers, taileron fins, speed brake), single player, with a dcs.log logger. python build_r7watch.py
 Owner 2026-12-23: "you need a test? make me an SP for .32 if you push it."

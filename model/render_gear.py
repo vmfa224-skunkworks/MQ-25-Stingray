@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Gear + cockpit check renders: gear DOWN (frame 200) and UP (frame 100). blender -b kc135.blend -P render_gear.py -- --out DIR"""
 import sys, math, bpy

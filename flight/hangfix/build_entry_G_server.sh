@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # SERVER entry of V224_MQ25G (its client entry comes from build_entry_G.sh): the same command without the two mounts.
 # Applies nothing: output stays in flight/hangfix/.

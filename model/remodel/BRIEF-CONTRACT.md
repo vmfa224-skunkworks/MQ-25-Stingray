@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Worker brief: measure the current MQ-25 and write CONTRACT.md + a checker
 
 Read `BRIEF-COMMON.md` here first, then the section "What must not change" of the job prompt.

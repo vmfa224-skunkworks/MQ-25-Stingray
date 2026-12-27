@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Client mod folder V224_MQ25F, G, H or J (and its zip). python3 build_hangfix.py [F|G|H|J]. For G, H, J also the SERVER folder servertype/V224_MQ25x/ (entry and Shapes only). Writes only in flight/hangfix/.
 The entry = the file build_entry.sh (F) or build_entry_G.sh (G: F with the lights left on; H: G + bank 45; J: H + speed brake) wrote; model and textures = round R5; textures under names of their own; layout as the watch packages."""

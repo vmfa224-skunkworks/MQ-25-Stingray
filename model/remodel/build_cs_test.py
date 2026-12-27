@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Scratch runner for the moving control surfaces: build_mq25_r.py with part_wing_tail_cs.py in place of part_wing_tail.py, no stock file touched.
 blender -b --python-exit-code 1 -P build_cs_test.py -- --out out_cs/build [other options of build_mq25_r.py]

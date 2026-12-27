@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- mock mission environment for hangtest_log.lua. lua5.1 mock_hangtest.lua normal|noargs|error|timeup|crash
 local mode = arg[1] or 'normal'; local T, q, H, out = 0, {}, nil, {}

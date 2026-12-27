@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Tail close-ups, port and starboard (owner 12-16: "Let me see the port and starboard side view of the tail art?").
 Run: blender -b DIR/mq25.blend -P render_tail.py -- --out DIR --png LIVERY.png"""

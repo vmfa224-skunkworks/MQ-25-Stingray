@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # part_gear.py: notes (2026-12-22; R4 carrier round 2026-12-23 below, it supersedes the R1 table, launch bar and box numbers)
 
 ## R6 (2026-12-23): the launch bar as the game poses it (owner's video; `old/part_gear_r5.py` = before). Supersedes the bar numbers under R4

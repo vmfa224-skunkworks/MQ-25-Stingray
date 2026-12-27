@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Worker brief: reference sheet for the real Boeing MQ-25 Stingray (T1 and the EDM aircraft)
 
 Read `BRIEF-COMMON.md` here first. You are the eyes of a team that will model the aircraft by script from your numbers,

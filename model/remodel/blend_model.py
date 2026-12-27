@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Stand-in for an export on a machine WITHOUT ED's exporter: the final aircraft blend as the node tree, meshes, connectors and shells the exporter would write
 (its rules: animation.py, export_connectors.py, export_collision.py), pickled for check_contract.py / edm_check_keys.py, which take the .pkl where they take

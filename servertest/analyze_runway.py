@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Per-aircraft summary of a RUNWAY run logged by mqscan / flightscan2 (HGS lines), plus the high-level speed legs of an
 air-started aircraft. usage: python3 analyze_runway.py LOG [--csv OUT.csv] [--rollout]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """R4 (carrier round): the ONE place that turns the mod's entry.lua text into the R4 text, MQ-25 only. NOTHING here writes the mod's file.
 Every number has its reason in NOTES-lua.md. Three uses:

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Run 9 (carrier control run) detail tables for the remodel session. usage: python3 analyze_run9_detail.py LOG
 Deck geometry used for 'ramp' and 'wire' stations is NOT measured here: MOOSE Airboss _InitNimitz (stern at rx -164 m, deck 20.15 m

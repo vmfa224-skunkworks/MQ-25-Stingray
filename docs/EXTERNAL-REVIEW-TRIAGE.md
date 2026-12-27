@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Outside review of the R1 final renders (gpt-6.3-astra, read-only, 2026-12-23 00:2x) and the orchestrator's triage
 
 Input: 13 renders made from the exported R1 model (`out_r1/final/`) + 4 public photos. Brief: `PROMPT.txt`. Full text:

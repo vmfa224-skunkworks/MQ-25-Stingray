@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """pairs.py FIT.json BODY.npz RENDERDIR OUTDIR : photo | model pairs, outline overlays"""
 import sys,json,os,numpy as np

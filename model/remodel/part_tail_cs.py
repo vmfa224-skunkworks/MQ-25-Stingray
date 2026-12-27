@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel, control surfaces stage 2: the two canted fins as ALL-MOVING surfaces (NOTES-tail-cs.md, SCOPE-CONTROL-SURFACES.md).
 import part_tail_cs; part_tail_cs.apply(module)      module = part_wing_tail or a copy of it with the same fin functions

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Worker brief: the MQ-25 landing gear, doors and wells
 
 Read, in this order: `BRIEF-COMMON.md`, `PARTS.md`, `layout.py`, `RLIB.md`, `CONTRACT.md` (C20-C23, C30-C32, C42-C45 and

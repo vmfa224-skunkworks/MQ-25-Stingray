@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Open shahed136.blend, render preview pictures, switch the material to ED's EDM default shader, export shahed136.edm.
 Run: blender -b DIR/shahed136.blend -P finish_shahed.py -- --out DIR"""

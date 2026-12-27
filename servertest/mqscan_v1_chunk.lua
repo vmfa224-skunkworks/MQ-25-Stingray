@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- mqscan_chunk.lua v1 (2026-12-23, MQ-25 server-tests session) - READ-ONLY flight logger for AI test aircraft on the
 -- test server: runway runs AND carrier deck runs. Plain mission-scripting calls, NO DLL, never writes anything to a unit

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Wing and tail part, chosen by round (2026-12-23). Every module of the chain says `import part_wing_tail` and gets the right one:
   part_wing_tail_r5.py   the R5 file byte for byte, nothing moves but the fold = R6 (release candidate). The R6 push sends it to the PC under this file's name.

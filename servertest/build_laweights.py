@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """224_MQ25ServerTest_laweights 0.1 - light and heavy landing + tanker speeds with the LA test type (2026-12-23, MQ-25 server-tests session).
 Run with python build_laweights.py

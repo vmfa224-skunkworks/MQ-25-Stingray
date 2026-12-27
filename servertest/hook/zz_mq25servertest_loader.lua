@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- zz_mq25servertest_loader.lua (TEMPORARY TEST, 2026-12-23, v1) - loader of the MQ-25 server-tests session for the
 -- test server B dev server (owner 2026-12-23: use the other test server). Goes in Saved Games\DCS.<server>\Scripts\Hooks.

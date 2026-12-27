@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """python3 compare_views.py OLD_DIR NEW_DIR [SHEET.png] [--limit 12]      same-named pictures of two exports: how much of each changed and where.
 changed = pixels (after a 3x3 mean, so that texel shifts of a new UV packing do not count) with any channel off by more than the limit (of 255).

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """The folded static mq25_folded.edm, against its report and the aircraft of the same build.
 python3 check_static_r.py mq25_folded.edm --aircraft mq25.edm --report mq25_folded.json

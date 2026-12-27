@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Worker brief: UVs, liveries, detail, normal map and RoughMet for the remodeled MQ-25
 
 Read, in this order: `BRIEF-COMMON.md`, `PARTS.md`, `EXPORT-NOTES.md` (rules 1-6 and section 5), `OLD-CHAIN-INTERFACE.md`

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # MQ-25 remodel: who builds what, and how the parts fit together (orchestrator, 2026-12-22)
 
 Read with `layout.py` (the numbers), `CONTRACT.md` (what must not move, amendments A1-A5 at its end), `RLIB.md` (the tools),

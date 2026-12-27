@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Render the model through the fitted photo cameras (datum_fit.json).
 blender -b mq25.blend -P datum_render.py -- FIT.json OUTDIR --render_r PATH --png F.png --photos o10,o11 [--gear o19] [--width 1400]

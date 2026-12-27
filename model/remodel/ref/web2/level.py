@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Level line per photo from datum_fit.json. Body frame: x aft, y negative left, z up; pitch + = nose up."""
 import json,sys,numpy as np

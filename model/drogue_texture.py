@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """mq25_drogue.png (2026-12-16, 0.21; 0.34 repaint 2026-12-19): texture for the MQ-25 hose + basket (material 'Drogue',
 add_drogue.py layout). Navy refs (T1 2021-09-13 F-35C plug, S-3B ARS): hose black with light bands, MA-4 style coupling

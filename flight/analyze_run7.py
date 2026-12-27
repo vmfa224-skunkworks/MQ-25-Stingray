@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Run 7 (AI C-2A and S-3B Tanker, both landed) analyzed like run 5, plus the search for the AI's speed rule. -> analyze_run7.out"""
 import csv,math,itertools

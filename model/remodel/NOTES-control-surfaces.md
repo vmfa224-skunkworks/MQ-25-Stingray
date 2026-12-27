@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # part_wing_tail_cs.py: moving flaps, ailerons, spoilers (stages 1 and 3, 2026-12-23). Wing elevons on 15 / 16 were built and taken out again the same day: the owner meant tailerons, so pitch belongs to the fins
 Copy of `part_wing_tail.py` (12-23 02:09) + `layout_cs.py` (= layout.py plus the new numbers). Test build: `build_cs_test.py`. Outputs `out_cs/`.
 `blender -b --python-exit-code 1 -P part_wing_tail_cs.py -- --out out_cs --check --with fuselage,gear,store,hook` = part + all checks.

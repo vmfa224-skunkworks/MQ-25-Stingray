@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Worker brief: prove the export path for normal map + RoughMet + smooth normals, and cost a level-of-detail scheme
 
 Read `BRIEF-COMMON.md`, `CONTRACT.md` and `OLD-CHAIN-INTERFACE.md` here first. You are the one worker allowed on the owner's

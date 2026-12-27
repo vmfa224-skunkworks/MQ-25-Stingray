@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """r1h38 COPY (2026-12-23): same check, plus the 0.38 baked shapes at their worst keys (env BAKED=0 to skip).
 Hose against the store's aft cup in an EXPORTED EDM.  blender -b -P check_hose_cup.py -- F.edm [G.edm ...]

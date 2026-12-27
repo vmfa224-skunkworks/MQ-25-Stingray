@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Shared tools of the three surface stages (uv_r, livery_r, detail_r). Numpy + Blender only; runs in 4.5 and 5.x, CPU, no bakes
 except the ambient occlusion (detail_r). Everything works from object names, world positions, islands and seams, never indices.

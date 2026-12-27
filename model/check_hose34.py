@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """(2026-12-19) Usage: python3 check_hose34.py mq25.edm. 0.34 hose check on the exported EDM: for many 42/43/44 combos -> hose tip vs coupling, hose inside-store clearance, gaps."""
 import sys, itertools, numpy as np

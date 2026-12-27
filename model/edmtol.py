@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Tolerant edmread wrapper: resyncs after Fake*LightsNode (edmread's FakeSpot layout is wrong for our exporter)."""
 import sys, struct
@@ -6,7 +6,7 @@ sys.path.insert(0, __import__('os').environ.get('EDMREAD_DIR', '.'))
 try:
     import edmread
 except ImportError:
-    raise ImportError('edmread.py (our EDM reader) is not part of this repository; see NOTICE.md. Set EDMREAD_DIR if you have it.')
+    raise ImportError('edmread.py is not part of this repository.')
 orig = edmread.read_render
 def rr(r, t):
     if t not in ('model::FakeSpotLightsNode', 'model::FakeOmniLightsNode'):

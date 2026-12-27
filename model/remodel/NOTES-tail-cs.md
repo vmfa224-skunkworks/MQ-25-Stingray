@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # part_tail_cs.py: all-moving fins (stage 2 of SCOPE-CONTROL-SURFACES.md, 2026-12-23)
 Test: `blender -b -P build_tail_test.py -- --out out_cs_tail [--part part_wing_tail_cs]`, then `blender -b out_cs_tail/mq25.blend -P tail_check.py`
 (exit 3 on a failure; result in `out_cs_tail/tail_check.txt`). Pictures `(status page)/img/cs2_*.png`.

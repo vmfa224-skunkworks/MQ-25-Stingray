@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- mqscan_chunk.lua v1.4 (2026-12-23, MQ-25 server-tests session; v1 = run 9, v1.1 = runs 10 and 11, v1.2 = runs 12 and 13, v1.3 = runs 14 and 15, kept as mqscan_v1*_chunk.lua)
 --   v1.4 (refueling contacts): the 1 Hz line also carries 43 44 72 950 951 952 (hose; read only); world events started by units named

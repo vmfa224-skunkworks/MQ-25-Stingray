@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """R6 / R7: the moving surfaces, the launch bar and the closed gaps in the ASSEMBLED aircraft.  blender -b DIR/mq25.blend -P check_r6.py [-- --old out_r5/mq25.blend]   (final blend; nothing is saved)
 A  part_wing_tail.check_surfaces(): flap, aileron, spoiler sweeps, light through hinge gaps and end slits, the folded panels with their surfaces against everything

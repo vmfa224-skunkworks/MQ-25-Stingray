@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Drogue-TRAILED views (gear up): top / port side / rear orthographic, rear 3/4, and receiver-pilot eye views.
 Gear and swing args at 0 (frame 100); arg 42 (hose + basket) = 1.0 fully trailed, arg 72 = 1 (store lamp amber = ready).

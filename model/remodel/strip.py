@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """python3 strip.py OUT.png A.png B.png ...     pictures side by side, labeled with their file names"""
 import sys, os

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Reads the hang-test missions back and checks them (method: servertest/verify_carrierctl.py). python verify_hangtests.py"""
 import csv, hashlib, math, re, sys, zipfile

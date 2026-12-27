@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Load an aircraft entry.lua with stub DCS functions (Lua 5.1, the game's version) and print every declared type, every field, sorted.
   python3 eval_entry.py FILE [--type NAME]        the dump

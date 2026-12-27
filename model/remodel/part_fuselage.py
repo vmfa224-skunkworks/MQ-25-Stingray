@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel, family `fuselage`: body loft with chine, dorsal inlet, slot nozzle, sensors, probes, antennas.
 blender -b -P part_fuselage.py -- --out DIR [--with wing_tail,gear] [--selftest]   -> DIR/fuselage.blend + check_scene

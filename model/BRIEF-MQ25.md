@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Task: one more drone model for the same DCS World game-mod pipeline: MQ-25 Stingray (carrier tanker drone)
 
 Read drone_common.py, build_kaman22.py and build_mohajer6.py in this directory and build `build_mq25.py`, name `mq25`,

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # MQ-25 Stingray: remodel the airframe (brief, 2026-12-22)
 
 Excerpt: the two technical sections. The rest was about sessions and machines.

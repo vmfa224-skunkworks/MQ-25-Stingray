@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """0.34 drogue review renders (owner 12-19: basket detail, hose through the basket, hose take-up). Poses the model at given
 DCS args by evaluating every '<arg>_...' action at frame 100 + 100*value (exporter: arg = frame/100 - 1), honours EDM

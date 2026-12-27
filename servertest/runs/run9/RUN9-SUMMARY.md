@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Run 9: carrier control run (AI C-2A Greyhound + stock S-3B Tanker from a CVN-71 deck)
 
 Test server (test server A), no client, 2026-12-23 11:05:53 to 11:36:39 CST (mission time 0 to 1,841 s). Server clock in the log is UTC.

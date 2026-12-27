@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- V224 Drones, cut down to the MQ-25 for this repository: the shared drone() template and the V224_MQ25 block.
 -- The full file (other drone types) belongs to a separate mod of the same author. model/remodel/entry_r4.py turns this text into the released definition.

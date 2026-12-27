@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # MQ-25 remodel: rules for every worker (read first, 2 minutes)
 
 Job: `docs/BRIEF-REMODEL.md` (the orchestrator's brief; read "What must not change",

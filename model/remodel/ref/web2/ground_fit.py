@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """One-camera fits with the 3D landmarks of datum_fit.json held fixed, then the ground plane through the three wheel contact points.
 Contact points are NOT used in the fit. usage: ground_fit.py datum_fit.json [--save]"""

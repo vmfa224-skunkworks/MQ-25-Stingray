@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """How stock AI tankers fly pattern and approach, from Tacview recordings already on this machine (read only).
 Speed = from position differences (ground speed; wind not removed). Output -> ai_landings.out"""

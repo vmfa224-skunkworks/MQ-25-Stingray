@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """DANGER / ARRESTING HOOK in a frame with a down arrow, as on the lower aft left side of the real aircraft (ref/img/dvids_9641126.jpg: x_ref 14.8, about
 0.57 m wide). Same font and grays as ../make_navy_decals.py.   python3 make_hook_stencil.py   -> mq25_hook_stencil_dark.png beside this script"""

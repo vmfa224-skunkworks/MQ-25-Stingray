@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # MQ-25 Stingray reference sheet (2026-12-22)
 
 Pictures: `owner/01..09` (primary), `img/` (web, see `img/SOURCES.md`). Numbers marked **F** come from a multi-view photo fit

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Add a trailing refueling hose + basket to the MQ-25 (2026-12-16; 0.34 rebuild 2026-12-19). Blender axes: +X fwd, +Y left,
 +Z up. Basket centre = DCS refueling point {-16.0, -1.75, -3.5} -> Blender (-16.0, +3.5, -1.75) = connector Drogue1 at arg 42 = 1.

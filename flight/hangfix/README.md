@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Hang test: is it our MQ-25 that freezes your DCS?
 
 Steps 1 and 2 are two short single-player missions at Andersen, same flights in both: one aircraft lands, a second one takes off 90 seconds later.

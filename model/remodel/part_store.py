@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel, family store: the Cobham 31-301 refueling store and its pylon, LEFT wing only.
 blender -b -P part_store.py -- --out DIR [--with wing_tail,fuselage] [--standin] [--paint]

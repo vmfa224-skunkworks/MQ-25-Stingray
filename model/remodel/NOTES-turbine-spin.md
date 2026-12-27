@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # MQ-25 store ram-air turbine: can it spin in DCS? (research 2026-12-22 22:14 CST)
 
 **Verdict.** The model can be made to spin it: two shipped models key a pod turbine on a draw argument. Whether DCS drives a

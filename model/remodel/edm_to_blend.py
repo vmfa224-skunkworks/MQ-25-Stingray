@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Rebuild a viewable blend from an EXPORTED EDM (its triangles, winding, stored normals, UVs, posed at given arguments), so that render_r.py shows what the
 game file contains, not what the source blend contains.

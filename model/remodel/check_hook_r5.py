@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """R5: the hook bay in the ASSEMBLED aircraft.  blender -b DIR/mq25.blend -P check_hook_r5.py       (final blend; nothing is saved)
 part_hook.check() on the built aircraft with only the hook's actions on (gear up at 0, down at 1, legs parked, wings spread): rays from below through every gap of the closed

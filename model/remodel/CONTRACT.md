@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # MQ-25 remodel contract (measured on model 0.37, `model/out/mq25_v37/mq25.edm`, and `entry.lua` block `V224_MQ25`)
 
 Check: `python3 model/remodel/check_contract.py NEW.edm [OLD.edm]` (OLD defaults to 0.37). IDs below = checker IDs.

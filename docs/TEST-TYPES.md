@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Aircraft type names used in the notes
 
 DCS keys an aircraft on its model file, so every test variant had its own type name and its own copy of the model.

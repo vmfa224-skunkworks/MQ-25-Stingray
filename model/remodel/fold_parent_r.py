@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel R3: hang the wingtip fake lights on the folding wing panels and switch the wing fold on. Runs after the unchanged
 ../add_fake_lights.py and directly before finish_r.py.

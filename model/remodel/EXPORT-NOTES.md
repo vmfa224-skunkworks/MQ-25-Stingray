@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Export path: normal map, RoughMet, smooth normals (proved 2026-12-22 on 0.37, no DCS start)
 
 Files: `finish_r.py` (new last stage), `edm_tangents.py` (optional tangent fill), `out_r0/mq25.edm` (0.37 + flat placeholder maps),

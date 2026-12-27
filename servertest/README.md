@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # AI flight tests on a dedicated server
 
 AI-only missions, a read-only logger that runs inside the mission, and scripts that read the server log. Nobody has to fly.

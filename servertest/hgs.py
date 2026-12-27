@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Reader for HGS logger lines in a dcs.log (mqscan / flightscan / flightscan2). Used by the analyze_*.py scripts here."""
 import re, csv

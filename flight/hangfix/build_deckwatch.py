@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Single-player deck missions to WATCH our MQ-25 launch and trap (2026-12-23). Run with python build_deckwatch.py [T LF LG F G H J]   (default T)
 224_DeckWatch_T_* = TRAP ONLY: air start astern of the ship, copying run 12's second pass (t = 1298: 8.0 km astern, 126 m/s indicated = 128.6 true, 243 m, 12.18 t), which

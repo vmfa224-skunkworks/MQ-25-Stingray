@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """OMM pack for the REMODELED MQ-25 (usage and refusals: NOTES-package.md).
 python3 build_mq25_r_ozp.py R4 --src DIR [--edm PATH] [--variant NAME] [--thumb PNG] [--entry auto|r3|r4] [--entry-only FILE]

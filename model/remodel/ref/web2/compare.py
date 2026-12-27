@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Model body outline vs lines traced in the photos, through the fitted cameras. gap + = PHOTO is higher (m)."""
 import sys,json,numpy as np

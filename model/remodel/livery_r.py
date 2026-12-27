@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel, surface stage 2: base color of the three liveries on the atlas of uv_r.py.
 blender -b DIR/mq25.blend -P livery_r.py -- --out DIR [--decals decals_mq25_r.json] [--art ../decals] [--size 4096] [--liveries a,b,c] [--gpu]

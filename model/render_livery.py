@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Render a built drone .blend with a given livery PNG on the Airframe material (previews only, nothing saved).
 Run: blender -b DIR/<name>.blend -P render_livery.py -- --out DIR --name NAME --png PATH --tag LIVERY"""

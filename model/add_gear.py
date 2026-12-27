@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 0.23 retractable undercarriage (owner 12-16: "a retractable under carriage"). Run after add_drogue.py:
   blender -b DIR/mq25.blend -P add_gear.py -- --out DIR

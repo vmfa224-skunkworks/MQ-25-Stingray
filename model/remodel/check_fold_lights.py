@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Do the wingtip lights ride on the folding panels in the EXPORTED EDM?   python3 check_fold_lights.py F.edm --amend contract_amend.json --log pipe.log
 Why: ED's exporter merges fake lights that share a material into one node (R2: 8 lights in 3 nodes); nobody knows whether it keeps each light's own

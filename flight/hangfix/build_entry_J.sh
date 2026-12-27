@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # V224_MQ25J = V224_MQ25H + a speed brake (flight/FLIGHT-MODEL.md section 3D). Same command twice: client entry (with the Textures and Liveries mounts) and server entry (without).
 # Applies nothing: output stays in flight/hangfix/.

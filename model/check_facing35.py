@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """(2026-12-19) Usage: python3 check_facing35.py mq25.edm. Winding check on an exported EDM: share of triangles whose (p1-p0)x(p2-p0) points away from a reference axis/centre.
 Airframe: away from the fuselage centroid line. Basket parts: away from the basket axis (radial), caps vs axis direction."""

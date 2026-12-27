@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel R3: the FOLDED STATIC for land (SCOPE-CARRIER.md section C). Runs on the FINAL blend of the aircraft build (after fold_parent_r.py;
 finish_r.py leaves DIR/mq25.blend as it was), so UVs and textures are the aircraft's own. Never rebuild for it: the UV packing differs from run to run.

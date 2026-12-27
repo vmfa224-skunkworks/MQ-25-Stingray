@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # MQ-25 remodel R8 (R7 without roll on the fins, whole border on the hook stencil), full build on the PC. Send: ../pc_ps.sh - < pc_build_mq25_r8.ps1   (scripts first: pc_push_r8.sh; after it: post_r8.sh)
 # Test run: put lines before it, e.g.  $Size=2048; $Name='test45'

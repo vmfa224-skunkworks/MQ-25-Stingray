@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # MQ-25 flight model: why it did not land, and proposed numbers (2026-12-23)
 
 Nothing that flies was changed. The proposed numbers have flown once (run 8, test server). Tags: **[M]** measured from our logs, **[D]** documented (Eagle Dynamics page or a stock/community file comment), **[C]** commonly reported, **[I]** inference.

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Worker brief: shared modelling library, checks and the render harness (Opus 5.6)
 
 Read `BRIEF-COMMON.md` here first, then the job prompt sections "What to build" and "How to work", then skim the old

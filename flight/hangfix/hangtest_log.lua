@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- HANGTEST logger (2026-12-23), read only. Owner: "instrument the logs so i don't have to record". Lines go to dcs.log, tag HANGTEST.
 -- Every second: BEAT first, then one W line per MQ-25. The last BEAT brackets a freeze to one second; if a W line is missing after it, that unit's reading hung.

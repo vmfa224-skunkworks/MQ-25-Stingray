@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Folded aircraft through the cameras of the owner's photos 05 and 14, photo | model. Needs a blend with the fold actions ON (after fold_parent_r.py, or
 part_wing_tail.fold_actions(True) on a copy) and its textures.

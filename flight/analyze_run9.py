@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Run 9 (carrier controls) re-analysis and MQ-25 R4 launch / trap predictions. -> analyze_run9.out"""
 from r9io import *

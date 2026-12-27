@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # usage: ps.sh "<powershell script>"   (or script on stdin with -)
 if [ "$1" = "-" ]; then s=$(cat); else s="$1"; fi

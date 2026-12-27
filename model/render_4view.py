@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Gear-UP four-view (top / side / front orthographic + 3/4 perspective) of a built drone .blend (preview only, nothing saved).
 Frame 100 = every arg 0: gear retracted, hose stowed. The stowed hose is hidden as DCS hides it (arg 42 < 0.04).

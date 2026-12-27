@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # R4 aircraft definition (Lua): notes (2026-12-23)
 
 Files: `entry_r4.py` (the text), `eval_entry.py` (loads an entry with stub functions, compares, proves), `build_mq25_r_ozp.py` (packer, uses both).

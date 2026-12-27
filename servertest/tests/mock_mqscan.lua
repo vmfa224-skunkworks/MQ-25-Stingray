@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- off-line mock for mqscan_chunk.lua. usage: lua5.1 tests/mock_mqscan.lua mqscan_chunk.lua deck|runway
 -- deck: a ship steaming at 12.86 m/s on heading 238.6; two aircraft park on it, taxi, cat shot, pattern, trap, taxi clear.

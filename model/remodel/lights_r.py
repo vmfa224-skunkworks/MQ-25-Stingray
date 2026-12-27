@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel: lens and formation-strip geometry on the new skin (replaces ../add_lights.py, same place in the chain: after
 add_drogue.py, whose material `Drogue` it copies to `DrogueGlow`; before add_fake_lights.py).

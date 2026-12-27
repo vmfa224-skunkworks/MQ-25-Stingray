@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Surface stages: UV, liveries, detail maps
 
 Files: `uv_r.py`, `livery_r.py`, `detail_r.py`, shared `surf_r.py` (must be in the same folder), `decals_mq25_r.json`.

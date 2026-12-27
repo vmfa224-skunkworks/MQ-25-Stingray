@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Client hang near V224_MQ25x: cause and shortest test (2026-12-23)
 
 > **Added 2026-12-23 13:10 (from the remodel session, which read Windows' own hang reports on his PC): it is ONE fault.** The hangs of 12-23 12:56, 12-19 17:06

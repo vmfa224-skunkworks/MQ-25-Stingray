@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # MQ-25 full rebuild on the PC (0.35b: basket mesh pitched onto the hose line; 0.35: old open basket back, coupling normals fixed (was inside out), render_drogue35 with back-face culling; 0.34: new basket + reel hose (add_drogue.py), drogue texture repaint, fake-light min size / range, render_drogue34.py review renders; 0.33: gear damage-cell shells in add_gear.py; 0.27: + add_lights.py; 0.26: + detail_bake.py; 0.24: hose hidden when stowed, basket tucks in; 0.23: + add_gear.py, livery 4096). Send with pc_ps.sh - < pc_build_mq25.ps1
 if (Get-Process DCS -ErrorAction SilentlyContinue) { "DCS IS RUNNING - no Blender while he flies; aborted"; exit 1 }   # 0.34: owner rule

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """What differs upstream of the ramp between the low passes (+3.7..+4.5 m, wires 1-2) and the high ones (about +6 m, wire 4)?
 One line per trapped carrier pass, all from the logs in runs/. usage: python3 analyze_ramp_clusters.py"""

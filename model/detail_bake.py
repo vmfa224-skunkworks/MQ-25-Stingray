@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 0.26 livery detail pass (owner 2026-12-16: "c'mon we can do better than that" / "find the real navy roudel thing
 and all that"). Runs AFTER livery_bake.py (UVs fixed), BEFORE add_drogue/add_gear/finish:

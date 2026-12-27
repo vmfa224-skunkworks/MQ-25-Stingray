@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Low-visibility US Navy markings for the MQ-25 'navy_tps' livery (owner 2026-12-16: "make me a nice navy grey livery
 and stuff"). PNG with alpha, projected by livery_bake.py decals. Outline-style star-and-bar (TPS low-vis), stencil text.

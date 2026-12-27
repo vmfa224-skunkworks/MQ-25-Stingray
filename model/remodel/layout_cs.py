@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel: layout.py plus the numbers of the wing control surfaces (stages 1 and 3 of SCOPE-CONTROL-SURFACES.md). `import layout_cs as L` gives both.
 Read from photos, +-0.3 m along the span and +-0.05 of the chord. |y| in meters, chord 0 = leading edge."""

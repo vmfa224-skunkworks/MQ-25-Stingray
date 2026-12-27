@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # Writes flight/hangfix/entry.lua: test type V224_MQ25F = R4 + every plausible Lua fix for the client hang (see ../CLIENT-HANG.md).
 # Applies nothing: output stays in flight/hangfix/.

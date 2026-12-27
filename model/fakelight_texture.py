@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Glow sprite strip for EDM fake omni lights (2026-12-18, owner: "lights not very bright ... maybe we can make some patch lights").
 python3 fakelight_texture.py OUT.png  -> 1024x256: 4 columns red | green | white | amber (u 0-.25-.5-.75-1, full height,

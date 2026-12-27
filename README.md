@@ -159,6 +159,6 @@ The notes are unedited working notes, written during development, mostly by AI a
 
 ## License and credits
 
-Copyright (C) 2026 VMFA-224 Skunkworks contributors. Licensed under the GNU General Public License, version 3 only (`GPL-3.0-only`), with no warranty; see [LICENSE](LICENSE). It applies to every file here, including those without a header, apart from the exceptions in [NOTICE.md](NOTICE.md).
+Free and open source, coffeeware: do what you want with it. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 
 Not affiliated with or endorsed by Eagle Dynamics, Boeing, the U.S. Navy or the U.S. Marine Corps. DCS World is a product of Eagle Dynamics.

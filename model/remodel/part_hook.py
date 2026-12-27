@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel, family hook (R5): arresting hook in a belly bay with doors, on the centerline.
 blender -b -P part_hook.py -- --out DIR [--with fuselage,gear,wing_tail,store] [--check] [--force]   -> DIR/hook.blend (saved WITH the actions)

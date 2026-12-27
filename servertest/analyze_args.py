@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Which draw arguments does the game drive, and how, in three states: on the ground rolling, airborne gear up, airborne gear down.
 For the remodel session's turbine question (a value that keeps cycling with the gear down). usage: python3 analyze_args.py LOG [UNIT]

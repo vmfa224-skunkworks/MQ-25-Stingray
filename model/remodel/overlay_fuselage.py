@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Draw a model's outline and sharp edges over the reference photos through the cameras of ref/camera_fit.py.
 blender -b F.blend -P overlay_fuselage.py -- OUTDIR [prefix]    (needs OUTDIR/photo_cams.json; writes edges, then overlay_*.png)

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # rlib: how to use it (API in rlib.py docstrings; worked example demo_rlib.py; pictures out_demo/)
 
 `import rlib as R`. You own a bmesh (`b = R.new()`), helpers add CLOSED, outward shells to it, `R.make_object` links it.

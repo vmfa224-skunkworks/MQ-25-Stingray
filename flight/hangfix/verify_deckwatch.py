@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Reads the deck-watch missions back and compares them with the server-tests session's R5 deck mission. python verify_deckwatch.py
 Method: servertest/verify_carrierctl.py; the server mission is only read."""

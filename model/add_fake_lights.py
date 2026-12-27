@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """EDM fake omni lights ('patch lights', ED's BANO sprites) at light positions, brightness on the light's arg.
 blender -b X.blend -P add_fake_lights.py -- --lights LIGHTS.json --tex v224_fakelight.png --save OUT.blend

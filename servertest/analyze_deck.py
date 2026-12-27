@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Per-aircraft summary of a DECK run logged by mqscan (HGS lines). usage: python3 analyze_deck.py LOG [--csv OUT.csv]
 Speeds m/s (and knots). ias = indicated; rs = speed relative to the ship; rx/rz/rh = metres ahead / to starboard / above the

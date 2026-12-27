@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # MQ-25: moving control surfaces (scope, 2026-12-23)
 
 Read-only research, nothing built. **[M]** measured from a file, log or photo, **[I]** inference. y = meters from the centerline, chord 0 = leading edge, 1 = trailing edge.

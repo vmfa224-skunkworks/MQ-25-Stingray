@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 | Model | Triangles | Airframe | Drogue (hose rig) | DrogueGlow | TurbineBlur | Vertices | Render nodes | All nodes | Shells | Arguments | MB |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 0.37 | 13,496 | 4,392 | 8,192 | 912 | 0 | 22,478 | 28 | 98 | 8 | 56 | 0.92 |

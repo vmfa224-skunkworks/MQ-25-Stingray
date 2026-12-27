@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Submerged-inlet ramp decal for the MQ-25 (owner 12-16 photo: "Look at the intake and the antenna can we have that?").
 Top-projected (image top = forward): a trapezoid narrow at the front (0.30 m) widening aft to the lip (0.90 m), shading

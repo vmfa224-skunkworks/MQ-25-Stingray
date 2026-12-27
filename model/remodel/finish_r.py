@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Remodel finish stage: (optional previews) -> ED Default material swap with normal map + RoughMet on `Airframe` -> EDM.
 Run (PC, Blender 4.5.18 + io_scene_edm): blender -b DIR/mq25.blend -P finish_r.py -- --out DIR --name mq25

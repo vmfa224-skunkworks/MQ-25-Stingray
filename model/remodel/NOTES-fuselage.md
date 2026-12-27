@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # part_fuselage.py: notes (2026-12-22)
 Build: `blender -b -P part_fuselage.py -- --out out_fuselage [--selftest] [--preview] [--with a,b]`. Compare with photos:
 `blender -b out_fuselage/fuselage.blend -P overlay_fuselage.py -- out_fuselage` (cameras of ref/camera_fit.py, saved in photo_cams.json).

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Worker brief: put the aircraft together (first stage, lights, collision cells, connectors, contract checker)
 
 Read, in this order: `BRIEF-COMMON.md`, `PARTS.md`, `layout.py`, `CONTRACT.md` (ALL of it, with amendments A1-A5),

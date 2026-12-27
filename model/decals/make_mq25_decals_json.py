@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Writes decals/mq25.json (MQ-25 0.26 navy_tps markings). Widths from each PNG's aspect so nothing is squashed.
 Rules: Tactical Paint Scheme = markings in the other gray (light on the Dark Ghost Gray sides/top, dark below);

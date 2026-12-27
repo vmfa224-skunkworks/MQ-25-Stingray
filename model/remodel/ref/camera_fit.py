@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # Photo camera fit (bundle adjustment) behind REFERENCE.md. Landmarks: x aft of nose, y negative = LEFT wing here, z up, m.
 import numpy as np

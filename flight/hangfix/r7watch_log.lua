@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- HANGTEST logger, R7 watch version (2026-12-23), read only; built from hangtest_log.lua. Lines go to dcs.log, tag HANGTEST.
 -- Every second: BEAT, then one W line. Five times a second: an F line (same fields) while the aircraft is low in the air or fast on the ground / deck.

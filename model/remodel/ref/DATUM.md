@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Level line and side curvature of the MQ-25 body (2026-12-22)
 
 **Verdict: A, with a local tail correction.** The body shape and the level line are right as built. Do not rotate the airframe.

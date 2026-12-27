@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 proposed flight numbers: what they predict, next to the present ones. Output -> propose.out
 Assumed DCS lift law with flaps: CL = Cy0 + Cya*alpha + cy_flap*flap, limit Cymax + cy_flap*flap (additive limit = inference); drag CD = Cx0 + B*CL^2 + B4*CL^4 + gear + flap."""

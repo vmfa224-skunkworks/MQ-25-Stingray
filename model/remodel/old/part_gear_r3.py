@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel, family `gear`: legs, wheels, folding braces, launch bar, wells, doors, animation (args 0 / 3 / 5), gear cells.
 blender -b -P part_gear.py -- --out DIR [--with fuselage,wing_tail,store] [--check] [--force]   -> DIR/gear.blend + check_scene

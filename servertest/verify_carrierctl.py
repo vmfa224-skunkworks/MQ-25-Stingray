@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Reads 224_MQ25ServerTest_carrierctl_v0.1.miz back and checks it. Run with python."""
 import sys, zipfile, math, hashlib

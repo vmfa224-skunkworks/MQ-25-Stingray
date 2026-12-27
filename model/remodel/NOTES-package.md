@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Packing the remodeled MQ-25
 
     python3 model/remodel/build_mq25_r_ozp.py R1 --src DIR [--edm PATH] [--variant NAME] [--thumb PNG]

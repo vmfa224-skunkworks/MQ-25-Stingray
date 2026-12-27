@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 0.27 visible lights (owner 12-16: "there were no port and starboard nav lights or a tail white light or a strobe"
 / "maybe put some slimes on the MQ25 too"). The Lua lights_data (ED MQ-9 pattern) only makes light sources; ED models

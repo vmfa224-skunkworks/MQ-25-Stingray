@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # MQ-25: wing fold, deck statics, carrier launch and trap (scoping, 2026-12-23)
 
 Read-only research. Nothing was built, installed or run in DCS. **[F]** = read from a file, **[I]** = inference.

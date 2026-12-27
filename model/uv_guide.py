@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Draw a UV paint guide PNG from <name>_uvinfo.json (Blender can't export its UV layout headless).
 usage: python3 uv_guide.py DIR NAME [livery.png to overlay]"""

@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 # R8: copy every script, the art and the unchanged old stages to the PC, only into mq25\mq25_r8\ . Run it again right before every build.
 # The hose stage is the hose job's: ../add_drogue.py and hose_bake.json are taken fresh from there; their md5 goes into

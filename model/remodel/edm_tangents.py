@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Fill the tangent + binormal columns of an EDM that ED's Blender exporter left at zero (EXPORT-NOTES.md, section 3).
 uv run --with numpy python edm_tangents.py IN.edm OUT.edm     in-place float patch: same size, only vertex columns 7..12 change

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Turns of the aircraft in a run: every stretch with more than 5 deg of bank. usage: python3 analyze_turns.py LOG [min_alt_m]
 Per turn: time, duration, heading change, peak bank, seconds above 30 / 35 / 40 deg, mean turn rate, speed, height change, peak g from the bank."""

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """224_MQ25ServerTest_refuel_<type> 0.1 - refueling contact on a remodel tanker type (prepared 2026-12-23 for the R6 checklist).
 Run with python build_refuel.py <tanker type id, e.g. V224_MQ25H> [--no-ai]

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Run 12: R5 MQ-25 on the deck (V224_MQ25D launch + trap, V224_MQ25DH launch only)
 
 Test server B, no client needed, 2026-12-23 13:13:18 to 13:43:12 CST (mission time 0 to 1,790 s). Mission

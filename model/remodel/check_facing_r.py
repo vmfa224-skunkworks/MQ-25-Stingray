@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Usage: python3 check_facing_r.py mq25.edm        Inside-out test of every airframe render node (replaces ../check_facing35.py's one-axis test).
 Per node and material: vertices welded by exact position, split into connected shells. A shell is right when every edge is run once each way

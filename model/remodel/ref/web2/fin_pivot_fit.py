@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """RESULT NOT USED for the pivot (see NOTES-tail-cs.md): too sensitive to where our fins sit. The camera (chL left out: it is the nozzle lip) is good to 1.7 px.
 Pivot of the all-moving fins from web2/nimitz_2.jpg (T1 on USS Nimitz, both fins turned trailing edge down). numpy only.

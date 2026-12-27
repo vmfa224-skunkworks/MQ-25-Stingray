@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Checks for the all-moving fins (part_tail_cs.py), on a built scene with or without the fin actions.
 blender -b DIR/mq25.blend -P tail_check.py [-- --old out_r5/mq25.blend] ; exit 3 on any failure. Also run by build_tail_test.py --check."""

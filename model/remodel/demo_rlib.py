@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Throwaway proof of rlib: 6 m wing panel (flap + aileron + spoiler), 3 m chined body with a gear well and two doors, wheel,
 brace. Run: blender -b -P demo_rlib.py -- --out DIR      (writes DIR/demo.blend; then render_r.py --views demo --clay)"""

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Photos added 2026-12-22 (reference use, not for republishing)
 
 License column: only what a source states. "press" = Boeing or news-site handout, no license stated on the page. US Navy photographs are normally public domain;

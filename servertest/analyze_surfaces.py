@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Control-surface draw arguments per flight phase, from the 1 Hz line of mqscan v1.3 (11 12 ailerons, 13 14, 15 16 elevators,
 17 18 rudders; 9 flaps and 21 speed brake for reference). usage: python3 analyze_surfaces.py LOG [UNIT]"""

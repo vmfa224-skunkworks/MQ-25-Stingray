@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # NOTES hook: arresting hook in a belly bay with doors (R5, "Fix it"; R6 hangs less low, 2026-12-23)
 
 `part_hook.py`: 12 meshes, 2,560 triangles, 5 moving nodes, all on argument 25. Numbers: `layout.HOOK`. The bay is cut by `part_hook.cut_bay`, which `part_fuselage.build` always calls after

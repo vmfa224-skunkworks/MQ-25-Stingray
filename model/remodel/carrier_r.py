@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """MQ-25 remodel R4: the carrier arguments as ONE switch for the build chain, the five new collision cells, and the key table of every action.
 Arguments: 1 / 4 / 6 struts, 2 steering, 85 launch bar, 101-103 wheels, shrink and link nodes on 0 / 3 / 5 (part_gear.carrier_actions), 25 hook (part_hook).

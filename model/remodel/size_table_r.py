@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """python3 size_table_r.py LABEL=F.edm ...     size table of exported EDMs (Markdown): triangles by material, nodes, vertices, bytes"""
 import sys; sys.dont_write_bytecode = True

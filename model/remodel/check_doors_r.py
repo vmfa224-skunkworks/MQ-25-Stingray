@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Closed gear doors and left/right symmetry in an EXPORTED EDM.  python3 check_doors_r.py F.edm [G.edm ...]
 Doors at arguments 0 = 3 = 5 = 0: every door vertex within 12 mm of a body vertex and facing the same way (within 20 deg: leaves rim walls out) is compared with the

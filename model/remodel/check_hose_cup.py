@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Hose against the store's aft cup in an EXPORTED EDM.  blender -b -P check_hose_cup.py -- F.edm [G.edm ...]
 Per pose: smallest distance hose surface (sampled every ~5 mm) to any static airframe surface, for hose points from 60 mm behind the lip to the cup floor

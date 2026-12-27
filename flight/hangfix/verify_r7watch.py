@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Reads the R7 watch missions back. python verify_r7watch.py. T and L: whole mission table equal to the deck-watch missions that verify_deckwatch.py checks."""
 import hashlib, math, re, sys, zipfile

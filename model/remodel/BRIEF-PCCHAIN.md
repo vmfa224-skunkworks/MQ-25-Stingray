@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 VMFA-224 Skunkworks contributors -->
+<!-- VMFA-224 Skunkworks, coffeeware: see LICENSE -->
 # Worker brief: the PC chain (Blender 4.5.18 + ED exporter), dry run first, then the real R1 export
 
 Read `BRIEF-COMMON.md`, `CONTRACT.md` (all, amendments A1-A6), `EXPORT-NOTES.md`, `NOTES-assembly.md`, `OLD-CHAIN-INTERFACE.md`

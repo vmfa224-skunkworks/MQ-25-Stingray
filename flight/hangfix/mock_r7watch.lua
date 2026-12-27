@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-only
+-- VMFA-224 Skunkworks, coffeeware: see LICENSE
 -- Copyright (C) 2026 VMFA-224 Skunkworks contributors
 -- mock for a rendered r7watch_log.lua: lua5.1 mock_r7watch.lua SCRIPT normal|noargs|error|noshut|gone
 local mode = arg[2] or 'normal'; local T, q, H, out = 0, {}, nil, {}

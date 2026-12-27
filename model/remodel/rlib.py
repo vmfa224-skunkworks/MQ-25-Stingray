@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """rlib: script-only modelling helpers for the MQ-25 remodel (Blender 4.5 and 5.2; bpy, bmesh, mathutils, math only).
 

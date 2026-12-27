@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# VMFA-224 Skunkworks, coffeeware: see LICENSE
 # Copyright (C) 2026 VMFA-224 Skunkworks contributors
 """Proper UVs + livery bakes for a built drone .blend (2026-12-16, owner: "we need to figure out liveries and better meshes").
 Run:  blender -b DIR/<name>.blend -P livery_bake.py -- --out DIR --name <name> [--size 2048]
