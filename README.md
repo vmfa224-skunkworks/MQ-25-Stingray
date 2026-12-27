@@ -154,6 +154,9 @@ The notes are unedited working notes, written during development, mostly by AI a
 
 ## More from VMFA-224 Skunkworks
 
+- [KC-46A Pegasus](https://vmfa224-skunkworks.github.io/KC-46-Pegasus/): an AI tanker with wing pods, a centerline hose or a flying boom
+- [KC-10A Extender](https://vmfa224-skunkworks.github.io/KC-10-Extender/): an AI tanker with a centerline hose or a flying boom
+- [A330 MRTT](https://vmfa224-skunkworks.github.io/A330-MRTT/): an AI tanker with wing pods or a flying boom
 - [AEGIS IADS](https://skunkworks.v224.org/projects/aegis/): an integrated air defense network for DCS World missions, in a single script ([source](https://github.com/vmfa224-skunkworks/AEGIS))
 - [All projects and documentation](https://skunkworks.v224.org/)
 
